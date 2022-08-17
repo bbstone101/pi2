@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Model
+Bundle-SymbolicName: cn.bbstone.pisces2.model
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: BBSTONE
+Automatic-Module-Name: cn.bbstone.pisces2.model
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Export-Package: cn.bbstone.pisces2.model
+Require-Bundle: cn.bbstone.e4.ui.logview;bundle-version="1.0.0"
+Bundle-ActivationPolicy: lazy

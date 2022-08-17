@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin>
+
+   <extension
+         id="cn.bbstone.pisces2.ui.fragment"
+         point="org.eclipse.e4.workbench.model">
+      <fragment
+            uri="fragment.e4xmi"
+            apply="always">
+      </fragment>
+   </extension>
+   <extension
+         id="product"
+         point="org.eclipse.core.runtime.products">
+      <product
+            application="org.eclipse.e4.ui.workbench.swt.E4Application"
+            name="Pisces2">
+         <property
+               name="applicationCSS"
+               value="platform:/plugin/cn.bbstone.pisces2.ui/css/server.css">
+         </property>
+         <property
+               name="appName"
+               value="Pisces2">
+         </property>
+         <property
+               name="lifeCycleURI"
+               value="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.E4LifeCycle">
+         </property>
+      </product>
+   </extension>
+   <extension
+         point="org.eclipse.core.runtime.preferences">
+      <initializer
+            class="cn.bbstone.pisces2.ui.preference.DefaultValuesInitializer">
+      </initializer>
+   </extension>
+   <extension
+         point="com.opcoach.e4.preferences.e4PreferencePages">
+      <page
+            class="cn.bbstone.pisces2.ui.preference.ConfigurationPreferencePage"
+            id="cn.bbstone.pisces2.ui.page.servrerconfig"
+            name="服务器配置">
+      </page>
+   </extension>
+
+</plugin>

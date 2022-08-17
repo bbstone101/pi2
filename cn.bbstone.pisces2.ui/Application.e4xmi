@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="ASCII"?>
+<application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_3kZOUAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.application">
+  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pisces2server" label="Pisces2 Server" x="0" y="0" width="1000" height="600">
+    <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
+      <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
+        <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="60">
+          <children xsi:type="basic:Part" xmi:id="_mBoQQAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.savepoint" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.SavePointPart" label="&#x4fdd;&#x5b58;&#x70b9;&#x72b6;&#x6001;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/savepoint24.png"/>
+        </children>
+        <children xsi:type="basic:PartStack" xmi:id="_57U_AAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partstack.progress" containerData="40">
+          <children xsi:type="basic:Part" xmi:id="_-Z-UkAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.part.progress" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.ProgressPart" label="&#x4f20;&#x8f93;&#x8fdb;&#x5ea6;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/progress24.png" tooltip="&#x4f20;&#x8f93;&#x8fdb;&#x5ea6;"/>
+        </children>
+      </children>
+      <children xsi:type="basic:PartSashContainer" xmi:id="_Bby70AGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.content" containerData="70">
+        <children xsi:type="basic:PartStack" xmi:id="_O8zCsAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.list" containerData="70">
+          <children xsi:type="basic:Part" xmi:id="_R0uSEAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.list" containerData="" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.FileListPart" label="&#x6587;&#x4ef6;&#x5217;&#x8868;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/filterlist24.png"/>
+        </children>
+        <children xsi:type="basic:PartStack" xmi:id="_QuEzEAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.logs" containerData="30">
+          <children xsi:type="basic:Part" xmi:id="_WXKigAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.logs" containerData="" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.LogsPart" label="&#x65e5;&#x5fd7;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/console/console_view.png">
+            <toolbar xmi:id="_WsMQQAKREe2gH9W0rc1wiQ" elementId="cn.bbstone.pisces2.ui.toolbar.logs">
+              <children xsi:type="menu:HandledToolItem" xmi:id="_-JpiIAOOEe2swMXiEQBBLQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.testlog" label="TestLog" command="_DAG6wAOPEe2swMXiEQBBLQ"/>
+              <children xsi:type="menu:HandledToolItem" xmi:id="_erJD0AKREe2gH9W0rc1wiQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.logsclean" label="&#x6e05;&#x7406;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/console/clear_co.png" command="_49KnsAy5Ee2He5_7awse7A"/>
+              <children xsi:type="menu:HandledToolItem" xmi:id="_cddEQAKREe2gH9W0rc1wiQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.logswrap" label="&#x6362;&#x884c;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/console/wordwrap.png" command="_9muMwAy5Ee2He5_7awse7A"/>
+              <children xsi:type="menu:HandledToolItem" xmi:id="_Z-g8oAKREe2gH9W0rc1wiQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.logslock" label="&#x9501;&#x5b9a;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/console/lock_co.png" command="_A98AMAy6Ee2He5_7awse7A"/>
+            </toolbar>
+          </children>
+        </children>
+      </children>
+    </children>
+    <mainMenu xmi:id="_WuVvkAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.main">
+      <children xsi:type="menu:Menu" xmi:id="_fCohAAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.server" label="Server">
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_CcI10AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledmenuitem.config" label="Configuration" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/Settings16.png" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
+        <children xsi:type="menu:MenuSeparator" xmi:id="_0E51EAfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.menuseparator.1"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_iNJVMAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.startup" label="Startup" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/start16.png" command="_osdM4AGCEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_m8dkAAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.shutdown" label="Shutdown" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/stop16.png" command="_DpieYAGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:MenuSeparator" xmi:id="_qMbf8AGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menuseparator.0"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_rPiiwAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.exit" label="Exit" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/exit16.png" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
+      </children>
+      <children xsi:type="menu:Menu" xmi:id="_uTwhsAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.help" label="Help">
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_wt0JUAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.guideline" label="Guideline" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/help16.png" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_y9iwQAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.checkupdate" label="Check for Update" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/update16.png" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
+      </children>
+    </mainMenu>
+    <trimBars xmi:id="_kbiH0AISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.trimbar.top">
+      <children xsi:type="menu:ToolBar" xmi:id="_psx_AAISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbar.main">
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YNBRoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.startup" label="&#x542f;&#x52a8;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/start24.png" tooltip="&#x542f;&#x52a8;" command="_osdM4AGCEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:ToolBarSeparator" xmi:id="_aMyJ8AIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.0"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_fv1_UAITEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.shutdown" label="&#x505c;&#x6b62;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/stop24.png" tooltip="&#x505c;&#x6b62;" command="_DpieYAGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:ToolBarSeparator" xmi:id="_yQMfoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.1"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_7l-Z0AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.config" label="&#x914d;&#x7f6e;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/Settings24.png" tooltip="&#x914d;&#x7f6e;" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
+        <children xsi:type="menu:ToolBarSeparator" xmi:id="_SDKm4AhIEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.toolbarseparator.2"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_SyB4AAhIEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.handledtoolitem.close" label="&#x5173;&#x95ed;&#x9000;&#x51fa;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/exit24.png" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
+      </children>
+    </trimBars>
+    <trimBars xmi:id="_Y9FdwBZ6Ee24xql302z1Ug" elementId="au.com.cybersearch2.statusline.trimbar" side="Bottom"/>
+  </children>
+  <handlers xmi:id="_8SlCcAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.startup" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.StartupHandler" command="_osdM4AGCEe2tQYkSOXpwpw"/>
+  <handlers xmi:id="__KiuEAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.shutdown" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.ShutdownHandler" command="_DpieYAGDEe2tQYkSOXpwpw"/>
+  <handlers xmi:id="_Bc05wAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.exit" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.ExitHandler" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
+  <handlers xmi:id="_EYTMYAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.guideline" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.GuidelineHandler" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
+  <handlers xmi:id="_G9nBwAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.checkupdate" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.CheckUpdateHandler" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
+  <handlers xmi:id="_3glWQAGHEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.about" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.AboutHandler" command="_19qyAAGHEe2tQYkSOXpwpw"/>
+  <handlers xmi:id="_FfThEAOPEe2swMXiEQBBLQ" elementId="cn.bbstone.pisces2.ui.handler.testlog" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.TestLogHandler" command="_DAG6wAOPEe2swMXiEQBBLQ"/>
+  <handlers xmi:id="_RSOgUAfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handler.config" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.ConfigHandler" command="_V-kToAfTEe2MtKfb1uWSJQ"/>
+  <handlers xmi:id="_uuiT4AgAEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handler.preference" contributionURI="bundleclass://com.opcoach.e4.preferences/com.opcoach.e4.preferences.handlers.E4PreferencesHandler" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
+  <handlers xmi:id="_LsyvkAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.clear" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.LogClearHandler" command="_49KnsAy5Ee2He5_7awse7A"/>
+  <handlers xmi:id="_R7npUAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.wordwrap" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.LogWordWrapHandler" command="_9muMwAy5Ee2He5_7awse7A"/>
+  <handlers xmi:id="_Ve_pcAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.lock" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.LogLockHandler" command="_A98AMAy6Ee2He5_7awse7A"/>
+  <handlers xmi:id="_LRMPwBYdEe24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.handler.fragment.pause" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.PauseHandler" command="_jTGpQBYgEe24xql302z1Ug"/>
+  <commands xmi:id="_osdM4AGCEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.startup" commandName="Startup"/>
+  <commands xmi:id="_DpieYAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.shutdown" commandName="Shutdown"/>
+  <commands xmi:id="_FVXuEAGDEe2tQYkSOXpwpw" elementId="org.eclipse.ui.file.exit" commandName="Exit"/>
+  <commands xmi:id="_Kfsd4AGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.guideline" commandName="GuideLine"/>
+  <commands xmi:id="_Sxn30AGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.checkupdate" commandName="Check for Update"/>
+  <commands xmi:id="_19qyAAGHEe2tQYkSOXpwpw" elementId="org.eclipse.ui.help.aboutAction" commandName="About"/>
+  <commands xmi:id="_DAG6wAOPEe2swMXiEQBBLQ" elementId="cn.bbstone.pisces2.ui.command.testlog" commandName="TestLog"/>
+  <commands xmi:id="_V-kToAfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.command.config" commandName="Configuration"/>
+  <commands xmi:id="_qBG7cAgAEe2MtKfb1uWSJQ" elementId="org.eclipse.ui.window.preferences" commandName="Preferences"/>
+  <commands xmi:id="_49KnsAy5Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.command.log.clear_co" commandName="Clear"/>
+  <commands xmi:id="_9muMwAy5Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.command.log.wordwrap" commandName="Word Wrap"/>
+  <commands xmi:id="_A98AMAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.command.log.lock_co" commandName="Lock"/>
+  <commands xmi:id="_WFSSABX9Ee24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.command.extra.cmd01" commandName="extraCmd01"/>
+  <commands xmi:id="_jTGpQBYgEe24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.command.fragment.pause" commandName="Pause"/>
+  <addons xmi:id="_3kZOUQF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.core.commands.service" contributionURI="bundleclass://org.eclipse.e4.core.commands/org.eclipse.e4.core.commands.CommandServiceAddon"/>
+  <addons xmi:id="_3kZOUgF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.contexts.service" contributionURI="bundleclass://org.eclipse.e4.ui.services/org.eclipse.e4.ui.services.ContextServiceAddon"/>
+  <addons xmi:id="_3kZOUwF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.bindings.service" contributionURI="bundleclass://org.eclipse.e4.ui.bindings/org.eclipse.e4.ui.bindings.BindingServiceAddon"/>
+  <addons xmi:id="_3kZOVAF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.workbench.commands.model" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.CommandProcessingAddon"/>
+  <addons xmi:id="_3kZOVQF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.workbench.contexts.model" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.ContextProcessingAddon"/>
+  <addons xmi:id="_3kZOVgF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.workbench.bindings.model" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.swt/org.eclipse.e4.ui.workbench.swt.util.BindingProcessingAddon"/>
+  <addons xmi:id="_3kZOVwF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.workbench.handler.model" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
+</application:Application>

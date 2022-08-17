@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="cn.bbstone.pisces2.services.internal.ServerConfigServiceImpl">
+   <service>
+      <provide interface="cn.bbstone.pisces2.model.ConfigService"/>
+   </service>
+   <implementation class="cn.bbstone.pisces2.services.internal.ServerConfigServiceImpl"/>
+</scr:component>

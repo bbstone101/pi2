@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="org.eclipse.pde.ui.RuntimeWorkbench">
+    <booleanAttribute key="append.args" value="true"/>
+    <booleanAttribute key="askclear" value="false"/>
+    <booleanAttribute key="automaticAdd" value="false"/>
+    <booleanAttribute key="automaticIncludeRequirements" value="true"/>
+    <booleanAttribute key="automaticValidate" value="false"/>
+    <stringAttribute key="bootstrap" value=""/>
+    <stringAttribute key="checked" value="[NONE]"/>
+    <booleanAttribute key="clearConfig" value="false"/>
+    <booleanAttribute key="clearws" value="false"/>
+    <booleanAttribute key="clearwslog" value="false"/>
+    <stringAttribute key="configLocation" value="${workspace_loc}/.metadata/.plugins/org.eclipse.pde.core/E4 Preference Example"/>
+    <booleanAttribute key="default" value="false"/>
+    <setAttribute key="deselected_workspace_bundles"/>
+    <booleanAttribute key="includeOptional" value="false"/>
+    <stringAttribute key="location" value="${workspace_loc}/../runtime-E4PrefExample"/>
+    <listAttribute key="org.eclipse.debug.ui.favoriteGroups">
+        <listEntry value="org.eclipse.debug.ui.launchGroup.debug"/>
+        <listEntry value="org.eclipse.debug.ui.launchGroup.run"/>
+    </listAttribute>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_SHOW_CODEDETAILS_IN_EXCEPTION_MESSAGES" value="true"/>
+    <booleanAttribute key="org.eclipse.jdt.launching.ATTR_USE_START_ON_FIRST_THREAD" value="true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.JRE_CONTAINER" value="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-1.8"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROGRAM_ARGUMENTS" value="-os ${target.os} -ws ${target.ws} -arch ${target.arch} -nl ${target.nl} -consoleLog -clearPersistedState -clean"/>
+    <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.pde.ui.workbenchClasspathProvider"/>
+    <stringAttribute key="org.eclipse.jdt.launching.VM_ARGUMENTS" value="-Dosgi.requiredJavaVersion=1.5 -XstartOnFirstThread -Dorg.eclipse.swt.internal.carbon.smallFonts -Xms40m -Xmx512m -Xdock:icon=../Resources/Eclipse.icns -Dorg.eclipse.swt.internal.carbon.smallFonts"/>
+    <stringAttribute key="pde.version" value="3.3"/>
+    <stringAttribute key="product" value="com.opcoach.e4.preferences.example.product"/>
+    <setAttribute key="selected_target_bundles">
+        <setEntry value="com.ibm.icu"/>
+        <setEntry value="javax.annotation"/>
+        <setEntry value="javax.inject"/>
+        <setEntry value="org.apache.batik.constants"/>
+        <setEntry value="org.apache.batik.css"/>
+        <setEntry value="org.apache.batik.i18n"/>
+        <setEntry value="org.apache.batik.util"/>
+        <setEntry value="org.apache.commons.io"/>
+        <setEntry value="org.apache.commons.jxpath"/>
+        <setEntry value="org.apache.commons.logging*1.2.0.v20180409-1502"/>
+        <setEntry value="org.apache.felix.scr"/>
+        <setEntry value="org.apache.xmlgraphics"/>
+        <setEntry value="org.eclipse.ant.core"/>
+        <setEntry value="org.eclipse.compare.core"/>
+        <setEntry value="org.eclipse.core.commands"/>
+        <setEntry value="org.eclipse.core.contenttype"/>
+        <setEntry value="org.eclipse.core.databinding"/>
+        <setEntry value="org.eclipse.core.databinding.observable"/>
+        <setEntry value="org.eclipse.core.databinding.property"/>
+        <setEntry value="org.eclipse.core.expressions"/>
+        <setEntry value="org.eclipse.core.filesystem"/>
+        <setEntry value="org.eclipse.core.filesystem.macosx"/>
+        <setEntry value="org.eclipse.core.jobs"/>
+        <setEntry value="org.eclipse.core.resources"/>
+        <setEntry value="org.eclipse.core.runtime"/>
+        <setEntry value="org.eclipse.core.variables"/>
+        <setEntry value="org.eclipse.e4.core.commands"/>
+        <setEntry value="org.eclipse.e4.core.contexts"/>
+        <setEntry value="org.eclipse.e4.core.di"/>
+        <setEntry value="org.eclipse.e4.core.di.annotations"/>
+        <setEntry value="org.eclipse.e4.core.di.extensions"/>
+        <setEntry value="org.eclipse.e4.core.di.extensions.supplier"/>
+        <setEntry value="org.eclipse.e4.core.services"/>
+        <setEntry value="org.eclipse.e4.emf.xpath"/>
+        <setEntry value="org.eclipse.e4.tools.services"/>
+        <setEntry value="org.eclipse.e4.ui.bindings"/>
+        <setEntry value="org.eclipse.e4.ui.css.core"/>
+        <setEntry value="org.eclipse.e4.ui.css.swt"/>
+        <setEntry value="org.eclipse.e4.ui.css.swt.theme"/>
+        <setEntry value="org.eclipse.e4.ui.di"/>
+        <setEntry value="org.eclipse.e4.ui.dialogs"/>
+        <setEntry value="org.eclipse.e4.ui.model.workbench"/>
+        <setEntry value="org.eclipse.e4.ui.services"/>
+        <setEntry value="org.eclipse.e4.ui.widgets"/>
+        <setEntry value="org.eclipse.e4.ui.workbench"/>
+        <setEntry value="org.eclipse.e4.ui.workbench.addons.swt"/>
+        <setEntry value="org.eclipse.e4.ui.workbench.renderers.swt"/>
+        <setEntry value="org.eclipse.e4.ui.workbench.renderers.swt.cocoa"/>
+        <setEntry value="org.eclipse.e4.ui.workbench.swt"/>
+        <setEntry value="org.eclipse.e4.ui.workbench3"/>
+        <setEntry value="org.eclipse.emf.common"/>
+        <setEntry value="org.eclipse.emf.databinding"/>
+        <setEntry value="org.eclipse.emf.databinding.edit"/>
+        <setEntry value="org.eclipse.emf.ecore"/>
+        <setEntry value="org.eclipse.emf.ecore.change"/>
+        <setEntry value="org.eclipse.emf.ecore.xmi"/>
+        <setEntry value="org.eclipse.emf.edit"/>
+        <setEntry value="org.eclipse.equinox.app"/>
+        <setEntry value="org.eclipse.equinox.common"/>
+        <setEntry value="org.eclipse.equinox.event"/>
+        <setEntry value="org.eclipse.equinox.preferences"/>
+        <setEntry value="org.eclipse.equinox.registry"/>
+        <setEntry value="org.eclipse.help"/>
+        <setEntry value="org.eclipse.jface"/>
+        <setEntry value="org.eclipse.jface.databinding"/>
+        <setEntry value="org.eclipse.jface.text"/>
+        <setEntry value="org.eclipse.osgi"/>
+        <setEntry value="org.eclipse.osgi.compatibility.state"/>
+        <setEntry value="org.eclipse.osgi.services"/>
+        <setEntry value="org.eclipse.osgi.util"/>
+        <setEntry value="org.eclipse.swt"/>
+        <setEntry value="org.eclipse.swt.cocoa.macosx.aarch64"/>
+        <setEntry value="org.eclipse.team.core"/>
+        <setEntry value="org.eclipse.text"/>
+        <setEntry value="org.eclipse.ui"/>
+        <setEntry value="org.eclipse.ui.cocoa"/>
+        <setEntry value="org.eclipse.ui.trace"/>
+        <setEntry value="org.eclipse.ui.workbench"/>
+        <setEntry value="org.w3c.css.sac"/>
+        <setEntry value="org.w3c.dom.events"/>
+        <setEntry value="org.w3c.dom.smil"/>
+        <setEntry value="org.w3c.dom.svg"/>
+    </setAttribute>
+    <setAttribute key="selected_workspace_bundles">
+        <setEntry value="com.opcoach.e4.preferences"/>
+        <setEntry value="com.opcoach.e4.preferences.example"/>
+        <setEntry value="com.opcoach.e4.preferences.mainmenu"/>
+        <setEntry value="com.opcoach.e4.preferences.provider.example"/>
+    </setAttribute>
+    <booleanAttribute key="show_selected_only" value="true"/>
+    <stringAttribute key="templateConfig" value="${target_home}/configuration/config.ini"/>
+    <booleanAttribute key="tracing" value="false"/>
+    <booleanAttribute key="useCustomFeatures" value="false"/>
+    <booleanAttribute key="useDefaultConfig" value="true"/>
+    <booleanAttribute key="useDefaultConfigArea" value="true"/>
+    <booleanAttribute key="useProduct" value="true"/>
+</launchConfiguration>
