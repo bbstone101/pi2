@@ -21,8 +21,8 @@ public class LogsServiceImpl implements LogsService {
 		LogsIOConsoleOutputStream oputs = logsIOConsole.newOutputStream();
 		for (int i = 0; i < 10; i++) {
 			try {
-				oputs.write("Hello -> " + i);
-//				oputs.write("Hello -> " + i + "\r\n");
+//				oputs.write("Hello -> " + i);
+				oputs.write("Hello -> " + i + "\r\n");
 //				oputs.flush();
 //				Thread.sleep(500);
 			} catch (Exception e) {

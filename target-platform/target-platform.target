@@ -2,21 +2,9 @@
 <?pde version="3.8"?>
 <target name="target-platform">
 	<locations>
-		<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-			<repository location="https://download.eclipse.org/releases/2022-06/"/>
-			<unit id="org.eclipse.emf.sdk.feature.group" version="2.30.0.v20220516-1117"/>
-			<unit id="org.eclipse.sdk.feature.group" version="4.24.0.v20220607-0700"/>
-			<unit id="org.eclipse.ecf.core.feature.group" version="3.14.33.v20220224-2257"/>
-			<unit id="org.eclipse.ecf.core.source.feature.group" version="3.14.33.v20220224-2257"/>
-			<unit id="org.eclipse.ecf.remoteservice.sdk.feature.feature.group" version="3.14.33.v20220224-2257"/>
-			<unit id="org.eclipse.ecf.remoteservice.sdk.feature.source.feature.group" version="3.14.33.v20220224-2257"/>
-			<unit id="org.eclipse.tm.terminal.feature.feature.group" version="10.7.0.202204110055"/>
-			<unit id="org.eclipse.e4.core.tools.feature.source.feature.group" version="4.24.0.v20220420-0901"/>
-			<unit id="org.eclipse.emf.ecore.xcore.sdk.feature.group" version="1.21.0.v20220426-0617"/>
-			<unit id="org.eclipse.tm.terminal.connector.remote.feature.feature.group" version="10.7.0.202204200013"/>
-		</location>
 		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib" type="Directory"/>
-		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib/plugins" type="Directory"/>
+		<location path="/Applications/Eclipse.app/Contents/Eclipse" type="Directory"/>
+		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/p2-lib-bundle" type="Directory"/>
 	</locations>
 	<environment>
 		<os>macosx</os>

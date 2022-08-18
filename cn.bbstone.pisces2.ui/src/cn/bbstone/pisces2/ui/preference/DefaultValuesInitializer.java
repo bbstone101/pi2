@@ -17,7 +17,6 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 	public static final String NODE_PATH = "cn.bbstone.pisces2.ui"; //FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName();
 	
 	public DefaultValuesInitializer() {
-//		System.out.println("DefaultValuesInitializer constructed.");
 		log.info("DefaultValuesInitializer constructed.");
 		
 	}
@@ -32,7 +31,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 		IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(NODE_PATH);
 //		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(NODE_PATH);
 		if (preferences != null) {
-			// DefaultScope will not trigger PreferenceChangeEvent
+			// NOTICE!!!: DefaultScope will not trigger PreferenceChangeEvent
 			preferences.addPreferenceChangeListener(new IEclipsePreferences.IPreferenceChangeListener() {
 				@Override
 				public void preferenceChange(PreferenceChangeEvent event) {

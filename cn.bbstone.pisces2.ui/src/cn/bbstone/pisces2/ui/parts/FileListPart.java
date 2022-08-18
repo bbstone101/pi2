@@ -39,7 +39,6 @@ import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.model.FileListItem;
 import cn.bbstone.pisces2.model.FileListService;
-import cn.bbstone.pisces2.ui.parts.mock.Person;
 
 public class FileListPart {
 	private static Logger log = LoggerFactory.getLogger(FileListPart.class);
@@ -206,60 +205,6 @@ public class FileListPart {
 			@Override
 			public Image getImage(Object element) {
 				if (((FileListItem) element).isDelivered()) {
-					return CHECKED;
-				} else {
-					return UNCHECKED;
-				}
-			}
-		});
-
-	}
-
-	private void createColumns2(final Composite parent, final TableViewer viewer) {
-		String[] titles = { "First name", "Last name", "Gender", "Married" };
-		int[] bounds = { 100, 100, 100, 100 };
-
-		// First column is for the first name
-		TableViewerColumn col = createTableViewerColumn(titles[0], bounds[0], 0);
-		col.setLabelProvider(new ColumnLabelProvider() {
-			@Override
-			public String getText(Object element) {
-				Person p = (Person) element;
-				return p.getFirstName();
-			}
-		});
-
-		// Second column is for the last name
-		col = createTableViewerColumn(titles[1], bounds[1], 1);
-		col.setLabelProvider(new ColumnLabelProvider() {
-			@Override
-			public String getText(Object element) {
-				Person p = (Person) element;
-				return p.getLastName();
-			}
-		});
-
-		// now the gender
-		col = createTableViewerColumn(titles[2], bounds[2], 2);
-		col.setLabelProvider(new ColumnLabelProvider() {
-			@Override
-			public String getText(Object element) {
-				Person p = (Person) element;
-				return p.getGender();
-			}
-		});
-
-		// now the status married
-		col = createTableViewerColumn(titles[3], bounds[3], 3);
-		col.setLabelProvider(new ColumnLabelProvider() {
-			@Override
-			public String getText(Object element) {
-				return null;
-			}
-
-			@Override
-			public Image getImage(Object element) {
-				if (((Person) element).isMarried()) {
 					return CHECKED;
 				} else {
 					return UNCHECKED;
