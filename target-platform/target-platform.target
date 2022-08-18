@@ -2,7 +2,6 @@
 <?pde version="3.8"?>
 <target name="target-platform">
 	<locations>
-		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib" type="Directory"/>
 		<location path="/Applications/Eclipse.app/Contents/Eclipse" type="Directory"/>
 		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/p2-lib-bundle" type="Directory"/>
 	</locations>

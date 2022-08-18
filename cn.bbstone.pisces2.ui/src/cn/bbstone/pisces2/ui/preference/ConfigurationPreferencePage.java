@@ -1,6 +1,7 @@
 package cn.bbstone.pisces2.ui.preference;
 
 import org.eclipse.jface.preference.FieldEditorPreferencePage;
+import org.eclipse.jface.preference.RadioGroupFieldEditor;
 import org.eclipse.jface.preference.StringFieldEditor;
 
 public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
@@ -15,7 +16,8 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		addField(new StringFieldEditor("host", "主机IP : ", 20, getFieldEditorParent()));
 		addField(new StringFieldEditor("fileFilter", "过滤器 : ", getFieldEditorParent()));
 		addField(new StringFieldEditor("rootPath", "根路径 : ", getFieldEditorParent()));
-		
+		addField(new RadioGroupFieldEditor("runMode", "运行模式 : ", 2, 
+					new String[][] {{"Server", "server"}, {"Client", "client"}}, getFieldEditorParent()));
 		
 		
 //		addField(new ComboFieldEditor("prefCombo", "A combo field",

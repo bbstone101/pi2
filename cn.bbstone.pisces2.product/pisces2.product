@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?pde version="3.5"?>
 
-<product name="Pisces2" uid="cn.bbstone.pisces2" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="0.0.1" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
-
+<product name="Pi2" uid="cn.bbstone.pisces2" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
    <configIni use="default">
    </configIni>
@@ -16,13 +15,11 @@
 
    <windowImages/>
 
-
    <launcher name="Pisces2Server">
       <win useIco="false">
          <bmp/>
       </win>
    </launcher>
-
 
    <vm>
    </vm>

@@ -51,6 +51,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 			preferences.put("host", host); //"localhost");
 			preferences.put("fileFilter", filter); //".DS_Store,.mvn,.git");
 			preferences.put("rootPath", rootPath); //"/Users/bbstone/workdir/assets");
+			preferences.put("runMode", "server"); // default Pi2 run as server
 			
 //			preferences.put("prefCombo", "value2");
 //			preferences.put("prefColor", StringConverter.asString(new RGB(0, 255, 0)));

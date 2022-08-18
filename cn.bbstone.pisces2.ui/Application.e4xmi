@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ASCII"?>
 <application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_3kZOUAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.application">
-  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pisces2server" label="Pisces2 Server" x="0" y="0" width="1000" height="600">
+  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pisces2server" label="Pi2" tooltip="Pi2" x="0" y="0" width="1000" height="600">
     <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
       <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
         <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="60">
@@ -27,17 +27,17 @@
       </children>
     </children>
     <mainMenu xmi:id="_WuVvkAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.main">
-      <children xsi:type="menu:Menu" xmi:id="_fCohAAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.server" label="Server">
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_CcI10AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledmenuitem.config" label="Configuration" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/Settings16.png" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
+      <children xsi:type="menu:Menu" xmi:id="_fCohAAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.server" label="&#x64cd;&#x4f5c;">
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_CcI10AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledmenuitem.config" label="&#x8bbe;&#x7f6e;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/Settings16.png" tooltip="Configuration" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
         <children xsi:type="menu:MenuSeparator" xmi:id="_0E51EAfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.menuseparator.1"/>
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_iNJVMAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.startup" label="Startup" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/start16.png" command="_osdM4AGCEe2tQYkSOXpwpw"/>
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_m8dkAAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.shutdown" label="Shutdown" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/stop16.png" command="_DpieYAGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_iNJVMAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.startup" label="&#x542f;&#x52a8;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/start16.png" tooltip="Startup" command="_osdM4AGCEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_m8dkAAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.shutdown" label="&#x505c;&#x6b62;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/stop16.png" tooltip="Shutdown" command="_DpieYAGDEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:MenuSeparator" xmi:id="_qMbf8AGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menuseparator.0"/>
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_rPiiwAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.exit" label="Exit" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/exit16.png" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_rPiiwAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.exit" label="&#x5173;&#x95ed;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/exit16.png" tooltip="Exit" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
       </children>
-      <children xsi:type="menu:Menu" xmi:id="_uTwhsAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.help" label="Help">
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_wt0JUAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.guideline" label="Guideline" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/help16.png" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_y9iwQAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.checkupdate" label="Check for Update" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/update16.png" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
+      <children xsi:type="menu:Menu" xmi:id="_uTwhsAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.help" label="&#x5e2e;&#x52a9;">
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_wt0JUAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.guideline" label="&#x6559;&#x7a0b;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/help16.png" tooltip="Guideline" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_y9iwQAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.checkupdate" label="&#x68c0;&#x67e5;&#x66f4;&#x65b0;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/update16.png" tooltip="Check for Update" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
       </children>
     </mainMenu>
     <trimBars xmi:id="_kbiH0AISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.trimbar.top">
@@ -46,7 +46,7 @@
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_aMyJ8AIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.0"/>
         <children xsi:type="menu:HandledToolItem" xmi:id="_fv1_UAITEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.shutdown" label="&#x505c;&#x6b62;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/stop24.png" tooltip="&#x505c;&#x6b62;" command="_DpieYAGDEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_yQMfoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.1"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_7l-Z0AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.config" label="&#x914d;&#x7f6e;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/Settings24.png" tooltip="&#x914d;&#x7f6e;" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_7l-Z0AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.config" label="&#x8bbe;&#x7f6e;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/Settings24.png" tooltip="&#x8bbe;&#x7f6e;" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_SDKm4AhIEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.toolbarseparator.2"/>
         <children xsi:type="menu:HandledToolItem" xmi:id="_SyB4AAhIEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.handledtoolitem.close" label="&#x5173;&#x95ed;&#x9000;&#x51fa;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/exit24.png" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
       </children>

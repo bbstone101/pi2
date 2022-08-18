@@ -139,7 +139,7 @@ public class SavePointPart {
 		log.info(this.getClass().getSimpleName() + " @PostConstruct method called.");
 		
 		
-		initFormData();
+//		initFormData();
 	}
 	
 	private void initFormData() {
