@@ -7,7 +7,7 @@ import org.eclipse.e4.core.di.annotations.Execute;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cn.bbstone.pisces2.model.LogsService;
+import cn.bbstone.e4.ui.service.LogsService;
 
 public class TestLogHandler {
 	private Logger log = LoggerFactory.getLogger(TestLogHandler.class);

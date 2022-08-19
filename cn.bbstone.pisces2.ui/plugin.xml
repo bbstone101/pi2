@@ -2,14 +2,6 @@
 <plugin>
 
    <extension
-         id="cn.bbstone.pisces2.ui.fragment"
-         point="org.eclipse.e4.workbench.model">
-      <fragment
-            uri="fragment.e4xmi"
-            apply="always">
-      </fragment>
-   </extension>
-   <extension
          id="product"
          point="org.eclipse.core.runtime.products">
       <product

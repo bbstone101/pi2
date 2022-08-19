@@ -10,7 +10,7 @@
 		<version>1.0.0</version>
 	</parent>
 
-	<artifactId>cn.bbstone.e4.ui.logview</artifactId>
+	<artifactId>cn.bbstone.e4.ui.logpart</artifactId>
 	<packaging>eclipse-plugin</packaging>
 
 

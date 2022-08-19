@@ -1,10 +1,10 @@
-package cn.bbstone.pisces2.services.internal;
+package cn.bbstone.e4.ui.service.impl;
 
 import org.osgi.service.component.annotations.Component;
 
 import cn.bbstone.e4.ui.logview.LogsIOConsole;
 import cn.bbstone.e4.ui.logview.LogsIOConsoleOutputStream;
-import cn.bbstone.pisces2.model.LogsService;
+import cn.bbstone.e4.ui.service.LogsService;
 
 @Component
 public class LogsServiceImpl implements LogsService {

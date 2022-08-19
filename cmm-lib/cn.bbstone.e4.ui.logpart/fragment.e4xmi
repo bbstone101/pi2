@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ASCII"?>
+<fragment:ModelFragments xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:commands="http://www.eclipse.org/ui/2010/UIModel/application/commands" xmlns:fragment="http://www.eclipse.org/ui/2010/UIModel/fragment" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_z14ncB_WEe2cmIsaSQZI1Q">
+  <imports xsi:type="commands:Command" xmi:id="_Fi2mMB_cEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.command.testlog"/>
+  <imports xsi:type="commands:Command" xmi:id="_1Z-osB_cEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.command.log.clear_co"/>
+  <imports xsi:type="commands:Command" xmi:id="_3CthEB_cEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.command.log.wordwrap"/>
+  <imports xsi:type="commands:Command" xmi:id="_4rWS0B_cEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.command.log.lock_co"/>
+  <fragments xsi:type="fragment:StringModelFragment" xmi:id="_AzpeYB_XEe2cmIsaSQZI1Q" featurename="children" parentElementId="cn.bbstone.e4.ui.partstack.logs">
+    <elements xsi:type="basic:Part" xmi:id="_BgKwsB_YEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.part.logs" contributionURI="bundleclass://cn.bbstone.e4.ui.logpart/cn.bbstone.e4.ui.parts.LogsPart" label="&#x65e5;&#x5fd7;" iconURI="platform:/plugin/cn.bbstone.e4.ui.logpart/icons/console/console_view.png">
+      <toolbar xmi:id="_8hmIcB_YEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.toolbar.logs">
+        <children xsi:type="menu:HandledToolItem" xmi:id="_uX5NYB_ZEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.logpart.handledtoolitem.testlog" label="TestLog" command="_Fi2mMB_cEe2cmIsaSQZI1Q"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_7HNRQB_cEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.logpart.handledtoolitem.logsclean" accessibilityPhrase="" label="Clear" iconURI="platform:/plugin/cn.bbstone.e4.ui.logpart/icons/console/clear_co.png" tooltip="&#x6e05;&#x7a7a;" command="_1Z-osB_cEe2cmIsaSQZI1Q"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_NMHoMB_dEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.logpart.handledtoolitem.logswrap" label="WordWrap" iconURI="platform:/plugin/cn.bbstone.e4.ui.logpart/icons/console/wordwrap.png" tooltip="&#x81ea;&#x52a8;&#x6362;&#x884c;" command="_3CthEB_cEe2cmIsaSQZI1Q"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_hQDQkB_dEe2cmIsaSQZI1Q" elementId="cn.bbstone.e4.ui.logpart.handledtoolitem.logslock" label="LockConsole" iconURI="platform:/plugin/cn.bbstone.e4.ui.logpart/icons/console/lock_co.png" tooltip="&#x9501;&#x5b9a;" command="_4rWS0B_cEe2cmIsaSQZI1Q"/>
+      </toolbar>
+    </elements>
+  </fragments>
+</fragment:ModelFragments>
