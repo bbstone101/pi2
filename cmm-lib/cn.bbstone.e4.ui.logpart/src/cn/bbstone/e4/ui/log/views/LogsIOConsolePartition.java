@@ -12,7 +12,7 @@
  *     IBM Corporation - initial API and implementation
  *     Paul Pazderski  - Bug 548356: Removed error prone handling of input content from input partition.
  *******************************************************************************/
-package cn.bbstone.e4.ui.logview;
+package cn.bbstone.e4.ui.log.views;
 
 import org.eclipse.jface.text.ITypedRegion;
 import org.eclipse.swt.custom.StyleRange;

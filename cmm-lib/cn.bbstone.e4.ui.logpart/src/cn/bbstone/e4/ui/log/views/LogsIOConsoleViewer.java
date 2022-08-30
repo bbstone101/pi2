@@ -13,7 +13,7 @@
  *     vogella GmbH - Bug 287303 - [patch] Add Word Wrap action to Console View
  *     Paul Pazderski  - Bug 550621 - improved verification of user input
  *******************************************************************************/
-package cn.bbstone.e4.ui.logview;
+package cn.bbstone.e4.ui.log.views;
 
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.ui.console.IOConsole;

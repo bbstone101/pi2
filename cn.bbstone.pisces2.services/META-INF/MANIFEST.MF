@@ -18,6 +18,5 @@ Require-Bundle: org.slf4j.api;bundle-version="1.7.30",
  netty-all;bundle-version="4.1.42"
 Bundle-ClassPath: .
 Service-Component: OSGI-INF/cn.bbstone.pisces2.services.internal.FileListServiceImpl.xml,
- OSGI-INF/cn.bbstone.e4.ui.service.impl.LogsServiceImpl.xml,
  OSGI-INF/cn.bbstone.pisces2.services.internal.SavepointServiceImpl.xml,
  OSGI-INF/cn.bbstone.pisces2.services.internal.ServerConfigServiceImpl.xml

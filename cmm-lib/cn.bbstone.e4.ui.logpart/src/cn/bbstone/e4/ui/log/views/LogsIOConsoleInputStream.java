@@ -12,7 +12,7 @@
  *     IBM Corporation - initial API and implementation
  *     Patrik Suzzi <psuzzi@gmail.com> - Bug 507661
  *******************************************************************************/
-package cn.bbstone.e4.ui.logview;
+package cn.bbstone.e4.ui.log.views;
 
 import java.io.IOException;
 import java.io.InputStream;

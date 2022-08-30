@@ -13,10 +13,6 @@
                value="bundleclass://au.com.cybersearch2.statusbar.example/au.com.cybersearch2.statusbar.example.E4LifeCycle">
          </property>
          <property
-               name="applicationCSS"
-               value="platform:/plugin/au.com.cybersearch2.statusbar.example/css/default.css">
-         </property>
-         <property
                name="appName"
                value="au.com.cybersearch2.statusbar.example">
          </property>

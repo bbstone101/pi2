@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 	<property name="log.path" value="${user.home}/logs"/>
+	
 	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
 			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%line - %msg%n</pattern>
 		</encoder>
 	</appender>
+	
+	
+	<appender name="STDOUT2" class="cn.bbstone.e4.ui.log.appender.E4LogbackAppender">
+<!-- 	<appender name="STDOUT2" class="cn.bbstone.pisces2.ui.test.TestAppender"> -->
+		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%line - %msg%n</pattern>
+		</encoder>
+	</appender>
+	
 	<appender name="prod_console" class="ch.qos.logback.core.ConsoleAppender">
 		<encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
 			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level - %msg%n</pattern>
@@ -28,7 +38,8 @@
 <!-- 	<root level="DEBUG">-->
 	<root level="INFO">
 		<appender-ref ref="STDOUT" />
+		<appender-ref ref="STDOUT2" />
 		<!-- <appender-ref ref="prod_console" /> -->
-		<!-- <appender-ref ref="file" /> -->
+		<appender-ref ref="file" />
 	</root>
 </configuration>

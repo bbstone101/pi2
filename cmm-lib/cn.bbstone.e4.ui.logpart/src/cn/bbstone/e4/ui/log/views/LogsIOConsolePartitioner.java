@@ -19,7 +19,7 @@
  *                          Bug 365770: Race condition in console clearing
  *                          Bug 553282: Support interpretation of \f and \v in console output
  *******************************************************************************/
-package cn.bbstone.e4.ui.logview;
+package cn.bbstone.e4.ui.log.views;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -58,8 +58,8 @@ import org.eclipse.ui.console.IConsoleDocumentPartitionerExtension;
 import org.eclipse.ui.console.IOConsole;
 import org.eclipse.ui.internal.console.IOConsolePartitioner;
 
-import cn.bbstone.e4.ui.job.E4UIJob;
-import cn.bbstone.e4.ui.job.E4WorkbenchJob;
+import cn.bbstone.e4.ui.log.job.E4UIJob;
+import cn.bbstone.e4.ui.log.job.E4WorkbenchJob;
 
 
 

@@ -1,4 +1,4 @@
-package cn.bbstone.e4.ui.parts;
+package cn.bbstone.e4.ui.log.parts;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
@@ -9,12 +9,17 @@ import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.eclipse.e4.ui.model.application.MApplication;
 import org.eclipse.swt.widgets.Composite;
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.FrameworkUtil;
+import org.osgi.framework.ServiceReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cn.bbstone.e4.ui.logview.LogsIOConsole;
-import cn.bbstone.e4.ui.logview.LogsIOConsoleViewer;
-import cn.bbstone.e4.ui.service.LogsService;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import cn.bbstone.e4.ui.log.appender.E4LogbackAppender;
+import cn.bbstone.e4.ui.log.service.LogsService;
+import cn.bbstone.e4.ui.log.views.LogsIOConsole;
+import cn.bbstone.e4.ui.log.views.LogsIOConsoleViewer;
 
 public class LogsPart {
 	private static Logger log = LoggerFactory.getLogger(LogsPart.class);
@@ -25,10 +30,24 @@ public class LogsPart {
 	@Inject
 	private LogsService logsService;
 	
+//	@Inject
+	private E4LogbackAppender<ILoggingEvent> e4LogbackAppender;
+	
 	private LogsIOConsole ioConsole;
 
 	@Inject // Display display, WorkbenchAdvisor advisor,
 	public LogsPart(MApplication app, IEclipseContext appContext) {
+//		this.e4LogbackAppender = (E4LogbackAppender<ILoggingEvent>) appContext.get(E4LogbackAppender.class.getName());
+//		ServiceReference<?> ref = Activator.getServiceReference(E4LogbackAppender.class);
+//		this.e4LogbackAppender = (E4LogbackAppender<ILoggingEvent>)Activator.get.getService(ref);
+		
+		BundleContext bundleContext = FrameworkUtil.getBundle(getClass()).getBundleContext();
+		@SuppressWarnings("rawtypes")
+		ServiceReference<E4LogbackAppender> logser = bundleContext.getServiceReference(E4LogbackAppender.class);
+		@SuppressWarnings("unchecked")
+		E4LogbackAppender<ILoggingEvent> e4LogAppender = bundleContext.getService(logser);
+        this.e4LogbackAppender = e4LogAppender;
+        
 		log.info((this.getClass().getSimpleName() + " constructed"));
 	}
 
@@ -40,7 +59,10 @@ public class LogsPart {
 		LogsIOConsoleViewer consoleViewer = new LogsIOConsoleViewer(parent, ioConsole);
 		consoleViewer.setWordWrap(true);
 		consoleViewer.setAutoScroll(true);
-		logsService.setIOConsole(ioConsole);
+		logsService.setLogConsole(ioConsole);
+		logsService.setLogOutputStream(ioConsole.newOutputStream());
+		
+		e4LogbackAppender.setLogsService(logsService);
 
 //		oputs = ioConsole.newOutputStream();
 //		logsPartView.setOputs(oputs);

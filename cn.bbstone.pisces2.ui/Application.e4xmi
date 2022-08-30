@@ -50,13 +50,23 @@
   <handlers xmi:id="_EYTMYAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.guideline" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.GuidelineHandler" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
   <handlers xmi:id="_G9nBwAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.checkupdate" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.CheckUpdateHandler" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
   <handlers xmi:id="_3glWQAGHEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.about" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.AboutHandler" command="_19qyAAGHEe2tQYkSOXpwpw"/>
-  <handlers xmi:id="_FfThEAOPEe2swMXiEQBBLQ" elementId="cn.bbstone.pisces2.ui.handler.testlog" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.TestLogHandler" command="_DAG6wAOPEe2swMXiEQBBLQ"/>
+  <handlers xmi:id="_FfThEAOPEe2swMXiEQBBLQ" elementId="cn.bbstone.pisces2.ui.handler.testlog" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.logpart.TestLogHandler" command="_DAG6wAOPEe2swMXiEQBBLQ"/>
   <handlers xmi:id="_RSOgUAfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handler.config" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.ConfigHandler" command="_V-kToAfTEe2MtKfb1uWSJQ"/>
   <handlers xmi:id="_uuiT4AgAEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handler.preference" contributionURI="bundleclass://com.opcoach.e4.preferences/com.opcoach.e4.preferences.handlers.E4PreferencesHandler" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
-  <handlers xmi:id="_LsyvkAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.clear" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.LogClearHandler" command="_49KnsAy5Ee2He5_7awse7A"/>
-  <handlers xmi:id="_R7npUAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.wordwrap" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.LogWordWrapHandler" command="_9muMwAy5Ee2He5_7awse7A"/>
-  <handlers xmi:id="_Ve_pcAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.lock" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.LogLockHandler" command="_A98AMAy6Ee2He5_7awse7A"/>
+  <handlers xmi:id="_LsyvkAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.clear" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.logpart.LogClearHandler" command="_49KnsAy5Ee2He5_7awse7A"/>
+  <handlers xmi:id="_R7npUAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.wordwrap" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.logpart.LogWordWrapHandler" command="_9muMwAy5Ee2He5_7awse7A"/>
+  <handlers xmi:id="_Ve_pcAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.lock" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.logpart.LogLockHandler" command="_A98AMAy6Ee2He5_7awse7A"/>
   <handlers xmi:id="_LRMPwBYdEe24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.handler.fragment.pause" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.PauseHandler" command="_jTGpQBYgEe24xql302z1Ug"/>
+  <bindingTables xmi:id="_4Yzj0CQaEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.bindingtable.0" bindingContext="_VfYVkCQUEe2cmIsaSQZI1Q">
+    <bindings xmi:id="_FkXmMCQbEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.keybinding.m1a" keySequence="CTRL+A" command="_19qyAAGHEe2tQYkSOXpwpw"/>
+    <bindings xmi:id="_Nys5kCQbEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.keybinding.m1q" keySequence="M1+Q" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
+    <bindings xmi:id="_triogCQdEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.keybinding.m1p" keySequence="CTRL+P" command="_V-kToAfTEe2MtKfb1uWSJQ"/>
+    <bindings xmi:id="_ymzooCQdEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.keybinding.m1h" keySequence="M1+H" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
+  </bindingTables>
+  <rootContext xmi:id="_VfYVkCQUEe2cmIsaSQZI1Q" elementId="org.eclipse.ui.contexts.dialogAndWindow" name="In Dialog and Windows">
+    <children xmi:id="_beaf0CQUEe2cmIsaSQZI1Q" elementId="org.eclipse.ui.contexts.window" name="In Windows"/>
+    <children xmi:id="_XqeUICQUEe2cmIsaSQZI1Q" elementId="org.eclipse.ui.contexts.dialog" name="In Dialogs"/>
+  </rootContext>
   <commands xmi:id="_osdM4AGCEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.startup" commandName="Startup"/>
   <commands xmi:id="_DpieYAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.shutdown" commandName="Shutdown"/>
   <commands xmi:id="_FVXuEAGDEe2tQYkSOXpwpw" elementId="org.eclipse.ui.file.exit" commandName="Exit"/>

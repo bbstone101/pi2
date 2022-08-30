@@ -11,7 +11,7 @@
  * Contributors:
  *     IBM - Initial API and implementation
  *******************************************************************************/
-package cn.bbstone.e4.ui.job;
+package cn.bbstone.e4.ui.log.job;
 
 import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.jobs.IJobChangeEvent;

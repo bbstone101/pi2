@@ -12,7 +12,7 @@
  *     IBM Corporation - initial API and implementation
  *     Remy Chi Jian Suen <remy.suen@gmail.com> - Bug 214424 IOConsole(String, String, ImageDescriptor, String, boolean) constructor is missing api javadoc
  *******************************************************************************/
-package cn.bbstone.e4.ui.logview;
+package cn.bbstone.e4.ui.log.views;
 
 import java.io.Closeable;
 import java.io.IOException;
@@ -31,6 +31,8 @@ import org.eclipse.ui.console.IConsoleDocumentPartitioner;
 import org.eclipse.ui.console.IOConsoleInputStream;
 import org.eclipse.ui.console.TextConsole;
 
+import cn.bbstone.e4.ui.log.logger.ILogConsole;
+
 /**
  * A console that displays text from I/O streams. An I/O console can have multiple
  * output streams connected to it and provides one input stream connected to the
@@ -48,7 +50,7 @@ import org.eclipse.ui.console.TextConsole;
  * @author bbstone
  *
  */
-public class LogsIOConsole extends TextConsole {
+public class LogsIOConsole extends TextConsole implements ILogConsole {
 	
 
 	/**

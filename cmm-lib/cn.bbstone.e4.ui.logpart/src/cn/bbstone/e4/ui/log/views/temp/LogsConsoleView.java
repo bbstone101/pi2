@@ -1,4 +1,4 @@
-package cn.bbstone.e4.ui.logview.temp;
+package cn.bbstone.e4.ui.log.views.temp;
 
 import java.io.IOException;
 import java.io.OutputStream;

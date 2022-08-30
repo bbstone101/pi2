@@ -12,7 +12,7 @@
  *     IBM Corporation - initial API and implementation
  *     Patrik Suzzi <psuzzi@gmail.com> - Bug 507661
  *******************************************************************************/
-package cn.bbstone.e4.ui.logview;
+package cn.bbstone.e4.ui.log.views;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -22,6 +22,8 @@ import org.eclipse.debug.internal.core.StreamDecoder;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.ui.WorkbenchEncoding;
 import org.eclipse.ui.console.IConsoleConstants;
+
+import cn.bbstone.e4.ui.log.logger.ILogOutputStream;
 
 
 /**
@@ -49,7 +51,7 @@ import org.eclipse.ui.console.IConsoleConstants;
  * 
  */
 @SuppressWarnings("restriction")
-public class LogsIOConsoleOutputStream extends OutputStream {
+public class LogsIOConsoleOutputStream extends OutputStream implements ILogOutputStream {
 
 //	private IOConsoleOutputStream ioConsoleOutputStream;
 

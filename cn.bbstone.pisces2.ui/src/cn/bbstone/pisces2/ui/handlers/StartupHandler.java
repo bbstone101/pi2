@@ -70,16 +70,16 @@ public class StartupHandler {
 	
 	
 	private RunMode startMode() {
-		boolean spExists = Files.exists(Paths.get(FLIUtil.getServerSpPathStr()));
-		boolean idxExists = Files.exists(Paths.get(FLIUtil.getServerIdxPathStr()));
-		if (spExists && idxExists) { //run before
-			FliSavePoint sp = FLIUtil.readServerSavePoint();
-			if (sp.getFileNo() > 0 && sp.getCount() == sp.getFileNo()) {
-				return RunMode.RERUN;
-			} else {
-				return RunMode.CONTINUE;
-			}
-		}
+//		boolean spExists = Files.exists(Paths.get(FLIUtil.getServerSpPathStr()));
+//		boolean idxExists = Files.exists(Paths.get(FLIUtil.getServerIdxPathStr()));
+//		if (spExists && idxExists) { //run before
+//			FliSavePoint sp = FLIUtil.readServerSavePoint();
+//			if (sp.getFileNo() > 0 && sp.getCount() == sp.getFileNo()) {
+//				return RunMode.RERUN;
+//			} else {
+//				return RunMode.CONTINUE;
+//			}
+//		}
 		return RunMode.NEW;
 	}
 	
