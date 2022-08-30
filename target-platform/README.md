@@ -1,7 +1,9 @@
 # target-platform
-	target-platform是设置插件项目的依赖其他的插件的总集合，即，插件项目中依赖的所有其他插件，都必须在target-platform定义的集合内选择，在target-platform之外的插件不可见。
+	target-platform是设置插件项目的依赖其他的插件的总集合，即，插件项目中依赖的所有其他插件，
+	都必须在target-platform定义的集合内选择，在target-platform之外的插件不可见。
 
 ## 介绍
+
 target-platform.target
 
 主要有两个目录（Eclipse和pi2-lib-bundle）如下：
