@@ -117,7 +117,7 @@ public class Activator implements BundleActivator {
 		encoder.setLayout(layout);
 
 		e4Appender.setEncoder(encoder);
-		e4Appender.start();
+		//e4Appender.start(); // NOTICE: not start now, should start @LogPart, after set logService(get ouputStream and set) to this appender
 		
 		Logger rootLogger = context.getLogger(Logger.ROOT_LOGGER_NAME);
 		rootLogger.addAppender(e4Appender);

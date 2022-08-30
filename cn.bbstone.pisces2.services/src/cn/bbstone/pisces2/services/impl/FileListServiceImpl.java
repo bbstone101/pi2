@@ -1,4 +1,4 @@
-package cn.bbstone.pisces2.services.internal;
+package cn.bbstone.pisces2.services.impl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,7 +7,7 @@ import org.osgi.service.component.annotations.Component;
 
 import cn.bbstone.pisces2.comm.fli.FliIndex;
 import cn.bbstone.pisces2.model.FileListItem;
-import cn.bbstone.pisces2.model.FileListService;
+import cn.bbstone.pisces2.service.FileListService;
 import cn.bbstone.pisces2.util.FLIUtil;
 
 @Component

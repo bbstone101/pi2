@@ -1,4 +1,6 @@
-package cn.bbstone.pisces2.model;
+package cn.bbstone.pisces2.service;
+
+import cn.bbstone.pisces2.model.Config;
 
 public interface ConfigService {
 

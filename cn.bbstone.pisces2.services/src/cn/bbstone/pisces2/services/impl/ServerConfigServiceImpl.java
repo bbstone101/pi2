@@ -1,11 +1,11 @@
-package cn.bbstone.pisces2.services.internal;
+package cn.bbstone.pisces2.services.impl;
 
 import org.osgi.service.component.annotations.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.model.Config;
-import cn.bbstone.pisces2.model.ConfigService;
+import cn.bbstone.pisces2.service.ConfigService;
 
 
 @Component

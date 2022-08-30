@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.model.Savepoint;
-import cn.bbstone.pisces2.model.SavepointService;
+import cn.bbstone.pisces2.service.SavepointService;
 import cn.bbstone.pisces2.ui.base.SWTResourceManager;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;

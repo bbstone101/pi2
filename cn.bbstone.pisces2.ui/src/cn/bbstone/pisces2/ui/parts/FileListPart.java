@@ -38,7 +38,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.model.FileListItem;
-import cn.bbstone.pisces2.model.FileListService;
+import cn.bbstone.pisces2.service.FileListService;
 
 public class FileListPart {
 	private static Logger log = LoggerFactory.getLogger(FileListPart.class);

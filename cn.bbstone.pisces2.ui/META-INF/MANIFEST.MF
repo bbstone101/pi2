@@ -41,5 +41,6 @@ Import-Package: cn.bbstone.e4.ui.log.appender,
  org.slf4j.spi;version="1.7.30"
 Automatic-Module-Name: cn.bbstone.pisces2.ui
 Service-Component: 
+ OSGI-INF/cn.bbstone.pisces2.ui.job.JobServiceImpl.xml
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-11

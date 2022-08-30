@@ -20,7 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.model.Config;
-import cn.bbstone.pisces2.model.ConfigService;
+import cn.bbstone.pisces2.service.ConfigService;
 import cn.bbstone.pisces2.ui.views.ConfigTitleAreaDialog;
 
 public class ConfigHandler {

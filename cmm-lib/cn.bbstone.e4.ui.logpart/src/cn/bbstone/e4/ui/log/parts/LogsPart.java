@@ -61,8 +61,9 @@ public class LogsPart {
 		consoleViewer.setAutoScroll(true);
 		logsService.setLogConsole(ioConsole);
 		logsService.setLogOutputStream(ioConsole.newOutputStream());
-		
+		// NOTICE: need logsService.getLogOutputStream() for appender to start up e4LogbackAppender
 		e4LogbackAppender.setLogsService(logsService);
+		e4LogbackAppender.start();
 
 //		oputs = ioConsole.newOutputStream();
 //		logsPartView.setOputs(oputs);
