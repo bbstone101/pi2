@@ -1,5 +1,5 @@
 # target-platform
-target-platform是设置插件项目的依赖其他的插件的总集合，即，插件项目中依赖的所有其他插件，都必须在target-platform定义的集合内选择，在target-platform之外的插件不可见。
+	target-platform是设置插件项目的依赖其他的插件的总集合，即，插件项目中依赖的所有其他插件，都必须在target-platform定义的集合内选择，在target-platform之外的插件不可见。
 
 ## 介绍
 target-platform.target
@@ -13,7 +13,9 @@ target-platform.target
 
 
 ### Eclipse目录
+
 	Eclipse目录是指向安装Eclipse的路径，使用的Eclipse IDE 版本信息如下：
+	
 	
 ```
 Eclipse IDE for RCP and RAP Developers (includes Incubating components)
@@ -23,8 +25,11 @@ Build id: 20220609-1112
 ```
 
 ### pi2-lib-bundle
-	依赖的第三方的bundle如下：
+
 	（TODO： 由于当前处于开发阶段，版本尚未稳定，等版本稳定后，再将实际依赖的第三方bundle上传到项目源码目录或上传到另外新创建的一个库）
+	依赖的第三方的bundle如下：
+	
+	
 ```
 pi2-lib-bundle
 └── plugins
