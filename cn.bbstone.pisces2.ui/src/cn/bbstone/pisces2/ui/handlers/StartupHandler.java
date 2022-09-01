@@ -5,6 +5,7 @@ import javax.inject.Named;
 
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
+import org.eclipse.e4.core.services.events.IEventBroker;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.eclipse.e4.ui.services.IServiceConstants;
 import org.eclipse.e4.ui.workbench.IWorkbench;
@@ -15,10 +16,15 @@ import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.server.FileServer;
 import cn.bbstone.pisces2.ui.job.JobService;
+import cn.bbstone.pisces2.ui.views.StatusBarView.Events;
+import cn.bbstone.pisces2.ui.views.statusbar.OperationEnum;
 
 public class StartupHandler {
 	
 	private static Logger log = LoggerFactory.getLogger(StartupHandler.class);
+	
+	@Inject
+	IEventBroker eventBroker;
 	
 	@Inject
 	private UISynchronize sync;
@@ -36,6 +42,10 @@ public class StartupHandler {
 //		System.out.println((this.getClass().getSimpleName() + " called"));
 		log.info((this.getClass().getSimpleName() + " called"));
 
+		// TODO check config setting run as server or client
+		eventBroker.post(Events.OPERATION, OperationEnum.s2_loading_server.getDisplayText());
+//		eventBroker.post(Events.OPERATION, OperationEnum.s2_loading_client.getDisplayText());
+		
 		// check if savepoint file & fli.idx file exists
 
 		// if exists(sp & idx)
@@ -57,9 +67,17 @@ public class StartupHandler {
 			// TODO startup server in another thread, or will be block
 			jobService.newJob(sync, "start server/client", () -> {
 				FileServer.startup();
+				log.info("server starting...");
 			}, ()-> {
+				// TODO job will not run here... why?
+				
+				log.info("enable/disable UI menu/buttons, update status, etc.");
 				// enable/disable UI menu/buttons, update status, etc.
+				
+				
 			});
+			// if server startup successfully, update statusbar operation msg
+//			eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
 			break;
 		case CONTINUE:
 			if (MessageDialog.openConfirm(shell, "Confirmation", "Do you want to exit?")) {

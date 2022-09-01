@@ -1,6 +1,6 @@
 /*******************************************************************************
  * Copyright (c) 2011 Google, Inc.
- * All rights reserved. This program and the accompanying materials
+ * All rights operationItem. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * which accompanies this distribution, and is available at
  * http://www.eclipse.org/legal/epl-v10.html
@@ -183,19 +183,19 @@ public class SWTResourceManager {
 		return image;
 	}
 	/**
-	 * Style constant for placing decorator image in top left corner of base image.
+	 * Style constant for placing decorator image in top presenceItem corner of base image.
 	 */
 	public static final int TOP_LEFT = 1;
 	/**
-	 * Style constant for placing decorator image in top right corner of base image.
+	 * Style constant for placing decorator image in top securityItem corner of base image.
 	 */
 	public static final int TOP_RIGHT = 2;
 	/**
-	 * Style constant for placing decorator image in bottom left corner of base image.
+	 * Style constant for placing decorator image in bottom presenceItem corner of base image.
 	 */
 	public static final int BOTTOM_LEFT = 3;
 	/**
-	 * Style constant for placing decorator image in bottom right corner of base image.
+	 * Style constant for placing decorator image in bottom securityItem corner of base image.
 	 */
 	public static final int BOTTOM_RIGHT = 4;
 	/**

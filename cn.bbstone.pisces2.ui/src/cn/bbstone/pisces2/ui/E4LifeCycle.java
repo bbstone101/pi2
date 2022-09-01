@@ -23,32 +23,35 @@ import org.eclipse.swt.widgets.Shell;
 import au.com.cybersearch2.controls.ControlFactory;
 import au.com.cybersearch2.controls.ImageFactory;
 import au.com.cybersearch2.statusbar.StatusBar;
-import cn.bbstone.pisces2.ui.views.statusbar.ExampleStatusBar;
-import cn.bbstone.pisces2.ui.views.statusbar.PresenceImageFactory;
+import cn.bbstone.pisces2.ui.views.StatusBarView;
 
 public class E4LifeCycle {
 	// MTRIMMED_WINDOW_ID must be same as ID of the Application.e4xmi top Trimmed Window
 	public static final String MTRIMMED_WINDOW_ID = "cn.bbstone.pisces2.ui.trimmedwindow.pisces2server";
 	 
 	ImageFactory imageFactory;
-    ExampleStatusBar exampleStatusBar;
+//    ExampleStatusBar exampleStatusBar;
+    StatusBarView statusBarView;
     
 //	private Shell shell;
     @PostContextCreate
     void postContextCreate(@Named(IServiceConstants.ACTIVE_SHELL) Shell shell, IEclipseContext workbenchContext) {
 //    	this.shell = shell;
-    	
     	workbenchContext.set(ControlFactory.class, new ControlFactory());
         workbenchContext.set(StatusBar.class, new StatusBar());
         imageFactory = ContextInjectionFactory.make(ImageFactory.class, workbenchContext);
         workbenchContext.set(ImageFactory.class, imageFactory);
+        
         // Install image and SWT widget factories
         imageFactory.setResourceBundle(Activator.getBundle());
-        imageFactory.registerCustomFactory(new PresenceImageFactory());
-        exampleStatusBar = ContextInjectionFactory.make(ExampleStatusBar.class, workbenchContext);
+//        imageFactory.registerCustomFactory(new PresenceImageFactory());
         
-        // Window static method used to get logo in top left windows 
-        Image[] imageArray = new Image[]{imageFactory.getImage("icons/statusbar/sample.png")};
+//        exampleStatusBar = ContextInjectionFactory.make(ExampleStatusBar.class, workbenchContext);
+        statusBarView = ContextInjectionFactory.make(StatusBarView.class, workbenchContext);
+        
+        // Window static method used to get logo in top presenceItem windows 
+//        Image[] imageArray = new Image[]{imageFactory.getImage("icons/statusbar/sample.png")};
+        Image[] imageArray = new Image[]{imageFactory.getImage("icons/pi32.png")};
         Window.setDefaultImages(imageArray);
         
     }

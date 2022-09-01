@@ -104,40 +104,7 @@ public class SavePointPart {
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
 		
-		Label label = new Label(parent, SWT.SEPARATOR | SWT.HORIZONTAL);
-		FormData fd_label = new FormData();
-		fd_label.top = new FormAttachment(lblCount, -2, SWT.TOP);
-		fd_label.right = new FormAttachment(lblFileNo, 0, SWT.RIGHT);
-		fd_label.bottom = new FormAttachment(lblCount, -1);
-		fd_label.left = new FormAttachment(lblFliidx, 0, SWT.LEFT);
-		label.setLayoutData(fd_label);
-		
-		Label label_1 = new Label(parent, SWT.SEPARATOR | SWT.HORIZONTAL);
-		FormData fd_label_1 = new FormData();
-		fd_label_1.bottom = new FormAttachment(lblCount, 7, SWT.BOTTOM);
-		fd_label_1.top = new FormAttachment(lblCount, 6);
-		fd_label_1.right = new FormAttachment(0, 94);
-		fd_label_1.left = new FormAttachment(0, 10);
-		label_1.setLayoutData(fd_label_1);
-		
-		Label label_2 = new Label(parent, SWT.SEPARATOR | SWT.HORIZONTAL);
-		FormData fd_label_2 = new FormData();
-		fd_label_2.top = new FormAttachment(lblFileNo, 6);
-		fd_label_2.right = new FormAttachment(lblFileNo, 0, SWT.RIGHT);
-		fd_label_2.bottom = new FormAttachment(lblUpdateTime);
-		fd_label_2.left = new FormAttachment(lblFliidx, 0, SWT.LEFT);
-		label_2.setLayoutData(fd_label_2);
-		
-		Label label_3 = new Label(parent, SWT.SEPARATOR | SWT.HORIZONTAL);
-		FormData fd_label_3 = new FormData();
-		fd_label_3.bottom = new FormAttachment(lblUpdateTime, 7, SWT.BOTTOM);
-		fd_label_3.top = new FormAttachment(lblUpdateTime, 6);
-		fd_label_3.right = new FormAttachment(0, 94);
-		fd_label_3.left = new FormAttachment(0, 10);
-		label_3.setLayoutData(fd_label_3);
-//		System.out.println(this.getClass().getSimpleName() + " @PostConstruct method called.");
 		log.info(this.getClass().getSimpleName() + " @PostConstruct method called.");
-		
 		
 //		initFormData();
 	}

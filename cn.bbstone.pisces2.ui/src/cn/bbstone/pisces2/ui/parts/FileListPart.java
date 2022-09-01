@@ -39,6 +39,7 @@ import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.model.FileListItem;
 import cn.bbstone.pisces2.service.FileListService;
+import cn.bbstone.pisces2.ui.base.UIConst;
 
 public class FileListPart {
 	private static Logger log = LoggerFactory.getLogger(FileListPart.class);
@@ -66,8 +67,8 @@ public class FileListPart {
 
 		// @Named(IServiceConstants.ACTIVE_SHELL) Shell shell, MApplication app,
 		// IEclipseContext appContext
-		CHECKED = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/checked.gif"));
-		UNCHECKED = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/unchecked.gif"));
+		CHECKED = new Image(shell.getDisplay(), getClass().getResourceAsStream(UIConst.ICON_CHECKED));
+		UNCHECKED = new Image(shell.getDisplay(), getClass().getResourceAsStream(UIConst.ICON_UNCHECKED));
 	}
 
 	@PostConstruct

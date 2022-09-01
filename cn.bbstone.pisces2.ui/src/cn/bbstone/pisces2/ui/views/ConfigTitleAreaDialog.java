@@ -15,6 +15,12 @@ import org.eclipse.swt.widgets.Text;
 
 import cn.bbstone.pisces2.model.Config;
 
+/**
+ * after configuration changes, pop-up dialog confirm by user
+ * 
+ * @author bbstone
+ *
+ */
 public class ConfigTitleAreaDialog extends TitleAreaDialog {
 
 	
