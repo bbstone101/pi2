@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="cn.bbstone.pisces2.ui.base.Pi2ListenerRegister">
+   <service>
+      <provide interface="cn.bbstone.pisces2.listener.IListenerRegister"/>
+   </service>
+   <implementation class="cn.bbstone.pisces2.ui.base.Pi2ListenerRegister"/>
+</scr:component>

@@ -3,28 +3,18 @@ package cn.bbstone.pisces2.ui.views;
 import javax.annotation.PostConstruct;
 import javax.inject.Inject;
 
-import org.eclipse.core.runtime.IProgressMonitor;
-import org.eclipse.core.runtime.IStatus;
-import org.eclipse.core.runtime.Status;
-import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.e4.core.di.annotations.Optional;
 import org.eclipse.e4.ui.di.UIEventTopic;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.eclipse.swt.SWT;
-import org.eclipse.swt.custom.CLabel;
-import org.eclipse.swt.events.SelectionAdapter;
-import org.eclipse.swt.events.SelectionEvent;
 import org.eclipse.swt.graphics.Image;
-import org.eclipse.swt.widgets.Control;
-import org.eclipse.swt.widgets.Menu;
-import org.eclipse.swt.widgets.MenuItem;
 
 import au.com.cybersearch2.controls.ControlFactory;
 import au.com.cybersearch2.controls.ImageFactory;
-import au.com.cybersearch2.statusbar.LabelListener;
 import au.com.cybersearch2.statusbar.StatusBar;
 import au.com.cybersearch2.statusbar.StatusItem;
 import au.com.cybersearch2.statusbar.controls.ItemConfiguration;
+import cn.bbstone.pisces2.ui.base.Pi2Events;
 import cn.bbstone.pisces2.ui.views.statusbar.ConnectionEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.PresenceEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.SecurityEnum;
@@ -123,13 +113,13 @@ public class StatusBarView {
 	 */
 	@Inject
 	@Optional
-	void onPresence(final @UIEventTopic(Events.PRESENCE) PresenceEnum presenceEnum) {
+	void onPresence(final @UIEventTopic(Pi2Events.PRESENCE) PresenceEnum presenceEnum) {
 		presenceItem.setLabel(presenceEnum.getDisplayText(), presenceEnum.getMappedImage(imageFactory));
 	}
 
 	@Inject
 	@Optional
-	void onConnect(final @UIEventTopic(Events.CONNECTION) ConnectionEnum connectionEnum) {
+	void onConnect(final @UIEventTopic(Pi2Events.CONNECTION) ConnectionEnum connectionEnum) {
 		connectionItem.setLabel(connectionEnum.getDisplayText(), connectionEnum.getMappedImage(imageFactory));
 //		if (!operationText.isEmpty())
 //			connectionItem.update(new ItemConfiguration(null, operationText, 0));
@@ -145,7 +135,7 @@ public class StatusBarView {
 	 */
 	@Inject
 	@Optional
-	void onOperate(final @UIEventTopic(Events.OPERATION) String message) {
+	void onOperate(final @UIEventTopic(Pi2Events.OPERATION) String message) {
 		if (operationItem == null) {
 			ItemConfiguration messageConfig = new ItemConfiguration(null, message, 0);
 			operationItem = new StatusItem(messageConfig, 2);
@@ -162,7 +152,7 @@ public class StatusBarView {
 	 */
 	@Inject
 	@Optional
-	void onSecure(final @UIEventTopic(Events.SECURITY) SecurityEnum securityEnum) {
+	void onSecure(final @UIEventTopic(Pi2Events.SECURITY) SecurityEnum securityEnum) {
 		Image image = securityEnum.getMappedImage(imageFactory);
 		if (!securityItem.getText().isEmpty())
 			// Remove text as this is an image-only control
@@ -172,19 +162,19 @@ public class StatusBarView {
 	}
 
 	
-	public static class Events {
-		/** Server/Client Status: online, offline, loading */
-		public static final String PRESENCE = "statusbar/presence";
-
-		/** server-client connected or not: connected, disconnected */
-		public static final String CONNECTION = "statusbar/connection";
-
-		/** User message update */
-		public static final String OPERATION = "statusbar/operation";
-
-		/** Messaging secure/unsecure */
-		public static final String SECURITY = "statusbar/security";
-		
-	}
+//	public static class Events {
+//		/** Server/Client Status: online, offline, loading */
+//		public static final String PRESENCE = "statusbar/presence";
+//
+//		/** server-client connected or not: connected, disconnected */
+//		public static final String CONNECTION = "statusbar/connection";
+//
+//		/** User message update */
+//		public static final String OPERATION = "statusbar/operation";
+//
+//		/** Messaging secure/unsecure */
+//		public static final String SECURITY = "statusbar/security";
+//		
+//	}
 
 }

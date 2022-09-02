@@ -3,6 +3,9 @@ package cn.bbstone.pisces2.ui.parts;
 import javax.annotation.PostConstruct;
 import javax.inject.Inject;
 
+import org.eclipse.e4.core.di.annotations.Optional;
+import org.eclipse.e4.core.services.events.IEventBroker;
+import org.eclipse.e4.ui.di.UIEventTopic;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.layout.FormAttachment;
 import org.eclipse.swt.layout.FormData;
@@ -14,23 +17,31 @@ import org.eclipse.swt.widgets.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.model.Savepoint;
 import cn.bbstone.pisces2.service.SavepointService;
+import cn.bbstone.pisces2.ui.base.CmdEnum;
+import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
+import cn.bbstone.pisces2.ui.base.Pi2Events;
+import cn.bbstone.pisces2.ui.base.RunMode;
 import cn.bbstone.pisces2.ui.base.SWTResourceManager;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 
 public class SavePointPart {
 	private static Logger log = LoggerFactory.getLogger(SavePointPart.class);
-	
+
 	private Text txtChecksum;
 	private Text txtCount;
 	private Text txtFileNo;
 	private Text txtUpdateTime;
 
 	@Inject
-	private SavepointService savepointService;
+	IEventBroker eventBroker;
 	
+	@Inject
+	private SavepointService savepointService;
+
 	public SavePointPart() {
 //		System.out.println(this.getClass().getSimpleName() + " constructed");
 		log.info((this.getClass().getSimpleName() + " constructed"));
@@ -39,14 +50,14 @@ public class SavePointPart {
 	@PostConstruct
 	public void createControls(Composite parent) {
 		parent.setLayout(new FormLayout());
-		
+
 		Label lblFliidx = new Label(parent, SWT.NONE);
 		FormData fd_lblFliidx = new FormData();
 		fd_lblFliidx.top = new FormAttachment(0, 11);
 		fd_lblFliidx.left = new FormAttachment(0, 10);
 		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText("校验码：");
-		
+
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
 		FormData fd_text = new FormData();
 		fd_text.top = new FormAttachment(0, 10);
@@ -55,14 +66,14 @@ public class SavePointPart {
 		txtChecksum.setLayoutData(fd_text);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
-		
+
 		Label lblCount = new Label(parent, SWT.NONE);
 		FormData fd_lblCount = new FormData();
 		fd_lblCount.top = new FormAttachment(0, 35);
 		fd_lblCount.left = new FormAttachment(0, 10);
 		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText("文件总数：");
-		
+
 		txtCount = new Text(parent, SWT.BORDER);
 		FormData fd_txtCount = new FormData();
 		fd_txtCount.top = new FormAttachment(0, 34);
@@ -71,14 +82,14 @@ public class SavePointPart {
 		txtCount.setLayoutData(fd_txtCount);
 		txtCount.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtCount.setEditable(false);
-		
+
 		Label lblFileNo = new Label(parent, SWT.NONE);
 		FormData fd_lblFileNo = new FormData();
 		fd_lblFileNo.top = new FormAttachment(0, 61);
 		fd_lblFileNo.left = new FormAttachment(0, 10);
 		lblFileNo.setLayoutData(fd_lblFileNo);
 		lblFileNo.setText("当前文件行号：");
-		
+
 		txtFileNo = new Text(parent, SWT.BORDER);
 		FormData fd_txtFileNo = new FormData();
 		fd_txtFileNo.top = new FormAttachment(0, 58);
@@ -87,13 +98,13 @@ public class SavePointPart {
 		txtFileNo.setLayoutData(fd_txtFileNo);
 		txtFileNo.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtFileNo.setEditable(false);
-		
+
 		Label lblUpdateTime = new Label(parent, SWT.NONE);
 		FormData fd_lblUpdateTime = new FormData();
 		fd_lblUpdateTime.left = new FormAttachment(lblFliidx, 0, SWT.LEFT);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText("最近更新时间：");
-		
+
 		txtUpdateTime = new Text(parent, SWT.BORDER);
 		fd_lblUpdateTime.top = new FormAttachment(txtUpdateTime, 2, SWT.TOP);
 		FormData fd_txtUpdateTime = new FormData();
@@ -103,21 +114,47 @@ public class SavePointPart {
 		txtUpdateTime.setLayoutData(fd_txtUpdateTime);
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
-		
+
 		log.info(this.getClass().getSimpleName() + " @PostConstruct method called.");
-		
+
 //		initFormData();
 	}
-	
+
+	@Inject
+	@Optional
+	void onStart(final @UIEventTopic(Pi2Events.STARTUP_SAVEPOINT) CmdEnum cmdEnum) {
+		// TODO update UI state
+		if (CmdEnum.startup.equals(cmdEnum)) {
+			// TODO load initial data
+
+			// case 1: runMode = NEW/RERUN the very first time run server, there is no
+			// savepoint file, set notice
+			if (RunMode.NEW.equals(Pi2ContextUtil.getRunMode()) || RunMode.RERUN.equals(Pi2ContextUtil.getRunMode())) {
+				// TODO set Message label info:
+				// after client connected, server will generate/re-generate save-point file, and
+				// will be loaded.
+			}
+
+			// case 2: CONTINUE RunMode, load exist save-point info
+			if (RunMode.CONTINUE.equals(Pi2ContextUtil.getRunMode())) {
+				initFormData();
+				// update operation displayText
+				// should be: s3_update_ui_savepoint_after_startup
+				eventBroker.post(Pi2Events.OPERATION, OpEnum.s3_update_ui_after_startup.getDisplayText());
+			}
+		}
+
+	}
+
 	private void initFormData() {
 		Savepoint sp = savepointService.load();
 		txtChecksum.setText(sp.getChecksum());
 		txtCount.setText(String.valueOf(sp.getCount()));
 		txtFileNo.setText(String.valueOf(sp.getFileNo()));
 		txtUpdateTime.setText(longToDateStr(sp.getUpdateTime()));
-		
+
 	}
-	
+
 	private String longToDateStr(long time) {
 		DateTime date = DateUtil.date(time);
 		return DateUtil.formatDateTime(date);

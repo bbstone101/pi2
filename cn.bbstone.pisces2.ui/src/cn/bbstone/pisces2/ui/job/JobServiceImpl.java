@@ -5,10 +5,12 @@ import org.eclipse.core.runtime.ICoreRunnable;
 import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.osgi.service.component.annotations.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component(immediate = true)
 public class JobServiceImpl implements JobService {
-
+	private static Logger log = LoggerFactory.getLogger(JobServiceImpl.class);
 
 	public JobServiceImpl() {
 	}
@@ -16,9 +18,12 @@ public class JobServiceImpl implements JobService {
 	public Job newJob(UISynchronize sync, String jobName, IJobTask task, Runnable callback) {
 		// startup job for load file list data
 		Job job = Job.create(jobName, (ICoreRunnable) monitor -> {
-			task.doTask();
+			task.doTask(); // NOTICE: server startup task will blocked here, following code will not execute continue.
 			// If you want to update the UI
-			sync.asyncExec(callback);
+//			sync.asyncExec(callback);
+			sync.asyncExec(()-> {
+				log.info("run in asyncExec() .....");
+			});
 		});
 //		job.setUser(true);
 		// Start the Job

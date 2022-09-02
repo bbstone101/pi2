@@ -1,10 +1,7 @@
 package cn.bbstone.pisces2.ui;
 
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Properties;
 
 import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.core.runtime.Path;
@@ -12,7 +9,6 @@ import org.eclipse.core.runtime.Platform;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
-import org.osgi.framework.ServiceRegistration;
 import org.slf4j.LoggerFactory;
 
 import ch.qos.logback.classic.Logger;
@@ -40,18 +36,18 @@ public class Activator implements BundleActivator {
 		return context;
 	}
 
-	private static final String configFile = "conf/config.properties";
-	public static Properties properties = new Properties();
+//	private static final String configFile = "conf/config.properties";
+//	public static Properties properties = new Properties();
 
 	@Override
 	public void start(BundleContext bundleContext) throws Exception {
 		setContext(bundleContext);
 		setBundle(bundleContext.getBundle());
 
-		URL url = bundleContext.getBundle().getResource(configFile);
-		URL fileUrl = FileLocator.toFileURL(url);
-		File file = new File(fileUrl.getPath());
-		properties.load(new FileReader(file));
+//		URL url = bundleContext.getBundle().getResource(configFile);
+//		URL fileUrl = FileLocator.toFileURL(url);
+//		File file = new File(fileUrl.getPath());
+//		properties.load(new FileReader(file));
 
 //		context.registerService(ConfigPropertiesService.class.getSimpleName(), ConfigPropertiesService.class, properties);
 //		PropertiesConfiguration configs = new PropertiesConfiguration();
@@ -112,9 +108,9 @@ public class Activator implements BundleActivator {
 		return bundle;
 	}
 
-	public static Object getProp(String key) {
-		return properties.get(key);
-	}
+//	public static Object getProp(String key) {
+//		return properties.get(key);
+//	}
 
 	private LoggerContext configureLogbackInBundle(Bundle bundle) throws JoranException, IOException {
 		LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();

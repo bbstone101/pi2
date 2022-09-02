@@ -33,9 +33,9 @@
     </mainMenu>
     <trimBars xmi:id="_kbiH0AISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.trimbar.top">
       <children xsi:type="menu:ToolBar" xmi:id="_psx_AAISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbar.main">
-        <children xsi:type="menu:HandledToolItem" xmi:id="_YNBRoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.startup" label="&#x542f;&#x52a8;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/start24.png" tooltip="&#x542f;&#x52a8;" command="_osdM4AGCEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YNBRoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.startup" label="&#x542f;&#x52a8;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/start16.png" tooltip="&#x542f;&#x52a8;" command="_osdM4AGCEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_aMyJ8AIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.0"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_fv1_UAITEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.shutdown" label="&#x505c;&#x6b62;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/stop24.png" tooltip="&#x505c;&#x6b62;" command="_DpieYAGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_fv1_UAITEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.shutdown" label="&#x505c;&#x6b62;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/stop16.png" tooltip="&#x505c;&#x6b62;" command="_DpieYAGDEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_yQMfoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.1"/>
         <children xsi:type="menu:HandledToolItem" xmi:id="_7l-Z0AfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.config" label="&#x8bbe;&#x7f6e;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/Settings24.png" tooltip="&#x8bbe;&#x7f6e;" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_SDKm4AhIEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.toolbarseparator.2"/>
