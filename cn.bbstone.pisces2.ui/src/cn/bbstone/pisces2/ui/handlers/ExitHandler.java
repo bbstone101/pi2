@@ -11,6 +11,8 @@ import org.eclipse.swt.widgets.Shell;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
+
 public class ExitHandler {
 	private static Logger log = LoggerFactory.getLogger(ExitHandler.class);
 	
@@ -23,11 +25,14 @@ public class ExitHandler {
 	public void execute(IWorkbench workbench,  @Named (IServiceConstants.ACTIVE_SHELL)Shell shell) {
 //		System.out.println((this.getClass().getSimpleName() + " called"));
 		log.info((this.getClass().getSimpleName() + " called"));
-		if (MessageDialog.openConfirm(shell, "Confirmation",
-				"Do you want to exit?")) {
+		if (Pi2ContextUtil.isRunning()) {
+			if (MessageDialog.openConfirm(shell, "Confirmation",
+					"Do you want to exit?")) {
+				workbench.close();
+			}
+		} else {
 			workbench.close();
 		}
-//		workbench.close();
 	}
 	
 }

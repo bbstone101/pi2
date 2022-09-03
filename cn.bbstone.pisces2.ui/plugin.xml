@@ -32,7 +32,7 @@
       <page
             class="cn.bbstone.pisces2.ui.preference.ConfigurationPreferencePage"
             id="cn.bbstone.pisces2.ui.page.servrerconfig"
-            name="服务器配置">
+            name="基本配置">
       </page>
    </extension>
 

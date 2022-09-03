@@ -1,0 +1,2 @@
+client=cn.bbstone.pisces2.config.ConfigImpl
+server=cn.bbstone.pisces2.config.ConfigImpl

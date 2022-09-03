@@ -3,6 +3,7 @@
 
 <product name="Pi2" uid="cn.bbstone.pisces2" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
+
    <configIni use="default">
    </configIni>
 
@@ -15,14 +16,17 @@
 
    <windowImages/>
 
+
    <launcher name="Pisces2Server">
       <win useIco="false">
          <bmp/>
       </win>
    </launcher>
 
+
    <vm>
    </vm>
+
 
    <plugins>
    </plugins>
@@ -41,7 +45,6 @@
       <plugin id="org.eclipse.equinox.common" autoStart="true" startLevel="2" />
       <plugin id="org.eclipse.equinox.event" autoStart="true" startLevel="2" />
       <plugin id="org.eclipse.equinox.simpleconfigurator" autoStart="true" startLevel="1" />
-      <property name="osgi.instance.area.default" value="@user.home/ws_pisces2" />
    </configurations>
 
    <preferencesInfo>
