@@ -7,4 +7,3 @@ Bundle-Vendor: BBSTONE
 Automatic-Module-Name: cn.bbstone.e4.ui.context
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Require-Bundle: org.eclipse.core.runtime;bundle-version="3.25.0"
-Export-Package: cn.bbstone.e4.ui.context
