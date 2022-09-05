@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ASCII"?>
 <application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_3kZOUAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.application">
-  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pisces2server" label="Pi2" tooltip="Pi2" x="0" y="0" width="1000" height="600">
+  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pi2" label="Pi2" tooltip="Pi2" x="0" y="0" width="1000" height="600">
     <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
       <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
         <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="60">

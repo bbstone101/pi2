@@ -182,8 +182,9 @@ public class LogsIOConsole extends TextConsole implements ILogConsole {
 		}
 
 		final IDocument document = partitioner.getDocument();
+		if (document != null)
+			document.setDocumentPartitioner(null);
 		partitioner.disconnect();
-		document.setDocumentPartitioner(null);
 
 		super.dispose();
 	}

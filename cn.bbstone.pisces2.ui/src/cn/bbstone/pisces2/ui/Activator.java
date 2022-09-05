@@ -5,7 +5,6 @@ import java.net.URL;
 
 import org.eclipse.core.runtime.FileLocator;
 import org.eclipse.core.runtime.Path;
-import org.eclipse.core.runtime.Platform;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
@@ -19,6 +18,8 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 import ch.qos.logback.core.joran.spi.JoranException;
 import cn.bbstone.e4.ui.log.appender.E4LogbackAppender;
+import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
+import cn.bbstone.pisces2.ui.preference.DefaultValuesInitializer;
 
 public class Activator implements BundleActivator {
 
@@ -43,40 +44,15 @@ public class Activator implements BundleActivator {
 	public void start(BundleContext bundleContext) throws Exception {
 		setContext(bundleContext);
 		setBundle(bundleContext.getBundle());
-
-//		URL url = bundleContext.getBundle().getResource(configFile);
-//		URL fileUrl = FileLocator.toFileURL(url);
-//		File file = new File(fileUrl.getPath());
-//		properties.load(new FileReader(file));
-
-//		context.registerService(ConfigPropertiesService.class.getSimpleName(), ConfigPropertiesService.class, properties);
-//		PropertiesConfiguration configs = new PropertiesConfiguration();
-//		configs.read(new FileReader(file));
-
-//		preloadClass();
-//		bundle.loadClass("cn.bbstone.e4.ui.log.appender.E4LogbackAppender");
-
+		
+		// reset context
+		Pi2ContextUtil.reset();
+		
+		// load default configuration to preference
+		DefaultValuesInitializer.loadDefaultValues();
+		
 		configureLogbackInBundle(bundleContext.getBundle());
 		
-		// create instance of class
-//		IEclipseContext localCtx = EclipseContextFactory.create();
-//		E4LogbackAppender<ILoggingEvent> e4Appender =  ContextInjectionFactory.make(E4LogbackAppender.class, localCtx);
-//		localCtx.set(E4LogbackAppender.class.getName(), e4Appender);
-		
-//		E4LogbackAppender<ILoggingEvent> e4Appender = new E4LogbackAppender<ILoggingEvent>();
-//		ServiceRegistration<?> sr = bundleContext.registerService(E4LogbackAppender.class, e4Appender, null);
-		
-//		IEclipseContext eclipseContext = EclipseContextFactory.getServiceContext(bundleContext);
-//		E4LogbackAppender<ILoggingEvent> e4Appender =  ContextInjectionFactory.make(E4LogbackAppender.class, eclipseContext);
-//		eclipseContext.set(E4LogbackAppender.class.getName(), e4Appender);
-		
-//		@SuppressWarnings("unchecked")
-//		E4LogbackAppender<ILoggingEvent> appender = (E4LogbackAppender<ILoggingEvent>)localCtx.get("e4LogbackAppender");
-//		bundleContext.registerService(null, null, null)
-		
-//		addCustomizeAppender(loggerContext, e4LogbackAppender);
-		
-//		addCustomizeAppender(loggerContext, e4Appender);
 	}
 
 	@Override
@@ -107,10 +83,6 @@ public class Activator implements BundleActivator {
 	static public Bundle getBundle() {
 		return bundle;
 	}
-
-//	public static Object getProp(String key) {
-//		return properties.get(key);
-//	}
 
 	private LoggerContext configureLogbackInBundle(Bundle bundle) throws JoranException, IOException {
 		LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();
@@ -160,15 +132,6 @@ public class Activator implements BundleActivator {
 		
 		Logger rootLogger = context.getLogger(Logger.ROOT_LOGGER_NAME);
 		rootLogger.addAppender(e4Appender);
-	}
-
-	private void preloadClass() {
-		try {
-			Bundle bundle = Platform.getBundle("ch.qos.logback.core");
-			Class clazz = bundle.loadClass("cn.bbstone.e4.ui.log.appender.E4LogbackAppender");
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 	}
 	
 	public static BundleContext getBundleContext() {

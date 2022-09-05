@@ -21,6 +21,7 @@ public class Pi2Events {
 	public static final String STARTUP_SAVEPOINT = "command/startup/savepoint";
 	public static final String STARTUP_FILELIST = "command/startup/filelist";
 	public static final String STARTUP_CONNINFO = "command/startup/conninfo";
+	public static final String STARTUP_HANDLER = "command/startup/handler";
 	
 //	public static final String SHUTDOWN = "command/shutdown";
 //	public static final String CONFIG = "command/config";

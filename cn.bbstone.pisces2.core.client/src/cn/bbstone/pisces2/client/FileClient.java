@@ -15,21 +15,23 @@
  */
 package cn.bbstone.pisces2.client;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import cn.bbstone.pisces2.client.base.ClientCmdRegister;
-import cn.bbstone.pisces2.comm.Const;
-import cn.bbstone.pisces2.config.ConfigFactory;
-import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.util.CtxUtil;
 import io.netty.bootstrap.Bootstrap;
-import io.netty.channel.*;
+import io.netty.channel.ChannelFuture;
+import io.netty.channel.ChannelInitializer;
+import io.netty.channel.ChannelOption;
+import io.netty.channel.ChannelPipeline;
+import io.netty.channel.EventLoopGroup;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
 import io.netty.util.concurrent.Future;
 import io.netty.util.concurrent.FutureListener;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Sends one message when a connection is open and echoes back any received

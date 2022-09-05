@@ -38,6 +38,8 @@ public class StatusBar implements StatusItemListener
     /** The status line controls, each containing a StatusItem object to configure it */
     List<StatusControl> controlList;
     StatusBarToolControl statusBarToolControl;
+    
+    private volatile boolean closed = false;
  
     /**
      * Construct a StatusBar object
@@ -91,6 +93,7 @@ public class StatusBar implements StatusItemListener
      */
     public void dispose()
     {
+    	this.closed = true;
         for (StatusControl control: controlList)
             if (control != null)
                 control.dispose();
@@ -133,6 +136,7 @@ public class StatusBar implements StatusItemListener
     @Override
     public void onUpdate(LabelItem labelItem, Field[] updateFields)
     {
+    	if (closed) return;
         int index = labelItem.getId();
         validateId(index, true);
         controlList.get(index).update(updateFields);
@@ -144,6 +148,7 @@ public class StatusBar implements StatusItemListener
     @Override
     public void onRedraw(LabelItem labelItem)
     {
+    	if (closed) return;
         validateId(labelItem.getId(), false);
         if ((statusBarToolControl != null) && statusBarToolControl.redraw(controlList))
             signalLabelCreate();
@@ -173,4 +178,5 @@ public class StatusBar implements StatusItemListener
                 statusControl.getStatusItem();
         }
     }
+    
 }

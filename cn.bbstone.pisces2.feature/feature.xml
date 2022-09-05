@@ -32,14 +32,6 @@
          unpack="false"/>
 
    <plugin
-         id="cn.bbstone.pisces2.slf4j"
-         download-size="0"
-         install-size="0"
-         version="0.0.0"
-         fragment="true"
-         unpack="false"/>
-
-   <plugin
          id="cn.bbstone.e4.ui.log"
          download-size="0"
          install-size="0"

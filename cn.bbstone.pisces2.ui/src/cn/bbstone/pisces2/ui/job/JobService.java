@@ -9,4 +9,5 @@ public interface JobService {
 	
 	public Job newJobWithProgress(UISynchronize sync, String jobName, String taskName, IJobTask task, Runnable callback);
 
+	public void cancelJobs();
 }

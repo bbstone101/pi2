@@ -1,5 +1,8 @@
 package cn.bbstone.pisces2.ui.base;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.eclipse.e4.core.services.events.IEventBroker;
 import org.osgi.service.component.annotations.Component;
 
@@ -12,6 +15,7 @@ import cn.bbstone.pisces2.ui.views.statusbar.PresenceEnum;
 public class Pi2ListenerRegister implements IListenerRegister {
 
 	private IEventBroker eventBroker;
+	private List<OpEnum> filter = new ArrayList<>();
 
 	@Override
 	public void register() {
@@ -23,19 +27,45 @@ public class Pi2ListenerRegister implements IListenerRegister {
 			// update presence icon & text
 			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.online);
 			// --------------------------------------- notify UI update after startup success
-			// notify save-point part to update UI
+			// notify save-point part
 			eventBroker.post(Pi2Events.STARTUP_SAVEPOINT, CmdEnum.startup);
-			// notify save-point part to update UI
+			// notify file list part
 			eventBroker.post(Pi2Events.STARTUP_FILELIST, CmdEnum.startup);
-			// notify save-point part to update UI
+			// notify connection information part
 			eventBroker.post(Pi2Events.STARTUP_CONNINFO, CmdEnum.startup);
+			// notify startup command handler
+			eventBroker.post(Pi2Events.STARTUP_HANDLER, CmdEnum.startup);
 			
 			// 
 			
 		});
+		filter.add(OpEnum.s4_done_startup_server);
+		
+		OpUtil.addListener(OpEnum.s99_server_shutdown, opEvent -> {
+			// --------------------------------------- notify status bar update after startup success
+			// update operation displayText
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s99_server_shutdown.getDisplayText());
+			// update presence icon & text
+			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
+			// --------------------------------------- notify UI update after startup success
+//			// notify save-point part
+//			eventBroker.post(Pi2Events.STARTUP_SAVEPOINT, CmdEnum.stop);
+//			// notify file list part
+//			eventBroker.post(Pi2Events.STARTUP_FILELIST, CmdEnum.stop);
+//			// notify connection information part
+//			eventBroker.post(Pi2Events.STARTUP_CONNINFO, CmdEnum.stop);
+//			// notify startup command handler
+//			eventBroker.post(Pi2Events.STARTUP_HANDLER, CmdEnum.stop);
+			
+			// 
+			
+		});
+		filter.add(OpEnum.s99_server_shutdown);
+		
 		
 		for (OpEnum opEnum : OpEnum.values()) {
-			if (OpEnum.s4_done_startup_server.equals(opEnum)) continue;
+			if (filter.contains(opEnum)) continue;
+//			if (OpEnum.s4_done_startup_server.equals(opEnum)) continue;
 			OpUtil.addListener(opEnum, opEvent -> {
 				eventBroker.post(Pi2Events.OPERATION, opEnum.getDisplayText());
 //                        log.info("opMsg: {}", opEvent.getOp().getDisplayText());

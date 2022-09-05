@@ -28,6 +28,8 @@ public interface LogsService {
 	 */
 	OutputStream getLogOutputStream();
 	
+	
 	void printLog(String log);
 
+	void dispose();
 }

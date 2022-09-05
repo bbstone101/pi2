@@ -8,9 +8,9 @@ import org.eclipse.e4.core.services.events.IEventBroker;
 import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.widgets.Composite;
 
+import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.ui.base.Pi2Events;
 import cn.bbstone.pisces2.ui.views.statusbar.ConnectionEnum;
-import cn.bbstone.pisces2.ui.views.statusbar.OperationEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.PresenceEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.SecurityEnum;
 
@@ -28,7 +28,7 @@ public class ConnectionInfoPart {
 		// connectionItem
 		eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.disconnected);
 		// operationItem
-		eventBroker.post(Pi2Events.OPERATION, OperationEnum.s1_initial.getDisplayText());
+		eventBroker.post(Pi2Events.OPERATION, OpEnum.s1_initial.getDisplayText());
 		// securityItem
 		eventBroker.post(Pi2Events.SECURITY, SecurityEnum.unsecure);
 		

@@ -1,11 +1,18 @@
 package cn.bbstone.pisces2.ui.handlers;
 
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 import javax.inject.Inject;
 import javax.inject.Named;
 
+import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
+import org.eclipse.e4.core.di.annotations.Optional;
 import org.eclipse.e4.core.services.events.IEventBroker;
+import org.eclipse.e4.ui.di.UIEventTopic;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.eclipse.e4.ui.services.IServiceConstants;
 import org.eclipse.e4.ui.workbench.IWorkbench;
@@ -14,15 +21,19 @@ import org.eclipse.swt.widgets.Shell;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.listener.IListenerRegister;
-import cn.bbstone.pisces2.server.FileServer;
+import cn.bbstone.pisces2.listener.OpEnum;
+import cn.bbstone.pisces2.server.ServerStarter;
+import cn.bbstone.pisces2.ui.base.CmdEnum;
+import cn.bbstone.pisces2.ui.base.DialogInfoEnum;
 import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
 import cn.bbstone.pisces2.ui.base.Pi2Events;
 import cn.bbstone.pisces2.ui.base.Pi2ListenerRegister;
 import cn.bbstone.pisces2.ui.base.RunMode;
 import cn.bbstone.pisces2.ui.base.UIConst;
 import cn.bbstone.pisces2.ui.job.JobService;
-import cn.bbstone.pisces2.ui.views.statusbar.OperationEnum;
+import cn.bbstone.pisces2.ui.preference.FieldInfoEnum;
 
 public class StartupHandler {
 
@@ -48,18 +59,76 @@ public class StartupHandler {
 	@Execute
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
 
-		
-
 //		System.out.println((this.getClass().getSimpleName() + " called"));
 		log.info((this.getClass().getSimpleName() + " called"));
 
-		// set eventBroker
+		// set eventBroker on startup only once
 		((Pi2ListenerRegister) listenerRegister).setEventBroker(eventBroker);
 
+		// runAs client
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
-			eventBroker.post(Pi2Events.OPERATION, OperationEnum.s2_loading_server.getDisplayText());
-		} else {
-			eventBroker.post(Pi2Events.OPERATION, OperationEnum.s2_loading_client.getDisplayText());
+			if (Pi2ContextUtil.isRunning()) {
+				MessageDialog.openConfirm(shell, DialogInfoEnum.D10001.getTitle(),
+						DialogInfoEnum.D10001.getMessage());
+				return;
+				
+			}
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_server.getDisplayText());
+			// server always rebuild/overwrite fli.idx, directly startup
+			jobService.newJob(sync, "server-startup", () -> {
+				log.info("server starting...");
+				ServerStarter.startup(listenerRegister); // will block thread
+			}, () -> { // will never run this because thread blocked by FileServer.startup() method
+				// job will not run here... why?(because callback defined run after task, and task blocked.
+
+				log.info("enable/disable UI menu/buttons, update status, etc.");
+				// enable/disable UI menu/buttons, update status, etc.
+
+			});
+			
+		}
+		// runAs client
+		if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
+			if (Pi2ContextUtil.isRunning()) {
+				MessageDialog.openConfirm(shell, DialogInfoEnum.D10002.getTitle(),
+						DialogInfoEnum.D10002.getMessage());
+				return;
+			}
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_client.getDisplayText());
+
+			switch (startMode()) {
+			case NEW:
+				// TODO startup server in another thread, or will be block
+				jobService.newJob(sync, "client-startup-new", () -> {
+					log.info("client startup with NEW mode...");
+					Pi2ContextUtil.setRunMode(RunMode.NEW);
+					
+					ClientStarter.startup(); // will block thread
+				}, () -> { // will never run this because thread blocked by FileServer.startup() method
+					// TODO job will not run here... why?
+
+					log.info("enable/disable UI menu/buttons, update status, etc.");
+					// enable/disable UI menu/buttons, update status, etc.
+
+				});
+				// if server startup successfully, update statusbar operation msg
+//				eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
+				break;
+			case RERUN:
+				if (MessageDialog.openConfirm(shell, "请确认", "客户端根目录(ClientRoot)不为空，如果继续执行，可能会覆盖该目录里的文件，是否继续？")) {
+					jobService.newJob(sync, "client-startup-rerun", () -> {
+						log.info("client startup with RERUN mode...");
+						Pi2ContextUtil.setRunMode(RunMode.RERUN);
+						
+						ClientStarter.startup();
+					}, () -> {
+						// enable/disable UI menu/buttons, update status, etc.
+					});
+				}
+				break;
+			default:
+
+			}
 		}
 
 		// check if savepoint file & fli.idx file exists
@@ -78,62 +147,45 @@ public class StartupHandler {
 
 		// if non-exists(sp & idx)
 		// start server to run, and update status bar
-		switch (startMode()) {
-		case NEW:
-			// TODO startup server in another thread, or will be block
-			jobService.newJob(sync, "startup-new", () -> {
-				log.info("server starting...");
-				FileServer.startup(listenerRegister); // will block thread
-			}, () -> { // will never run this because thread blocked by FileServer.startup() method
-				// TODO job will not run here... why?
 
-				log.info("enable/disable UI menu/buttons, update status, etc.");
-				// enable/disable UI menu/buttons, update status, etc.
-
-			});
-			// if server startup successfully, update statusbar operation msg
-//			eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
-			break;
-		case CONTINUE:
-			if (MessageDialog.openConfirm(shell, "Confirmation", "Pi2上次启动运行未完全结束，是否接着上次运行的位置继续执行？")) {
-				jobService.newJob(sync, "startup-continue", () -> {
-					FileServer.startup(listenerRegister);
-				}, () -> {
-					// enable/disable UI menu/buttons, update status, etc.
-				});
-			}
-			break;
-		case RERUN:
-			if (MessageDialog.openConfirm(shell, "请确认", "Do you want to exit?")) {
-				jobService.newJob(sync, "startup-rerun", () -> {
-					FileServer.startup(listenerRegister);
-				}, () -> {
-					// enable/disable UI menu/buttons, update status, etc.
-				});
-			}
-			break;
-		default:
-
-		}
 	}
 
-	
+	/**
+	 * TODO only check clientRoot whether empty, if empty: NEW if not empty: RERUN,
+	 * clear all, and fresh start
+	 * 
+	 * @return
+	 */
 	private RunMode startMode() {
-		RunMode runMode = RunMode.CONTINUE;
-//		RunMode runMode = RunMode.NEW;
-//		boolean spExists = Files.exists(Paths.get(FLIUtil.getServerSpPathStr()));
-//		boolean idxExists = Files.exists(Paths.get(FLIUtil.getServerIdxPathStr()));
-//		if (spExists && idxExists) { //run before
-//			FliSavePoint sp = FLIUtil.readServerSavePoint();
-//			if (sp.getFileNo() > 0 && sp.getCount() == sp.getFileNo()) {
-//				runMode = RunMode.RERUN;
-//			} else {
-//				runMode = RunMode.CONTINUE;
-//			}
-//		}
+		RunMode runMode = RunMode.NEW;
+		IEclipsePreferences preferences = Pi2ContextUtil.getPreference();
+		String clientRoot = preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null);
+		// check clientRoot whether exists
+		if (clientRoot != null && Files.exists(Paths.get(clientRoot))) {
+			// check directory
+			if (Files.isDirectory(Paths.get(clientRoot))) {
+				File dir = Paths.get(clientRoot).toFile();
+				// directory has any files
+				if (dir.listFiles().length > 0) {
+					runMode = RunMode.RERUN;
+				}
+			}
+		}
 		Pi2ContextUtil.setRunMode(runMode);
 		return runMode;
 	}
-
-
+	
+	/**
+	 * FileServer started successfully
+	 * @param cmdEnum
+	 */
+	@Inject
+	@Optional
+	void onStarted(final @UIEventTopic(Pi2Events.STARTUP_HANDLER) CmdEnum cmdEnum) {
+		if (CmdEnum.startup.equals(cmdEnum)) {
+			Pi2ContextUtil.setRunning(true);
+			
+		}
+	}
+	
 }

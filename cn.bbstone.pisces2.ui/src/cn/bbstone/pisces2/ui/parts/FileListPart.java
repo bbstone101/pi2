@@ -28,9 +28,8 @@ import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.model.FileListItem;
 import cn.bbstone.pisces2.service.FileListService;
 import cn.bbstone.pisces2.ui.base.CmdEnum;
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
 import cn.bbstone.pisces2.ui.base.Pi2Events;
-import cn.bbstone.pisces2.ui.base.RunMode;
+import cn.bbstone.pisces2.ui.job.JobService;
 import cn.bbstone.pisces2.ui.views.FileListView;
 
 public class FileListPart {
@@ -44,6 +43,9 @@ public class FileListPart {
 	
 	@Inject
 	UISynchronize sync;
+	
+	@Inject
+	JobService jobService;
 
 	FileListView viewer = null;
 
@@ -127,7 +129,7 @@ public class FileListPart {
 				viewer.refresh();
 				
 				// TODO add new item to OpEnum, like: OpEnum.s3_update_ui_after_startup.getDisplayText()
-				eventBroker.post(Pi2Events.OPERATION, "start loading file list data...");
+				eventBroker.post(Pi2Events.OPERATION, OpEnum.loading_file_list.getDisplayText());
 				
 				// startup job for load file list data
 				Job job = Job.create("Update table", (ICoreRunnable) monitor -> {
@@ -135,7 +137,7 @@ public class FileListPart {
 //					SubMonitor subMonitor = SubMonitor.convert(monitor, 100);
 					// convert to SubMonitor and set total number of work units
 					// do something long running
-					List<FileListItem> dataList = fileListService.findAll(); //new ArrayList<FileListItem>(); // fileListService.findAll();
+//					List<FileListItem> dataList = fileListService.findAll(); //new ArrayList<FileListItem>(); // fileListService.findAll();
 					monitor.worked(30);
 //					subMonitor.split(30);
 
@@ -145,6 +147,7 @@ public class FileListPart {
 					sync.asyncExec(() -> {
 						// do something in the user interface
 						// e.g. set a text field
+						List<FileListItem> dataList = fileListService.findAll();
 						viewer.setInput(dataList);
 						viewer.refresh();
 						eventBroker.post(Pi2Events.OPERATION, "done loading all file list data.");

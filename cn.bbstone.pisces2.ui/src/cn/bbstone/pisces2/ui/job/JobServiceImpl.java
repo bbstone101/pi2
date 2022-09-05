@@ -1,5 +1,8 @@
 package cn.bbstone.pisces2.ui.job;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.ICoreRunnable;
 import org.eclipse.core.runtime.jobs.Job;
@@ -12,6 +15,9 @@ import org.slf4j.LoggerFactory;
 public class JobServiceImpl implements JobService {
 	private static Logger log = LoggerFactory.getLogger(JobServiceImpl.class);
 
+	private List<Job> jobs = new ArrayList<>();
+	
+	
 	public JobServiceImpl() {
 	}
 
@@ -28,6 +34,8 @@ public class JobServiceImpl implements JobService {
 //		job.setUser(true);
 		// Start the Job
 		job.schedule();
+		
+		jobs.add(job);
 		return job;
 	}
 
@@ -53,7 +61,15 @@ public class JobServiceImpl implements JobService {
 //		job.setUser(true);
 		// Start the Job
 		job.schedule();
+		
+		jobs.add(job);
 		return job;
+	}
+	
+	public void cancelJobs() {
+		for (Job job : jobs) {
+			job.cancel();
+		}
 	}
 
 }

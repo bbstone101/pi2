@@ -1,12 +1,10 @@
 package cn.bbstone.pisces2.listener;
 
-import cn.bbstone.pisces2.listener.OpEnum;
-import cn.bbstone.pisces2.listener.OpListener;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.util.HashMap;
 import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class OpUtil {
     private static  final Logger log = LoggerFactory.getLogger(OpUtil.class);
@@ -21,6 +19,9 @@ public class OpUtil {
         return opListenerMap.get(opEnum);
     }
 
+    public static void execListener(OpEnum opEnum) {
+    	execListener(opEnum, null);
+    }
     public static void execListener(OpEnum opEnum, String jsonMsg) {
         OpListener opListener = OpUtil.getListener(opEnum);
         if (opListener == null) {

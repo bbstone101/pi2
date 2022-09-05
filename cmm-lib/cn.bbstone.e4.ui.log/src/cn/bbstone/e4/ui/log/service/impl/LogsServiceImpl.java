@@ -77,6 +77,12 @@ public class LogsServiceImpl implements LogsService {
 	public OutputStream getLogOutputStream() {
 		return (OutputStream)logOutputStream;
 	}
+
+	@Override
+	public void dispose() {
+		logConsole.dispose();
+		
+	}
 	
 	
 

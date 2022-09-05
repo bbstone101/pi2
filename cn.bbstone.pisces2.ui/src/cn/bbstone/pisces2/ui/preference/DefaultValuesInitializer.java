@@ -4,7 +4,6 @@ import org.eclipse.core.runtime.preferences.AbstractPreferenceInitializer;
 import org.eclipse.core.runtime.preferences.DefaultScope;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences.PreferenceChangeEvent;
-import org.eclipse.core.runtime.preferences.InstanceScope;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.service.prefs.BackingStoreException;
 import org.slf4j.Logger;
@@ -15,7 +14,6 @@ import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
 import cn.bbstone.pisces2.ui.base.UIConst;
-import cn.bbstone.pisces2.util.CtxUtil;
 
 public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 	private static Logger log = LoggerFactory.getLogger(DefaultValuesInitializer.class);
@@ -38,14 +36,14 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 
 	}
 
-	public void loadDefaultValues() {
+	public static void loadDefaultValues() {
 //		IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(DefaultValuesInitializer.NODE_PATH);
 //		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(NODE_PATH);
 		
 		// InstanceScope click "Restore Defaults" button not worked
 //		IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(FrameworkUtil.getBundle(getClass()).getSymbolicName());
 		// DefaultScope "Restore Defaults" button work fine.
-		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(getClass()).getSymbolicName());
+		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName());
 		if (preferences != null) {
 			// NOTICE!!!: DefaultScope will not trigger PreferenceChangeEvent
 			preferences.addPreferenceChangeListener(new IEclipsePreferences.IPreferenceChangeListener() {
@@ -59,8 +57,8 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 			});
 
 			String runAs = preferences.get(FieldInfoEnum.RUN_AS.getPreferenceName(), UIConst.RUN_AS_SERVER);
-			String serverOrClient = UIConst.RUN_AS_SERVER.equals(runAs) ? Const.SERVER : Const.CLIENT;
-			Pi2ContextUtil.setRunAs(serverOrClient); // NOTICE, after preferences update, need check for update again
+//			String serverOrClient = UIConst.RUN_AS_SERVER.equals(runAs) ? Const.SERVER : Const.CLIENT;
+			Pi2ContextUtil.setRunAs(runAs); // NOTICE, after preferences update, need check for update again
 
 			// initial the default value of
 			// TODO load default values from config.properties.default template
@@ -74,7 +72,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 //					CtxUtil.setConfigModel(clientConfigModel);
 //				}
 //			}
-
+			
 			// common field value init
 			preferences.put(FieldInfoEnum.RUN_AS.getPreferenceName(), runAs); // default Pi2 run as server
 
@@ -123,6 +121,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 				preferences.flush();
 			} catch (BackingStoreException e) {
 			}
+			
 		}
 	}
 

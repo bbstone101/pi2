@@ -1,6 +1,14 @@
 package cn.bbstone.pisces2.listener;
 
 public enum OpEnum {
+	
+	loading_file_list("loading file list ..."),
+	
+	
+	s101_server_shutdown("server is shutdonw."),
+	s101_client_shutdown("client is shutdonw."),
+	
+	
     s1_initial("done initialize window."),
 
     s2_loading_server("server is starting..."),
@@ -13,10 +21,11 @@ public enum OpEnum {
     s4_done_startup_client("done client startup."),
 
     s5_client_connected("client connected."),
-
     s6_client_disconnected("client disconnected."),
-
     s7_config_updated("config updated"),
+    
+    s99_server_shutdown("server shutdown."),
+    s99_cient_shutdown("client shutdown."),
 
     Other("other");
 

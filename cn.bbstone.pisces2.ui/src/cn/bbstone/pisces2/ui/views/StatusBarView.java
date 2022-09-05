@@ -176,5 +176,11 @@ public class StatusBarView {
 //		public static final String SECURITY = "statusbar/security";
 //		
 //	}
+	
+	public void dispose() {
+		if (statusBar != null) {
+			statusBar.dispose();
+		}
+	}
 
 }

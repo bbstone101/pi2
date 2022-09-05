@@ -25,6 +25,7 @@ import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
 import cn.bbstone.pisces2.ui.base.Pi2Events;
 import cn.bbstone.pisces2.ui.base.RunMode;
 import cn.bbstone.pisces2.ui.base.SWTResourceManager;
+import cn.bbstone.pisces2.ui.base.UIConst;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 
@@ -38,7 +39,7 @@ public class SavePointPart {
 
 	@Inject
 	IEventBroker eventBroker;
-	
+
 	@Inject
 	private SavepointService savepointService;
 
@@ -126,21 +127,29 @@ public class SavePointPart {
 		// TODO update UI state
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			// TODO load initial data
-
-			// case 1: runMode = NEW/RERUN the very first time run server, there is no
-			// savepoint file, set notice
-			if (RunMode.NEW.equals(Pi2ContextUtil.getRunMode()) || RunMode.RERUN.equals(Pi2ContextUtil.getRunMode())) {
-				// TODO set Message label info:
-				// after client connected, server will generate/re-generate save-point file, and
-				// will be loaded.
-			}
-
-			// case 2: CONTINUE RunMode, load exist save-point info
-			if (RunMode.CONTINUE.equals(Pi2ContextUtil.getRunMode())) {
+			if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 				initFormData();
 				// update operation displayText
 				// should be: s3_update_ui_savepoint_after_startup
 				eventBroker.post(Pi2Events.OPERATION, OpEnum.s3_update_ui_after_startup.getDisplayText());
+			}
+			if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
+
+				// case 1: runMode = NEW/RERUN the very first time run server, there is no
+				// savepoint file, set notice
+				if (RunMode.NEW.equals(Pi2ContextUtil.getRunMode())) {
+					// TODO set Message label info:
+					// after client connected, server will generate/re-generate save-point file, and
+					// will be loaded.
+				}
+
+				// case 2: RERUN RunMode, load exist save-point info
+				if (RunMode.RERUN.equals(Pi2ContextUtil.getRunMode())) {
+					initFormData();
+					// update operation displayText
+					// should be: s3_update_ui_savepoint_after_startup
+					eventBroker.post(Pi2Events.OPERATION, OpEnum.s3_update_ui_after_startup.getDisplayText());
+				}
 			}
 		}
 

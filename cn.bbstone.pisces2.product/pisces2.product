@@ -17,7 +17,7 @@
    <windowImages/>
 
 
-   <launcher name="Pisces2Server">
+   <launcher name="Pi2">
       <win useIco="false">
          <bmp/>
       </win>
