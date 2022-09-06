@@ -7,7 +7,8 @@ Bundle-Vendor: BBSTONE
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Import-Package: cn.bbstone.e4.ui.log.appender,
  javax.inject;version="1.0.0",
- org.osgi.framework;version="1.3.0"
+ org.osgi.framework;version="1.3.0",
+ org.osgi.service.component.annotations;version="1.3.0"
 Automatic-Module-Name: cn.bbstone.e4.ui.log
 Service-Component: OSGI-INF/cn.bbstone.e4.ui.log.service.impl.LogsServiceImpl.xml
 Bundle-ActivationPolicy: lazy
