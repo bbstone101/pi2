@@ -6,7 +6,7 @@
 
 	<parent>
 		<groupId>cn.bbstone</groupId>
-		<artifactId>cn.bbstone.parent</artifactId>
+		<artifactId>cmm-lib</artifactId>
 		<version>1.0.0</version>
 	</parent>
 
