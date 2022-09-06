@@ -3,6 +3,7 @@
 
 # Log file
 *.log
+!*.log/**
 
 # BlueJ files
 *.ctxt
@@ -64,6 +65,6 @@ target-platform/plugins/**
 target-platform/features/**
 target-platform/binary/**
 
-**/lib/**
-
+!**/META-INF/**
+!**/OSGI-INF/**
 

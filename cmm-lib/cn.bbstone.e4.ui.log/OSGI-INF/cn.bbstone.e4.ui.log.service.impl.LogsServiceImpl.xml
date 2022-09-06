@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="cn.bbstone.e4.ui.log.service.impl.LogsServiceImpl">
+   <service>
+      <provide interface="cn.bbstone.e4.ui.log.service.LogsService"/>
+   </service>
+   <implementation class="cn.bbstone.e4.ui.log.service.impl.LogsServiceImpl"/>
+</scr:component>
