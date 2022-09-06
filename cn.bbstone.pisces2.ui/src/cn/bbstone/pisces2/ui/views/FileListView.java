@@ -18,14 +18,12 @@ import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swt.widgets.Table;
 import org.eclipse.swt.widgets.TableColumn;
 import org.eclipse.swt.widgets.Text;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
+import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.model.FileListItem;
-import cn.bbstone.pisces2.ui.base.UIConst;
 
 public class FileListView {
-	private final static Logger log = LoggerFactory.getLogger(FileListView.class);
+//	private final static Logger log = LoggerFactory.getLogger(FileListView.class);
 	private Text searchText = null;
 	private TableViewer viewer;
 	private FileListItemFilter filter = new FileListItemFilter();

@@ -21,7 +21,6 @@ public class ConfigPart {
 	
 	@Inject
 	private ConfigService configService;
-
 	private Config config;
 	private Text txtPort;
 	private Text txtHost;

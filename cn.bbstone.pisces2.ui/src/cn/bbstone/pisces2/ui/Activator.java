@@ -18,7 +18,7 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 import ch.qos.logback.core.joran.spi.JoranException;
 import cn.bbstone.e4.ui.log.appender.E4LogbackAppender;
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
+import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.ui.preference.DefaultValuesInitializer;
 
 public class Activator implements BundleActivator {

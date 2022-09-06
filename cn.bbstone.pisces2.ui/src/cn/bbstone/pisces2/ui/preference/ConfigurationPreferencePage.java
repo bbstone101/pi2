@@ -13,8 +13,8 @@ import org.eclipse.jface.util.PropertyChangeEvent;
 import org.eclipse.swt.widgets.Composite;
 import org.osgi.framework.FrameworkUtil;
 
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
-import cn.bbstone.pisces2.ui.base.UIConst;
+import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
+import cn.bbstone.pisces2.cmm.UIConst;
 
 public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 
@@ -198,6 +198,7 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 						disableServerFieldEditors();
 						enableClientFiledEditors();
 					}
+					Pi2ContextUtil.setRunAs(newValue);
 				}
 			}
 		}

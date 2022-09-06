@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.ICoreRunnable;
+import org.eclipse.core.runtime.Status;
 import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.osgi.service.component.annotations.Component;
@@ -16,30 +17,35 @@ public class JobServiceImpl implements JobService {
 	private static Logger log = LoggerFactory.getLogger(JobServiceImpl.class);
 
 	private List<Job> jobs = new ArrayList<>();
-	
-	
+
 	public JobServiceImpl() {
 	}
 
 	public Job newJob(UISynchronize sync, String jobName, IJobTask task, Runnable callback) {
 		// startup job for load file list data
-		Job job = Job.create(jobName, (ICoreRunnable) monitor -> {
-			task.doTask(); // NOTICE: server startup task will blocked here, following code will not execute continue.
-			// If you want to update the UI
+		Job job = Job.create(jobName, monitor -> {
+			// ----- doLongThing
+			// NOTICE: server startup task will blocked here, following code will not execute continue.
+			task.doTask(); 
+			
+			// ------ syncWithUi
 //			sync.asyncExec(callback);
-			sync.asyncExec(()-> {
+			sync.asyncExec(() -> {
 				log.info("run in asyncExec() .....");
 			});
+
+			return Status.OK_STATUS;
 		});
 //		job.setUser(true);
 		// Start the Job
 		job.schedule();
-		
+
 		jobs.add(job);
 		return job;
 	}
 
-	public Job newJobWithProgress(UISynchronize sync, String jobName, String taskName, IJobTask task, Runnable callback) {
+	public Job newJobWithProgress(UISynchronize sync, String jobName, String taskName, IJobTask task,
+			Runnable callback) {
 		// startup job for load file list data
 		Job job = Job.create(jobName, (ICoreRunnable) monitor -> {
 			monitor.beginTask(taskName, 100);
@@ -61,11 +67,11 @@ public class JobServiceImpl implements JobService {
 //		job.setUser(true);
 		// Start the Job
 		job.schedule();
-		
+
 		jobs.add(job);
 		return job;
 	}
-	
+
 	public void cancelJobs() {
 		for (Job job : jobs) {
 			job.cancel();

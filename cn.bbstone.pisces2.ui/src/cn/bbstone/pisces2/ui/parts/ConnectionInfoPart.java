@@ -9,7 +9,7 @@ import org.eclipse.e4.ui.di.Focus;
 import org.eclipse.swt.widgets.Composite;
 
 import cn.bbstone.pisces2.listener.OpEnum;
-import cn.bbstone.pisces2.ui.base.Pi2Events;
+import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.bbstone.pisces2.ui.views.statusbar.ConnectionEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.PresenceEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.SecurityEnum;

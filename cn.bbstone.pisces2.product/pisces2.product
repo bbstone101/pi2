@@ -3,7 +3,6 @@
 
 <product name="Pi2" uid="cn.bbstone.pisces2" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
-
    <configIni use="default">
    </configIni>
 
@@ -16,26 +15,23 @@
 
    <windowImages/>
 
-
    <launcher name="Pi2">
       <win useIco="false">
          <bmp/>
       </win>
    </launcher>
 
-
    <vm>
    </vm>
-
 
    <plugins>
    </plugins>
 
    <features>
-      <feature id="cn.bbstone.pisces2.feature" installMode="root"/>
       <feature id="org.eclipse.e4.rcp" installMode="root"/>
       <feature id="org.eclipse.emf.common" installMode="root"/>
       <feature id="org.eclipse.emf.ecore" installMode="root"/>
+      <feature id="cn.bbstone.pisces2.feature" installMode="root"/>
    </features>
 
    <configurations>

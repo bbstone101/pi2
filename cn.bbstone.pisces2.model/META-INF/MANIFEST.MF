@@ -4,8 +4,8 @@ Bundle-Name: Model
 Bundle-SymbolicName: cn.bbstone.pisces2.model
 Bundle-Version: 1.0.0.qualifier
 Bundle-Vendor: BBSTONE
-Automatic-Module-Name: cn.bbstone.pisces2.model
-Bundle-RequiredExecutionEnvironment: JavaSE-11
 Export-Package: cn.bbstone.pisces2.model,
  cn.bbstone.pisces2.service
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Automatic-Module-Name: cn.bbstone.pisces2.model
 Bundle-ActivationPolicy: lazy

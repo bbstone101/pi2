@@ -22,16 +22,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.client.ClientStarter;
+import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
+import cn.bbstone.pisces2.cmm.RunModeEnum;
+import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
-import cn.bbstone.pisces2.ui.base.CmdEnum;
-import cn.bbstone.pisces2.ui.base.DialogInfoEnum;
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
-import cn.bbstone.pisces2.ui.base.Pi2Events;
-import cn.bbstone.pisces2.ui.base.Pi2ListenerRegister;
-import cn.bbstone.pisces2.ui.base.RunMode;
-import cn.bbstone.pisces2.ui.base.UIConst;
+import cn.bbstone.pisces2.ui.base.enums.CmdEnum;
+import cn.bbstone.pisces2.ui.base.enums.DialogInfoEnum;
+import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
+import cn.bbstone.pisces2.ui.base.notify.Pi2ListenerRegister;
+import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 import cn.bbstone.pisces2.ui.job.JobService;
 import cn.bbstone.pisces2.ui.preference.FieldInfoEnum;
 
@@ -101,7 +102,7 @@ public class StartupHandler {
 				// TODO startup server in another thread, or will be block
 				jobService.newJob(sync, "client-startup-new", () -> {
 					log.info("client startup with NEW mode...");
-					Pi2ContextUtil.setRunMode(RunMode.NEW);
+					Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
 					
 					ClientStarter.startup(); // will block thread
 				}, () -> { // will never run this because thread blocked by FileServer.startup() method
@@ -118,7 +119,7 @@ public class StartupHandler {
 				if (MessageDialog.openConfirm(shell, "请确认", "客户端根目录(ClientRoot)不为空，如果继续执行，可能会覆盖该目录里的文件，是否继续？")) {
 					jobService.newJob(sync, "client-startup-rerun", () -> {
 						log.info("client startup with RERUN mode...");
-						Pi2ContextUtil.setRunMode(RunMode.RERUN);
+						Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
 						
 						ClientStarter.startup();
 					}, () -> {
@@ -156,9 +157,9 @@ public class StartupHandler {
 	 * 
 	 * @return
 	 */
-	private RunMode startMode() {
-		RunMode runMode = RunMode.NEW;
-		IEclipsePreferences preferences = Pi2ContextUtil.getPreference();
+	private RunModeEnum startMode() {
+		RunModeEnum runModeEnum = RunModeEnum.NEW;
+		IEclipsePreferences preferences = PreferenceUtil.getPreference();
 		String clientRoot = preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null);
 		// check clientRoot whether exists
 		if (clientRoot != null && Files.exists(Paths.get(clientRoot))) {
@@ -167,12 +168,12 @@ public class StartupHandler {
 				File dir = Paths.get(clientRoot).toFile();
 				// directory has any files
 				if (dir.listFiles().length > 0) {
-					runMode = RunMode.RERUN;
+					runModeEnum = RunModeEnum.RERUN;
 				}
 			}
 		}
-		Pi2ContextUtil.setRunMode(runMode);
-		return runMode;
+		Pi2ContextUtil.setRunMode(runModeEnum);
+		return runModeEnum;
 	}
 	
 	/**

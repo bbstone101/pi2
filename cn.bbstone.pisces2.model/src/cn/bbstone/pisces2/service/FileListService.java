@@ -6,7 +6,7 @@ import cn.bbstone.pisces2.model.FileListItem;
 
 public interface FileListService {
 	
-	public List<FileListItem> findAll();
+	public void loadAll(List<FileListItem> targetList);
 	
-	public int itemCount();
+	public List<FileListItem> loadPage(long start, int pageSize);
 }

@@ -15,12 +15,12 @@ import org.slf4j.LoggerFactory;
 
 import cn.bbstone.e4.ui.log.service.LogsService;
 import cn.bbstone.pisces2.client.ClientStarter;
+import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
+import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
-import cn.bbstone.pisces2.ui.base.DialogInfoEnum;
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
-import cn.bbstone.pisces2.ui.base.Pi2Events;
-import cn.bbstone.pisces2.ui.base.UIConst;
+import cn.bbstone.pisces2.ui.base.enums.DialogInfoEnum;
+import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.bbstone.pisces2.ui.job.JobService;
 
 public class ShutdownHandler {

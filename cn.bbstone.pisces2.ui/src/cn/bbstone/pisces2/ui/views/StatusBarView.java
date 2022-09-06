@@ -14,7 +14,7 @@ import au.com.cybersearch2.controls.ImageFactory;
 import au.com.cybersearch2.statusbar.StatusBar;
 import au.com.cybersearch2.statusbar.StatusItem;
 import au.com.cybersearch2.statusbar.controls.ItemConfiguration;
-import cn.bbstone.pisces2.ui.base.Pi2Events;
+import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.bbstone.pisces2.ui.views.statusbar.ConnectionEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.PresenceEnum;
 import cn.bbstone.pisces2.ui.views.statusbar.SecurityEnum;

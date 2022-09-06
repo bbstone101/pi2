@@ -9,11 +9,11 @@ import org.osgi.service.prefs.BackingStoreException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
+import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
-import cn.bbstone.pisces2.ui.base.UIConst;
 
 public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 	private static Logger log = LoggerFactory.getLogger(DefaultValuesInitializer.class);

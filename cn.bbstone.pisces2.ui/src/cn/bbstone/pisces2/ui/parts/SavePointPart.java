@@ -17,15 +17,15 @@ import org.eclipse.swt.widgets.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
+import cn.bbstone.pisces2.cmm.RunModeEnum;
+import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.model.Savepoint;
 import cn.bbstone.pisces2.service.SavepointService;
-import cn.bbstone.pisces2.ui.base.CmdEnum;
-import cn.bbstone.pisces2.ui.base.Pi2ContextUtil;
-import cn.bbstone.pisces2.ui.base.Pi2Events;
-import cn.bbstone.pisces2.ui.base.RunMode;
 import cn.bbstone.pisces2.ui.base.SWTResourceManager;
-import cn.bbstone.pisces2.ui.base.UIConst;
+import cn.bbstone.pisces2.ui.base.enums.CmdEnum;
+import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 
@@ -137,14 +137,14 @@ public class SavePointPart {
 
 				// case 1: runMode = NEW/RERUN the very first time run server, there is no
 				// savepoint file, set notice
-				if (RunMode.NEW.equals(Pi2ContextUtil.getRunMode())) {
+				if (RunModeEnum.NEW.equals(Pi2ContextUtil.getRunMode())) {
 					// TODO set Message label info:
 					// after client connected, server will generate/re-generate save-point file, and
 					// will be loaded.
 				}
 
-				// case 2: RERUN RunMode, load exist save-point info
-				if (RunMode.RERUN.equals(Pi2ContextUtil.getRunMode())) {
+				// case 2: RERUN RunModeEnum, load exist save-point info
+				if (RunModeEnum.RERUN.equals(Pi2ContextUtil.getRunMode())) {
 					initFormData();
 					// update operation displayText
 					// should be: s3_update_ui_savepoint_after_startup

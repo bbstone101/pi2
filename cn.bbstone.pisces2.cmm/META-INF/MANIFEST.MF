@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Pisces2Cmm
+Bundle-SymbolicName: cn.bbstone.pisces2.cmm
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: BBSTONE
+Automatic-Module-Name: cn.bbstone.pisces2.cmm
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Bundle-ActivationPolicy: lazy
+Export-Package: cn.bbstone.pisces2.cmm

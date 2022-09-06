@@ -55,8 +55,6 @@ pi2-lib-bundle
     ├── netty-all_4.1.42.jar
     ├── org.jkiss.dbeaver.model-1.0.173-SNAPSHOT.jar
     ├── org.jkiss.utils-2.1.167-SNAPSHOT.jar
-    ├── pisces2-cmm_1.0.0.jar
-    ├── pisces2-server_1.0.0.jar
     └── slf4j-api-1.7.30.jar
 ```
 
