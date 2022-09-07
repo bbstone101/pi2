@@ -117,7 +117,7 @@
 		<module>cn.bbstone.pisces2.comm</module>
 		<module>cn.bbstone.pisces2.service</module>
 		<module>cn.bbstone.pisces2.ui.base</module>
-		<module>cmmplib/cn.bbstone.e4.ui.logview</module>
+		<module>cmm-lib/cn.bbstone.e4.ui.logview</module>
 		<module>cn.bbstone.pisces2.ui</module>
 		<module>cn.bbstone.pisces2.feature</module>
 		<module>cn.bbstone.pisces2.product</module>
