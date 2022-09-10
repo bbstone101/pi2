@@ -48,12 +48,16 @@ public final class FileServer {
 	private static Logger log = LoggerFactory.getLogger(FileServer.class);
 
 	EventLoopGroup bossGroup, workerGroup;
-	public void startup(IListenerRegister listenerRegister) {
+	public void startup(ConfigModel configModel, IListenerRegister listenerRegister) {
 		// init configs
-		if (CtxUtil.getConfigModel() == null) {
-			ConfigModel configModel = ConfigFactory.loadConfigs(Const.SERVER);
-			CtxUtil.setConfigModel(configModel);
+		if (configModel == null) {
+			if (CtxUtil.getConfigModel() == null) {
+				configModel = ConfigFactory.loadConfigs(Const.SERVER);
+			} else {
+				configModel = CtxUtil.getConfigModel();
+			}
 		}
+		CtxUtil.setConfigModel(configModel);
 
 		// register OpListners
 		BaseListenerRegister.init(listenerRegister);

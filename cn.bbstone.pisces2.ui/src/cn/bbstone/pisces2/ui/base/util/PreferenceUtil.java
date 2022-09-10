@@ -1,8 +1,10 @@
 package cn.bbstone.pisces2.ui.base.util;
 
-import org.eclipse.core.runtime.preferences.DefaultScope;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
-import org.osgi.framework.FrameworkUtil;
+import org.eclipse.core.runtime.preferences.InstanceScope;
+
+import cn.bbstone.pisces2.config.ConfigModel;
+import cn.bbstone.pisces2.ui.preference.FieldInfoEnum;
 
 /**
  * current util class belongs to bundle as the preferences node bundle
@@ -11,15 +13,36 @@ import org.osgi.framework.FrameworkUtil;
  *
  */
 public class PreferenceUtil {
+	// the Preference Page bundle id
+	public static final String NODE_ID = "cn.bbstone.pisces2.ui";
 
+	// FrameworkUtil.getBundle(clazz).getSymbolicName()
 	public static IEclipsePreferences getPreference() {
-		return getPreference(PreferenceUtil.class);
+		// InstanceScope: only one workspace scope, after restart rcp, preference values will lost
+		// ConfigurationScope, share with all workspace
+		// DefaultScope 
+		IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(NODE_ID);
+		return preferences;
 	}
 
-	public static IEclipsePreferences getPreference(Class<?> clazz) {
-		IEclipsePreferences preferences = DefaultScope.INSTANCE
-				.getNode(FrameworkUtil.getBundle(clazz).getSymbolicName());
-		return preferences;
+	public static ConfigModel getConfigModel() {
+		IEclipsePreferences preferences = getPreference();
+
+		ConfigModel configModel = new ConfigModel();
+
+		configModel.setFilter(preferences.get(FieldInfoEnum.FLI_FILTER.getPreferenceName(), null));
+		configModel.setServerPort(preferences.getInt(FieldInfoEnum.SERVER_PORT.getPreferenceName(), 0));
+		configModel.setServerHost(preferences.get(FieldInfoEnum.SERVER_HOST.getPreferenceName(), null));
+		configModel.setServerRoot(preferences.get(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), null));
+		// client only
+		configModel.setClientRoot(preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null));
+		configModel.setPostfix(preferences.get(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(), null));
+		configModel.setConnNum(preferences.getInt(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(), 0));
+		configModel
+				.setOverwrite(preferences.getBoolean(FieldInfoEnum.CLIENT_FILE_OVERWRITE.getPreferenceName(), false));
+		configModel.setRecvBuffer(preferences.get(FieldInfoEnum.CLIENT_RECV_BUFF.getPreferenceName(), null));
+
+		return configModel;
 	}
 
 }

@@ -9,4 +9,7 @@ public interface FileListService {
 	public void loadAll(List<FileListItem> targetList);
 	
 	public List<FileListItem> loadPage(long start, int pageSize);
+	
+	public List<FileListItem> loadClientPage(long start, int pageSize);
+	
 }

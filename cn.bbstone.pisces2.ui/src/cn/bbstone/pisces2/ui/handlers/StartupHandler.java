@@ -7,7 +7,6 @@ import java.nio.file.Paths;
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
 import org.eclipse.e4.core.di.annotations.Optional;
@@ -18,6 +17,7 @@ import org.eclipse.e4.ui.services.IServiceConstants;
 import org.eclipse.e4.ui.workbench.IWorkbench;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.swt.widgets.Shell;
+import org.osgi.service.prefs.Preferences;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,6 +25,7 @@ import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.RunModeEnum;
 import cn.bbstone.pisces2.cmm.UIConst;
+import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
@@ -35,6 +36,7 @@ import cn.bbstone.pisces2.ui.base.notify.Pi2ListenerRegister;
 import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 import cn.bbstone.pisces2.ui.job.JobService;
 import cn.bbstone.pisces2.ui.preference.FieldInfoEnum;
+import cn.bbstone.pisces2.util.FLIUtil;
 
 public class StartupHandler {
 
@@ -66,6 +68,8 @@ public class StartupHandler {
 		// set eventBroker on startup only once
 		((Pi2ListenerRegister) listenerRegister).setEventBroker(eventBroker);
 
+		ConfigModel configModel = PreferenceUtil.getConfigModel();
+		
 		// runAs client
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
@@ -78,7 +82,7 @@ public class StartupHandler {
 			// server always rebuild/overwrite fli.idx, directly startup
 			jobService.newJob(sync, "server-startup", () -> {
 				log.info("server starting...");
-				ServerStarter.startup(listenerRegister); // will block thread
+				ServerStarter.startup(configModel, listenerRegister); // will block thread
 			}, () -> { // will never run this because thread blocked by FileServer.startup() method
 				// job will not run here... why?(because callback defined run after task, and task blocked.
 
@@ -104,7 +108,7 @@ public class StartupHandler {
 					log.info("client startup with NEW mode...");
 					Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
 					
-					ClientStarter.startup(); // will block thread
+					ClientStarter.startup(configModel, listenerRegister); // will block thread
 				}, () -> { // will never run this because thread blocked by FileServer.startup() method
 					// TODO job will not run here... why?
 
@@ -120,8 +124,9 @@ public class StartupHandler {
 					jobService.newJob(sync, "client-startup-rerun", () -> {
 						log.info("client startup with RERUN mode...");
 						Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
-						
-						ClientStarter.startup();
+						// clean ~/.fli_client directory first
+						if (clearClientBizMetaInfo())
+							ClientStarter.startup(configModel, listenerRegister);
 					}, () -> {
 						// enable/disable UI menu/buttons, update status, etc.
 					});
@@ -150,6 +155,35 @@ public class StartupHandler {
 		// start server to run, and update status bar
 
 	}
+	private boolean clearClientBizMetaInfo() {
+//		Preferences preferences = PreferenceUtil.getPreference();
+//		String clientRoot = preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null);
+		String clientMetaRoot = FLIUtil.getClientIdxPathStr();
+		try {
+			File file = Paths.get(clientMetaRoot).toFile();
+			delDir(file);
+//			Files.deleteIfExists(Paths.get(clientRoot));
+			return true;
+		} catch (Exception e) {
+			log.error("error occurs when clear client biz meta info dirctory.", e);
+		}
+		return false;
+	}
+	
+    public void delDir(File root) throws Exception {
+        File[] files = root.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isDirectory()) {
+                	delDir(file);
+                } else {
+                	file.delete();
+                }
+            }
+        }
+        // do not delete root directory
+        root.delete();
+    }
 
 	/**
 	 * TODO only check clientRoot whether empty, if empty: NEW if not empty: RERUN,
@@ -159,7 +193,7 @@ public class StartupHandler {
 	 */
 	private RunModeEnum startMode() {
 		RunModeEnum runModeEnum = RunModeEnum.NEW;
-		IEclipsePreferences preferences = PreferenceUtil.getPreference();
+		Preferences preferences = PreferenceUtil.getPreference();
 		String clientRoot = preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null);
 		// check clientRoot whether exists
 		if (clientRoot != null && Files.exists(Paths.get(clientRoot))) {
@@ -182,7 +216,7 @@ public class StartupHandler {
 	 */
 	@Inject
 	@Optional
-	void onStarted(final @UIEventTopic(Pi2Events.STARTUP_HANDLER) CmdEnum cmdEnum) {
+	void onStarted(final @UIEventTopic(Pi2Events.SERVER_STARTUP_HANDLER) CmdEnum cmdEnum) {
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			Pi2ContextUtil.setRunning(true);
 			

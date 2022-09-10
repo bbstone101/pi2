@@ -123,7 +123,15 @@ public class SavePointPart {
 
 	@Inject
 	@Optional
-	void onStart(final @UIEventTopic(Pi2Events.STARTUP_SAVEPOINT) CmdEnum cmdEnum) {
+	void onClientBizMetaCreated(final @UIEventTopic(Pi2Events.CLIENT_BIZ_META_CREATED_SAVEPOINT) CmdEnum cmdEnum) {
+		// do load data
+		initFormData();
+		eventBroker.post(Pi2Events.OPERATION, OpEnum.client_biz_meta_loaded.getDisplayText());
+	}
+	
+	@Inject
+	@Optional
+	void onStart(final @UIEventTopic(Pi2Events.SERVER_STARTUP_SAVEPOINT) CmdEnum cmdEnum) {
 		// TODO update UI state
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			// TODO load initial data
@@ -157,6 +165,7 @@ public class SavePointPart {
 
 	private void initFormData() {
 		Savepoint sp = savepointService.load();
+		if (sp == null) return;
 		txtChecksum.setText(sp.getChecksum());
 		txtCount.setText(String.valueOf(sp.getCount()));
 		txtFileNo.setText(String.valueOf(sp.getFileNo()));

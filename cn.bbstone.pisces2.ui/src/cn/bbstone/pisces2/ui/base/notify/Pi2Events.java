@@ -18,10 +18,14 @@ public class Pi2Events {
 	// ==================================== command ============
 	/** startup, stop, config, exit */
 	
-	public static final String STARTUP_SAVEPOINT = "command/startup/savepoint";
-	public static final String STARTUP_FILELIST = "command/startup/filelist";
-	public static final String STARTUP_CONNINFO = "command/startup/conninfo";
-	public static final String STARTUP_HANDLER = "command/startup/handler";
+	public static final String SERVER_STARTUP_SAVEPOINT = "command/server/startup/savepoint";
+	public static final String SERVER_STARTUP_FILELIST = "command/server/startup/filelist";
+	public static final String SERVER_STARTUP_CONNINFO = "command/server/startup/conninfo";
+	public static final String SERVER_STARTUP_HANDLER = "command/server/startup/handler";
+	
+	public static final String CLIENT_BIZ_META_CREATED_SAVEPOINT = "command/client/biz/meta/created/notifySP";
+	public static final String CLIENT_BIZ_META_CREATED_FILELIST = "command/client/biz/meta/created/notifyFL";
+	
 	
 //	public static final String SHUTDOWN = "command/shutdown";
 //	public static final String CONFIG = "command/config";

@@ -283,16 +283,13 @@ public class FileTask implements ITask {
     public void fireSkipEvent() {
         //remove file task of fileNo
         ClientCache.removeTask(rspInfo.getFileNo());
-
-//        FliSavePoint fliSavePoint = FliSavePoint.builder()
-////                            .checksum()
-////                            .count()
-//                .fileNo(rspInfo.getFileNo())
-//                .updateTime(System.currentTimeMillis())
-//                .build();
-//        for (TaskListener l : listener) {
-//            l.onCompleted(fliSavePoint);
-//        }
+        // update save point (set fileNo to the skiped fileNo
+        FliSavePoint fliSavePoint = new FliSavePoint();
+        fliSavePoint.setFileNo(rspInfo.getFileNo());
+        fliSavePoint.setUpdateTime(System.currentTimeMillis());
+        for (TaskListener l : listener) {
+            l.onSkip(fliSavePoint);
+        }
     }
 
     /**

@@ -39,4 +39,15 @@ public class FileTaskListener implements TaskListener {
         log.error("fileNo({}) received file data error, reason: {}",
                 failEventData.getFileNo(), failEventData.getReason());
     }
+
+    /**
+     * if there are many client instance, the fli.sp fileNo, updateTime not exactly the last fileNo
+     */
+    @Override
+	public void onSkip(FliSavePoint fliSavePoint) {
+		FliSavePoint sp = FLIUtil.readClientSavePoint();
+		sp.setFileNo(fliSavePoint.getFileNo());
+		sp.setUpdateTime(fliSavePoint.getUpdateTime());
+		FLIUtil.writeClientSavePoint(sp);
+	}
 }

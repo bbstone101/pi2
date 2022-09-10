@@ -7,6 +7,8 @@ import cn.bbstone.pisces2.client.task.event.FailEventData;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
 import cn.bbstone.pisces2.comm.fli.FliSavePoint;
+import cn.bbstone.pisces2.listener.OpEnum;
+import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.util.BFileUtil;
 import cn.bbstone.pisces2.util.FLIUtil;
 import org.slf4j.Logger;
@@ -65,6 +67,12 @@ public class ListTaskListener implements TaskListener {
                 fliSavePoint.getFileNo(), oneFileTransferCostTimeMs, ClientCache.size());
         // remove file task of fileNo, should be zero here(RSP_LIST_DATA complete
         ClientCache.removeTask(fliSavePoint.getFileNo());
+        
+        // notify UI to update(load sp, idx to display)
+        // TODO
+        OpUtil.execListener(OpEnum.client_biz_meta_created);
+        
+        
     }
 
     @Override
@@ -75,4 +83,9 @@ public class ListTaskListener implements TaskListener {
         log.error("fileNo({}) received file data error, reason: {}",
                 failEventData.getFileNo(), failEventData.getReason());
     }
+
+	@Override
+	public void onSkip(FliSavePoint fliSavePoint) {
+		// List skip do nothing
+	}
 }

@@ -10,7 +10,9 @@ public interface TaskListener {
      *
      * @param fliSavePoint
      */
-    public void onCompleted(FliSavePoint fliSavePoint);
+    void onCompleted(FliSavePoint fliSavePoint);
+    
+    void onSkip(FliSavePoint fliSavePoint);
 
     void onFail(FailEvent failEvent);
 }

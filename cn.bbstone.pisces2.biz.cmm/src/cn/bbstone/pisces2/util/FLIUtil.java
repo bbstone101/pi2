@@ -18,6 +18,7 @@ import java.nio.file.LinkOption;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -67,7 +68,11 @@ public class FLIUtil {
         ObjectMapper objectMapper = new ObjectMapper();
         FliSavePoint fliSavePoint = null;
         try {
-            FileInputStream fis = new FileInputStream(getPathDoCreateIfAbsent(dirName, filename));
+        	String filepath = getPath(dirName, filename);
+        	if (Files.notExists(Paths.get(filepath))) {
+        		return null;
+        	}
+            FileInputStream fis = new FileInputStream(filepath);
             fliSavePoint = objectMapper.readValue(fis, FliSavePoint.class);
         } catch (Exception e) {
             log.error("read fli.sp fail. ", e);

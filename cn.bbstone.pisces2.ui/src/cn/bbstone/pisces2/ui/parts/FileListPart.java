@@ -98,7 +98,68 @@ public class FileListPart {
 
 	@Inject
 	@Optional
-	void onStartUpdateFileList(final @UIEventTopic(Pi2Events.STARTUP_FILELIST) CmdEnum cmdEnum) {
+	void onClientBizMetaCreated(final @UIEventTopic(Pi2Events.CLIENT_BIZ_META_CREATED_FILELIST) CmdEnum cmdEnum) {
+		// do load data
+		viewer.setInput(new ArrayList<FileListItem>());
+		viewer.refresh();
+		eventBroker.post(Pi2Events.OPERATION, OpEnum.loading_file_list.getDisplayText());
+		// startup job for load file list data
+		Job job = Job.create("Update table", monitor -> {
+//			monitor.beginTask("Load File List", 100);
+			List<FileListItem> dataList = new ArrayList<>();
+			int pageSize = 3000;
+			long count = 0L;
+
+			// load server file list(~/.fli_client/fli.idx)
+			count = FLIUtil.getClientIndexCount();
+			if (count > pageSize) { // load page
+				long start = 0L;
+				while (start < count) {
+					List<FileListItem> pageData = fileListService.loadClientPage(start, pageSize);
+					dataList.addAll(pageData);
+					start += pageSize;
+					if (start > count) {
+						start = count;
+					}
+					String statusText = null;
+					if (start == count) {
+						statusText = MessageFormat.format(OpEnum.done_scan_file_list.getDisplayText(), start, count);
+						;
+					} else {
+						statusText = MessageFormat.format(OpEnum.scaning_file_list.getDisplayText(), start, count);
+					}
+					eventBroker.post(Pi2Events.OPERATION, statusText);
+				}
+			} else { // load all
+				long start = 0L;
+				int size = (int)count;
+				List<FileListItem> pageData = fileListService.loadClientPage(0L, size);
+				dataList.addAll(pageData);
+				String statusText = MessageFormat.format(OpEnum.done_scan_file_list.getDisplayText(), start, count);
+				eventBroker.post(Pi2Events.OPERATION, statusText);
+			}
+//			monitor.worked(30);
+			// If you want to update the UI
+			sync.asyncExec(() -> {
+				// do something in the user interface
+				// e.g. set a text field
+				viewer.setInput(dataList);
+				viewer.refresh();
+				eventBroker.post(Pi2Events.OPERATION, OpEnum.done_loading_file_list.getDisplayText());
+			});
+			return Status.OK_STATUS;
+		});
+		// if set rule, will used progress bar exclusive
+		job.setRule(ResourcesPlugin.getWorkspace().getRoot());
+//		job.setUser(true);
+		// Start the Job
+		job.schedule();
+
+	}
+
+	@Inject
+	@Optional
+	void onStartUpdateFileList(final @UIEventTopic(Pi2Events.SERVER_STARTUP_FILELIST) CmdEnum cmdEnum) {
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			// only new/rerun need load/fresh file list
 //			if (RunModeEnum.NEW.equals(Pi2ContextUtil.getRunMode()) || RunModeEnum.RERUN.equals(Pi2ContextUtil.getRunMode())) {
@@ -112,7 +173,7 @@ public class FileListPart {
 
 			// startup job for load file list data
 			Job job = Job.create("Update table", monitor -> {
-				monitor.beginTask("Load File List", 100);
+//				monitor.beginTask("Load File List", 100);
 //					SubMonitor subMonitor = SubMonitor.convert(monitor, 100);
 				// convert to SubMonitor and set total number of work units
 				// do something long running
@@ -123,7 +184,7 @@ public class FileListPart {
 //				sync.asyncExec(() -> {
 //					viewer.setInput(dataList);
 //				});
-				
+
 				int pageSize = 3000;
 				long count = 0L;
 				// load server file list(~/.fli_server/fli.idx)
@@ -141,9 +202,10 @@ public class FileListPart {
 							//
 							String statusText = null;
 							if (start == count) {
-								statusText = MessageFormat.format("done scan file list data ({0}/{1}), loading data to UI...", start, count);;
+								statusText = MessageFormat.format(OpEnum.done_scan_file_list.getDisplayText(), start, count);
+								;
 							} else {
-								statusText = MessageFormat.format("scanning file list data({0}/{1})", start, count);
+								statusText = MessageFormat.format(OpEnum.scaning_file_list.getDisplayText(), start, count);
 							}
 							eventBroker.post(Pi2Events.OPERATION, statusText);
 //							sync.asyncExec(() -> {
@@ -152,9 +214,16 @@ public class FileListPart {
 ////								// TODO scroll to end
 //							});
 						}
+					} else { // load all
+						long start = 0L;
+						int size = (int)count;
+						List<FileListItem> pageData = fileListService.loadPage(start, size);
+						dataList.addAll(pageData);
+						String statusText = MessageFormat.format(OpEnum.done_scan_file_list.getDisplayText(), start, count);
+						eventBroker.post(Pi2Events.OPERATION, statusText);
 					}
 				}
-				monitor.worked(30);
+//				monitor.worked(30);
 //					subMonitor.split(30);
 
 //					subMonitor.setWorkRemaining(70);
@@ -166,7 +235,7 @@ public class FileListPart {
 					// e.g. set a text field
 					viewer.setInput(dataList);
 					viewer.refresh();
-					eventBroker.post(Pi2Events.OPERATION, "done loading all file list data.");
+					eventBroker.post(Pi2Events.OPERATION, OpEnum.done_loading_file_list.getDisplayText());
 				});
 				return Status.OK_STATUS;
 			});

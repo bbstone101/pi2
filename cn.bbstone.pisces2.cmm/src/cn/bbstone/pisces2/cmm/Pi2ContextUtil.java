@@ -10,14 +10,14 @@ public class Pi2ContextUtil {
 	// cn.bbstone.pisces2.ui.base.util.PreferenceUtil.getPreference()
 	
 	// default runAs server
-	private static String runAs = UIConst.RUN_AS_SERVER;
+	private static String runAs = null; //UIConst.RUN_AS_SERVER;
 	
 	public static String getRunAs() {
 //		if (contextMap.get(CtxKey.RUN_AS_KEY))
 //		return String.valueOf(contextMap.get(CtxKey.RUN_AS_KEY));
-		if (!UIConst.RUN_AS_SERVER.equals(runAs) && !UIConst.RUN_AS_CLIENT.equals(runAs)) {
-			throw new IllegalStateException("runAs has unexpected value(should be server/client).");
-		}
+//		if (!UIConst.RUN_AS_SERVER.equals(runAs) && !UIConst.RUN_AS_CLIENT.equals(runAs)) {
+//			throw new IllegalStateException("runAs has unexpected value(should be server/client).");
+//		}
 		return runAs;
 	}
 	
@@ -25,6 +25,14 @@ public class Pi2ContextUtil {
 	public static void setRunAs(String runAs) {
 //		contextMap.put(CtxKey.RUN_AS_KEY, runAs);
 		Pi2ContextUtil.runAs = runAs;
+	}
+	
+	public static boolean isRunAsServer() {
+		return UIConst.RUN_AS_SERVER.equals(runAs);
+	}
+	
+	public static boolean isRunAsClient() {
+		return UIConst.RUN_AS_CLIENT.equals(runAs);
 	}
 	
 	public static RunModeEnum getRunMode() {

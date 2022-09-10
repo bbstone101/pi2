@@ -1,6 +1,5 @@
 package cn.bbstone.pisces2.ui.preference;
 
-import org.eclipse.core.runtime.preferences.DefaultScope;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.jface.preference.BooleanFieldEditor;
 import org.eclipse.jface.preference.DirectoryFieldEditor;
@@ -11,10 +10,10 @@ import org.eclipse.jface.preference.RadioGroupFieldEditor;
 import org.eclipse.jface.preference.StringFieldEditor;
 import org.eclipse.jface.util.PropertyChangeEvent;
 import org.eclipse.swt.widgets.Composite;
-import org.osgi.framework.FrameworkUtil;
 
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
+import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 
 public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 
@@ -38,13 +37,13 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 	private FieldEditor clientRecvBuff;
 
 	private Composite fieldEditorParent;
-	
+
 	IEclipsePreferences preferences;
 
 	public ConfigurationPreferencePage() {
 		super(GRID);
-		preferences = DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(ConfigurationPreferencePage.class).getSymbolicName());
-		
+		preferences = PreferenceUtil.getPreference(); // DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(ConfigurationPreferencePage.class).getSymbolicName());
+
 	}
 
 	@Override
@@ -84,46 +83,55 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		clientTempFilePostfix = new StringFieldEditor(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(),
 				FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getLabelText(), 10, fieldEditorParent);
 		addField(clientTempFilePostfix);
-		
+
 		clientFileOverwrite = new BooleanFieldEditor(FieldInfoEnum.CLIENT_FILE_OVERWRITE.getPreferenceName(),
-				FieldInfoEnum.CLIENT_FILE_OVERWRITE.getLabelText(), BooleanFieldEditor.SEPARATE_LABEL, fieldEditorParent);
+				FieldInfoEnum.CLIENT_FILE_OVERWRITE.getLabelText(), BooleanFieldEditor.SEPARATE_LABEL,
+				fieldEditorParent);
 		addField(clientFileOverwrite);
 		addField(clientFileOverwrite);
-		
+
 		clientConnNum = new IntegerFieldEditor(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(),
 				FieldInfoEnum.CLIENT_CONN_NUM.getLabelText(), fieldEditorParent);
 		clientConnNum.setValidRange(1, 100);
 		addField(clientConnNum);
-		
+
 		clientRecvBuff = new StringFieldEditor(FieldInfoEnum.CLIENT_RECV_BUFF.getPreferenceName(),
 				FieldInfoEnum.CLIENT_RECV_BUFF.getLabelText(), 10, fieldEditorParent);
 		addField(clientRecvBuff);
-		
+
 		clientRoot = new DirectoryFieldEditor(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(),
 				FieldInfoEnum.CLIENT_ROOT.getLabelText(), fieldEditorParent);
 		addField(clientRoot);
+
+//		addField(new ComboFieldEditor("prefCombo", "A combo field",
+//				new String[][] { { "display1", "value1" }, { "display2", "value2" } }, getFieldEditorParent()));
+//		addField(new ColorFieldEditor("prefColor", "Color for table items : ", getFieldEditorParent()));
+//		addField(new BooleanFieldEditor("prefBoolean", "A boolean : ", getFieldEditorParent()));
+//		addField(new StringFieldEditor("prefString", "A string : ", getFieldEditorParent()));
+
 		
-		String selectedRunAs = runAsFieldEditor.getSelectionValue();
-		// null means first time run Pi2, no runAs radio button selected, make it default run as server
-		if (selectedRunAs == null || UIConst.RUN_AS_SERVER.equals(selectedRunAs)) {
-			enableServerFiledEditors();
-			disableClientFieldEditors();
-		} else {
-			enableClientFiledEditors();
-			disableServerFieldEditors();
+		initState();
+	}
+
+	private void initState() {
+		// p1 field value
+		String runAs = runAsFieldEditor.getSelectionValue();
+		if (runAs == null) {
+			// p2 context value
+			runAs = Pi2ContextUtil.getRunAs();
 		}
-		
+
 		if (Pi2ContextUtil.isRunning()) {
 			// disabled all fields
 			disableCommonFiledEditors();
 			disableServerFieldEditors();
 			disableClientFieldEditors();
-		} else { // not running
+		} else { // not runnin
 			// enabled common fields
 			enableCommonFiledEditors();
-			
-			String runAs = preferences.get(FieldInfoEnum.RUN_AS.getPreferenceName(), UIConst.RUN_AS_SERVER);
-			if (UIConst.RUN_AS_SERVER.equals(runAs)) { // enabled server fields
+			// p3 preference stored value
+			runAs = preferences.get(FieldInfoEnum.RUN_AS.getPreferenceName(), UIConst.RUN_AS_SERVER);
+			if (runAs == null || UIConst.RUN_AS_SERVER.equals(runAs)) { // enabled server fields
 				enableServerFiledEditors();
 				disableClientFieldEditors();
 			} else {// enabled client fields
@@ -131,23 +139,17 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 				disableServerFieldEditors();
 			}
 		}
-		
-//		addField(new ComboFieldEditor("prefCombo", "A combo field",
-//				new String[][] { { "display1", "value1" }, { "display2", "value2" } }, getFieldEditorParent()));
-//		addField(new ColorFieldEditor("prefColor", "Color for table items : ", getFieldEditorParent()));
-//		addField(new BooleanFieldEditor("prefBoolean", "A boolean : ", getFieldEditorParent()));
-//		addField(new StringFieldEditor("prefString", "A string : ", getFieldEditorParent()));
 
 	}
-	
+
 	private void enableCommonFiledEditors() {
 		runAsFieldEditor.setEnabled(true, fieldEditorParent);
 		serverPort.setEnabled(true, fieldEditorParent);
 		serverHost.setEnabled(true, fieldEditorParent);
 		fileFilter.setEnabled(true, fieldEditorParent);
-		
+
 	}
-	
+
 	private void disableCommonFiledEditors() {
 		runAsFieldEditor.setEnabled(false, fieldEditorParent);
 		serverPort.setEnabled(false, fieldEditorParent);
