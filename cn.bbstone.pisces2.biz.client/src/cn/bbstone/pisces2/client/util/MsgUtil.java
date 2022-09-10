@@ -1,5 +1,6 @@
 package cn.bbstone.pisces2.client.util;
 
+import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.comm.BFileCmd;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
@@ -100,18 +101,21 @@ public class MsgUtil {
             fliIndex = ClientFliIndexCache.next();
             reqNextFileInfo(ctx, fliIndex);
         } else { // first time run here after client started
-            FliSavePoint fliSavePoint = FLIUtil.readClientSavePoint();
-            if (fliSavePoint.getFileNo() > 0) { // start from fileNo = sp.fileNo
-                log.debug("-->-->--> start req file from save-point, fileNo: {}", fliSavePoint.getFileNo());
-                fliIndex = ClientFliIndexCache.getClientIndex(fliSavePoint.getFileNo());
-                reqNextFileInfo(ctx, fliIndex);
-            } else { // start from fileNo = 1
+        	
+        	// when run as multiple client instance mode, the fileNo in ~/.fli_client/fli.sp has no sense.
+//            FliSavePoint fliSavePoint = FLIUtil.readClientSavePoint();
+//            if (fliSavePoint.getFileNo() > 0) { // start from fileNo = sp.fileNo
+//                log.debug("-->-->--> start req file from save-point, fileNo: {}", fliSavePoint.getFileNo());
+//                fliIndex = ClientFliIndexCache.getClientIndex(fliSavePoint.getFileNo());
+//                reqNextFileInfo(ctx, fliIndex);
+//            } else { // start from fileNo = 1
                 fliIndex = ClientFliIndexCache.next();
                 reqNextFileInfo(ctx, fliIndex);
-            }
+//            }
             initialedRead = true;
         }
-        log.debug("<><><> reqNextFileInfo.fileNo: {}, rpath: {}", fliIndex.getFileNo(), fliIndex.getRpath());
+        if (fliIndex != null) 
+        	log.debug("<><><> reqNextFileInfo.fileNo: {}, rpath: {}", fliIndex.getFileNo(), fliIndex.getRpath());
     }
 
 
@@ -126,15 +130,15 @@ public class MsgUtil {
 //    }
 
     private static void reqNextFileInfo(ChannelHandlerContext ctx, FliIndex fliIndex) {
-        if (fliIndex.getFileNo() == -1L) {
+        if (fliIndex == null || fliIndex.getFileNo() == -1L) {
             log.info("<*>end of fli.idx file, all file process.<*>");
             // TODO close FileClient
 //            ctx.channel().close();
-
+            ClientStarter.shutdown();
             return;
         }
         // directly create fli.idx directory for client, will not update fli.sp file
-        while (!Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) { // D,F,SL, is there anyother fileCat?
+        while (!Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) { // D,F,SL, is there any other fileCat?
             if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
                 BFileUtil.mkdir(BFileUtil.getClientFullPath(fliIndex.getRpath4Client(), true));
             } // else if Symbolic Link, skip to next ---

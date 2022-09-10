@@ -3,6 +3,7 @@
 
 <product name="Pi2" uid="cn.bbstone.pisces2" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
+
    <configIni use="default">
    </configIni>
 
@@ -15,14 +16,18 @@
 
    <windowImages/>
 
+
    <launcher name="Pi2">
       <win useIco="false">
          <bmp/>
       </win>
    </launcher>
 
+
    <vm>
+      <macos include="false">org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11</macos>
    </vm>
+
 
    <plugins>
    </plugins>

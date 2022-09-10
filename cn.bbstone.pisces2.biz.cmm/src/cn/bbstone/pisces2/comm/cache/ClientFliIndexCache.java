@@ -160,7 +160,9 @@ public class ClientFliIndexCache {
 //        if (fileNo <= 0) {
 //            throw new RuntimeException("fileNo here should be > 0.");
 //        }
-        log.debug("param.fileNo: {},cache first().fileNo: {}, last().fileNo: {}", fileNo, first().getFileNo(), last().getFileNo());
+        if (first() != null && last() != null) {
+        	log.debug("param.fileNo: {},cache first().fileNo: {}, last().fileNo: {}", fileNo, first().getFileNo(), last().getFileNo());
+        }
         FliIndex fliIndex = null;
         // fileNo item hit cache
         if (fileNo >= first().getFileNo() && fileNo <= last().getFileNo()) {
@@ -239,10 +241,22 @@ public class ClientFliIndexCache {
         return fliIndices[0];
     }
 
-    // NOTICE server update cache will skip D line
+    /**
+     * 
+     *  NOTICE server update cache will skip D(Directory) line
+     *  
+     * @param fileNo
+     * @return
+     */
     public static FliIndex last() {
+//    	int lastIndex = 0;
+//    	if (fileNo > 0 && fileNo < fliSavePoint.getCount()) {
+//    		return fliIndices[fileNo ++];
+//    	}
 //        int lastIndex = (int) ((fliSavePoint.getCount() - currentPos) < cacheSize ? (fliSavePoint.getCount() % cacheSize - 1) : (cacheSize - 1));
         int lastIndex = (int) ((fliSavePoint.getCount() - currentPos.get()) < cacheSize ? (fliSavePoint.getCount() - currentPos.get()) : (cacheSize - 1));
+        // directory read last index(no set currentPos yet)
+//        if (currentPos.get() == 0) lastIndex --;
         return fliIndices[lastIndex];
     }
 

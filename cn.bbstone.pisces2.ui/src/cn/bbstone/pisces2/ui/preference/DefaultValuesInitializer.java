@@ -1,9 +1,9 @@
 package cn.bbstone.pisces2.ui.preference;
 
 import org.eclipse.core.runtime.preferences.AbstractPreferenceInitializer;
-import org.eclipse.core.runtime.preferences.DefaultScope;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences.PreferenceChangeEvent;
+import org.eclipse.core.runtime.preferences.InstanceScope;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.service.prefs.BackingStoreException;
 import org.slf4j.Logger;
@@ -14,11 +14,12 @@ import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
+import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 
 public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 	private static Logger log = LoggerFactory.getLogger(DefaultValuesInitializer.class);
 
-	public static final String NODE_PATH = FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName(); // "cn.bbstone.pisces2.ui"; // 
+//	public static final String NODE_PATH = FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName(); // "cn.bbstone.pisces2.ui"; // 
 
 	public DefaultValuesInitializer() {
 		log.info("DefaultValuesInitializer constructed.");
@@ -30,7 +31,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 		// cn.bbstone.pisces2.ui
 //		String symbolicName = FrameworkUtil.getBundle(getClass()).getSymbolicName();
 //		System.out.println("symbolicName: " + NODE_PATH);
-		log.info("symbolicName: {}", NODE_PATH);
+//		log.info("symbolicName: {}", NODE_PATH);
 
 		loadDefaultValues();
 
@@ -41,9 +42,9 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 //		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(NODE_PATH);
 		
 		// InstanceScope click "Restore Defaults" button not worked
-//		IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(FrameworkUtil.getBundle(getClass()).getSymbolicName());
+		IEclipsePreferences preferences = PreferenceUtil.getPreference(); //.INSTANCE.getNode(PreferenceUtil.NODE_ID);
 		// DefaultScope "Restore Defaults" button work fine.
-		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName());
+//		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName());
 		if (preferences != null) {
 			// NOTICE!!!: DefaultScope will not trigger PreferenceChangeEvent
 			preferences.addPreferenceChangeListener(new IEclipsePreferences.IPreferenceChangeListener() {
@@ -55,6 +56,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 					}
 				}
 			});
+			
 
 			String runAs = preferences.get(FieldInfoEnum.RUN_AS.getPreferenceName(), UIConst.RUN_AS_SERVER);
 //			String serverOrClient = UIConst.RUN_AS_SERVER.equals(runAs) ? Const.SERVER : Const.CLIENT;
@@ -65,6 +67,9 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 //			if (CtxUtil.getConfigModel() == null) {
 				ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
 				ConfigModel clientConfigModel = ConfigFactory.loadConfigs(Const.CLIENT);
+				Pi2ContextUtil.setServerConfigModel(serverConfigModel);
+				Pi2ContextUtil.setClientConfigModel(clientConfigModel);
+				
 				// following maybe not used
 //				if (Const.SERVER.equals(serverOrClient)) {
 //					CtxUtil.setConfigModel(serverConfigModel);

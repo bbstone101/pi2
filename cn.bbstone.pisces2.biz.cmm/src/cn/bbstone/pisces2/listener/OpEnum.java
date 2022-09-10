@@ -25,8 +25,19 @@ public enum OpEnum {
     s7_config_updated("config updated"),
     
     s99_server_shutdown("server shutdown."),
-    s99_cient_shutdown("client shutdown."),
+    s99_client_shutdown("client shutdown."),
 
+    client_biz_meta_created("client biz meta created."),
+    client_biz_meta_loaded("client biz meta loaded."),
+    
+    scaning_file_list("scanning file list data({0}/{1})"),
+    done_scan_file_list("done scan file list data ({0}/{1}), loading data to UI..."),
+    done_loading_file_list("done loading all file list data."),
+    
+    
+    
+    
+    
     Other("other");
 
 

@@ -76,6 +76,14 @@ public class FileListServiceImpl implements FileListService {
 		
 		return fileListItems;
 	}
+	@Override
+	public List<FileListItem> loadClientPage(long start, int pageSize) {
+		List<FileListItem> fileListItems = new ArrayList<>();
+		List<FliIndex> linesFliIndexs = FLIUtil.readClientIndexLines(start, pageSize);
+		linesFliIndexs.stream().forEach(e -> fileListItems.add(convertToFileListItem(e)));
+		
+		return fileListItems;
+	}
 
 //	public int itemCount() {
 //		count = (int) FLIUtil.getServerIndexCount();
