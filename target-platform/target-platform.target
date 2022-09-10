@@ -3,7 +3,7 @@
 <target name="target-platform">
 	<locations>
 		<location path="/Applications/Eclipse.app/Contents/Eclipse" type="Directory"/>
-		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib-bundle" type="Directory"/>
+		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib" type="Directory"/>
 	</locations>
 	<environment>
 		<os>macosx</os>

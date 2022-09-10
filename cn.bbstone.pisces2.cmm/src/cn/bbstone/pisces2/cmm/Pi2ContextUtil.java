@@ -3,7 +3,12 @@ package cn.bbstone.pisces2.cmm;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import cn.bbstone.pisces2.config.ConfigModel;
+
 public class Pi2ContextUtil {
+	
+	private static ConfigModel serverConfigModel = null;
+	private static ConfigModel clientConfigModel = null;
 	
 	private static Map<String, Object> contextMap = new ConcurrentHashMap<>();
 	// original value get via IEclipsePreference
@@ -26,6 +31,7 @@ public class Pi2ContextUtil {
 //		contextMap.put(CtxKey.RUN_AS_KEY, runAs);
 		Pi2ContextUtil.runAs = runAs;
 	}
+	
 	
 	public static boolean isRunAsServer() {
 		return UIConst.RUN_AS_SERVER.equals(runAs);
@@ -55,17 +61,35 @@ public class Pi2ContextUtil {
 		return false;
 	}
 	
-	public static void setAnyClientConnected(Boolean connected) {
-		contextMap.put(CtxKey.ANY_CLIENT_CONNECTED_KEY, connected);
+	public static void setClientConnected(Boolean connected) {
+		contextMap.put(CtxKey.CLIENT_CONNECTED_KEY, connected);
 	}
 	
-	public static boolean isAnyClientConnected() {
-		Object val = contextMap.get(CtxKey.ANY_CLIENT_CONNECTED_KEY);
+	public static boolean isClientConnected() {
+		Object val = contextMap.get(CtxKey.CLIENT_CONNECTED_KEY);
 		if (val != null) {
 			return (Boolean) val;
 		}
 		return false;
 	}
+	
+	
+	public static void setServerConfigModel(ConfigModel srvConfigModel) {
+		serverConfigModel = srvConfigModel;
+	}
+	
+	public static ConfigModel getServerConfigModel() {
+		return serverConfigModel;
+	}
+	
+	public static void setClientConfigModel(ConfigModel cliConfigModel) {
+		clientConfigModel = cliConfigModel;
+	}
+	
+	public static ConfigModel getClientConfigModel() {
+		return clientConfigModel;
+	}
+	
 	
 //	
 //	public static void setPreference(IEclipsePreferences preferences) {
@@ -89,7 +113,7 @@ public class Pi2ContextUtil {
 		
 		public static final String IS_RUNNING_KEY = "IS_RUNNING_KEY";
 		
-		public static final String ANY_CLIENT_CONNECTED_KEY = "ANY_CLIENT_CONNECTED_KEY";
+		public static final String CLIENT_CONNECTED_KEY = "CLIENT_CONNECTED_KEY";
 		
 		public static final String PREFERENCE_KEY = "PREFERENCE_KEY";
 		

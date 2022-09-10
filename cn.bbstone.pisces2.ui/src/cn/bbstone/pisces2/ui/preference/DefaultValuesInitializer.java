@@ -56,6 +56,7 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 					}
 				}
 			});
+			
 
 			String runAs = preferences.get(FieldInfoEnum.RUN_AS.getPreferenceName(), UIConst.RUN_AS_SERVER);
 //			String serverOrClient = UIConst.RUN_AS_SERVER.equals(runAs) ? Const.SERVER : Const.CLIENT;
@@ -66,6 +67,9 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 //			if (CtxUtil.getConfigModel() == null) {
 				ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
 				ConfigModel clientConfigModel = ConfigFactory.loadConfigs(Const.CLIENT);
+				Pi2ContextUtil.setServerConfigModel(serverConfigModel);
+				Pi2ContextUtil.setClientConfigModel(clientConfigModel);
+				
 				// following maybe not used
 //				if (Const.SERVER.equals(serverOrClient)) {
 //					CtxUtil.setConfigModel(serverConfigModel);

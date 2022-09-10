@@ -53,7 +53,7 @@ public class ShutdownHandler {
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
 				// shutdown with user confirmation
-				if (Pi2ContextUtil.isAnyClientConnected()) {
+				if (Pi2ContextUtil.isClientConnected()) {
 					if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10004.getTitle(),
 							DialogInfoEnum.D10004.getMessage())) {
 						doShutdownServer();

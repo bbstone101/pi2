@@ -25,7 +25,7 @@ public enum OpEnum {
     s7_config_updated("config updated"),
     
     s99_server_shutdown("server shutdown."),
-    s99_cient_shutdown("client shutdown."),
+    s99_client_shutdown("client shutdown."),
 
     client_biz_meta_created("client biz meta created."),
     client_biz_meta_loaded("client biz meta loaded."),

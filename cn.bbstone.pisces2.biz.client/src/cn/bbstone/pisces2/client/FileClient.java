@@ -19,9 +19,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.client.base.ClientCmdRegister;
+import cn.bbstone.pisces2.listener.OpEnum;
+import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.util.CtxUtil;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.ChannelFuture;
+import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelInitializer;
 import io.netty.channel.ChannelOption;
 import io.netty.channel.ChannelPipeline;
@@ -77,8 +80,15 @@ public final class FileClient {
             // Start the client.
             ChannelFuture f = b.connect(CtxUtil.getConfigModel().getServerHost(), CtxUtil.getConfigModel().getServerPort()).sync();
 
+            f.addListener((ChannelFutureListener) future -> {
+				OpUtil.execListener(OpEnum.s4_done_startup_client);
+			});
+			log.info("client is running...");
+            
             // Wait until the connection is closed.
             f.channel().closeFuture().sync();
+            
+            
         } catch (Exception e) {
             log.error("startup client error.", e);
         } finally {
@@ -119,6 +129,7 @@ public final class FileClient {
         } catch (InterruptedException ignore) {
             // ignore
         }
+        OpUtil.execListener(OpEnum.s99_client_shutdown);
         log.info("client shutdown success. ");
     }
 

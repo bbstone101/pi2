@@ -69,14 +69,13 @@ public class StartupHandler {
 		((Pi2ListenerRegister) listenerRegister).setEventBroker(eventBroker);
 
 		ConfigModel configModel = PreferenceUtil.getConfigModel();
-		
+
 		// runAs client
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				MessageDialog.openConfirm(shell, DialogInfoEnum.D10001.getTitle(),
-						DialogInfoEnum.D10001.getMessage());
+				MessageDialog.openConfirm(shell, DialogInfoEnum.D10001.getTitle(), DialogInfoEnum.D10001.getMessage());
 				return;
-				
+
 			}
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_server.getDisplayText());
 			// server always rebuild/overwrite fli.idx, directly startup
@@ -84,19 +83,19 @@ public class StartupHandler {
 				log.info("server starting...");
 				ServerStarter.startup(configModel, listenerRegister); // will block thread
 			}, () -> { // will never run this because thread blocked by FileServer.startup() method
-				// job will not run here... why?(because callback defined run after task, and task blocked.
+				// job will not run here... why?(because callback defined run after task, and
+				// task blocked.
 
 				log.info("enable/disable UI menu/buttons, update status, etc.");
 				// enable/disable UI menu/buttons, update status, etc.
 
 			});
-			
+
 		}
 		// runAs client
 		if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				MessageDialog.openConfirm(shell, DialogInfoEnum.D10002.getTitle(),
-						DialogInfoEnum.D10002.getMessage());
+				MessageDialog.openConfirm(shell, DialogInfoEnum.D10002.getTitle(), DialogInfoEnum.D10002.getMessage());
 				return;
 			}
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_client.getDisplayText());
@@ -107,7 +106,7 @@ public class StartupHandler {
 				jobService.newJob(sync, "client-startup-new", () -> {
 					log.info("client startup with NEW mode...");
 					Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
-					
+
 					ClientStarter.startup(configModel, listenerRegister); // will block thread
 				}, () -> { // will never run this because thread blocked by FileServer.startup() method
 					// TODO job will not run here... why?
@@ -155,6 +154,7 @@ public class StartupHandler {
 		// start server to run, and update status bar
 
 	}
+
 	private boolean clearClientBizMetaInfo() {
 //		Preferences preferences = PreferenceUtil.getPreference();
 //		String clientRoot = preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null);
@@ -169,21 +169,21 @@ public class StartupHandler {
 		}
 		return false;
 	}
-	
-    public void delDir(File root) throws Exception {
-        File[] files = root.listFiles();
-        if (files != null) {
-            for (File file : files) {
-                if (file.isDirectory()) {
-                	delDir(file);
-                } else {
-                	file.delete();
-                }
-            }
-        }
-        // do not delete root directory
-        root.delete();
-    }
+
+	public void delDir(File root) throws Exception {
+		File[] files = root.listFiles();
+		if (files != null) {
+			for (File file : files) {
+				if (file.isDirectory()) {
+					delDir(file);
+				} else {
+					file.delete();
+				}
+			}
+		}
+		// do not delete root directory
+		root.delete();
+	}
 
 	/**
 	 * TODO only check clientRoot whether empty, if empty: NEW if not empty: RERUN,
@@ -209,18 +209,32 @@ public class StartupHandler {
 		Pi2ContextUtil.setRunMode(runModeEnum);
 		return runModeEnum;
 	}
-	
+
 	/**
 	 * FileServer started successfully
+	 * 
 	 * @param cmdEnum
 	 */
 	@Inject
 	@Optional
-	void onStarted(final @UIEventTopic(Pi2Events.SERVER_STARTUP_HANDLER) CmdEnum cmdEnum) {
+	void onServerStarted(final @UIEventTopic(Pi2Events.SERVER_STARTUP_HANDLER) CmdEnum cmdEnum) {
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			Pi2ContextUtil.setRunning(true);
-			
 		}
 	}
-	
+
+	@Inject
+	@Optional
+	void onClientStarted(final @UIEventTopic(Pi2Events.CLIENT_STARTUP_HANDLER) CmdEnum cmdEnum) {
+		if (CmdEnum.startup.equals(cmdEnum)) {
+			Pi2ContextUtil.setRunning(true);
+		}
+	}
+
+	@Inject
+	@Optional
+	void onClientConnected(final @UIEventTopic(Pi2Events.CLIENT_CONNECTED_HANDLER) CmdEnum cmdEnum) {
+		Pi2ContextUtil.setClientConnected(true);
+	}
+
 }

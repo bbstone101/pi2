@@ -10,6 +10,7 @@ import org.eclipse.jface.preference.RadioGroupFieldEditor;
 import org.eclipse.jface.preference.StringFieldEditor;
 import org.eclipse.jface.util.PropertyChangeEvent;
 import org.eclipse.swt.widgets.Composite;
+import org.osgi.service.prefs.BackingStoreException;
 
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
@@ -18,7 +19,7 @@ import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 
 	// ----- preference name
-	private static final String RUN_AS = "run_as";
+	private static final String RUN_AS = "run_as"; // server or client
 
 	private RadioGroupFieldEditor runAsFieldEditor;
 
@@ -162,7 +163,13 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		clientFileOverwrite.setEnabled(true, fieldEditorParent);
 		clientConnNum.setEnabled(true, fieldEditorParent);
 		clientRecvBuff.setEnabled(true, fieldEditorParent);
+		
 		clientRoot.setEnabled(true, fieldEditorParent);
+//		preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), UIConst.EMPTY_STR);
+//		try {
+//			preferences.flush();
+//		} catch (BackingStoreException e) {
+//		}
 	}
 
 	private void disableClientFieldEditors() {
@@ -170,15 +177,23 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		clientFileOverwrite.setEnabled(false, fieldEditorParent);
 		clientConnNum.setEnabled(false, fieldEditorParent);
 		clientRecvBuff.setEnabled(false, fieldEditorParent);
+		
 		clientRoot.setEnabled(false, fieldEditorParent);
+//		preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), UIConst.EMPTY_STR);
 	}
 
 	private void enableServerFiledEditors() {
 		serverRoot.setEnabled(true, fieldEditorParent);
+//		preferences.put(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), UIConst.EMPTY_STR);
+//		try {
+//			preferences.flush();
+//		} catch (BackingStoreException e) {
+//		}
 	}
 
 	private void disableServerFieldEditors() {
 		serverRoot.setEnabled(false, fieldEditorParent);
+//		preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), UIConst.EMPTY_STR);
 	}
 
 	@Override

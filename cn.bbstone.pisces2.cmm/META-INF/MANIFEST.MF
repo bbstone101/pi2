@@ -8,3 +8,4 @@ Automatic-Module-Name: cn.bbstone.pisces2.cmm
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Bundle-ActivationPolicy: lazy
 Export-Package: cn.bbstone.pisces2.cmm
+Require-Bundle: cn.bbstone.pisces2.biz.cmm;bundle-version="1.0.0"

@@ -131,7 +131,7 @@ public class SavePointPart {
 	
 	@Inject
 	@Optional
-	void onStart(final @UIEventTopic(Pi2Events.SERVER_STARTUP_SAVEPOINT) CmdEnum cmdEnum) {
+	void onServerStart(final @UIEventTopic(Pi2Events.SERVER_STARTUP_SAVEPOINT) CmdEnum cmdEnum) {
 		// TODO update UI state
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			// TODO load initial data
@@ -161,6 +161,26 @@ public class SavePointPart {
 			}
 		}
 
+	}
+	
+	@Inject
+	@Optional
+	void onClientStart(final @UIEventTopic(Pi2Events.CLIENT_STARTUP_SAVEPOINT) CmdEnum cmdEnum) {
+		// case 1: runMode = NEW/RERUN the very first time run server, there is no
+		// savepoint file, set notice
+		if (RunModeEnum.NEW.equals(Pi2ContextUtil.getRunMode())) {
+			// TODO set Message label info:
+			// after client connected, server will generate/re-generate save-point file, and
+			// will be loaded.
+		}
+
+		// case 2: RERUN RunModeEnum, load exist save-point info
+		if (RunModeEnum.RERUN.equals(Pi2ContextUtil.getRunMode())) {
+			initFormData();
+			// update operation displayText
+			// should be: s3_update_ui_savepoint_after_startup
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s3_update_ui_after_startup.getDisplayText());
+		}
 	}
 
 	private void initFormData() {
