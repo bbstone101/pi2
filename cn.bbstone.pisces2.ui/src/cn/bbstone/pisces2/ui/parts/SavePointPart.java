@@ -54,11 +54,13 @@ public class SavePointPart {
 
 		Label lblFliidx = new Label(parent, SWT.NONE);
 		FormData fd_lblFliidx = new FormData();
+		fd_lblFliidx.left = new FormAttachment(0, 45);
 		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText("校验码：");
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
-		fd_lblFliidx.bottom = new FormAttachment(txtChecksum, 0, SWT.BOTTOM);
+		fd_lblFliidx.right = new FormAttachment(txtChecksum, -6);
+		fd_lblFliidx.top = new FormAttachment(txtChecksum, 2, SWT.TOP);
 		FormData fd_text = new FormData();
 		fd_text.right = new FormAttachment(100, -10);
 		fd_text.left = new FormAttachment(0, 99);
@@ -68,16 +70,14 @@ public class SavePointPart {
 		txtChecksum.setEditable(false);
 
 		Label lblCount = new Label(parent, SWT.NONE);
-		fd_lblFliidx.left = new FormAttachment(lblCount, 12, SWT.LEFT);
-		fd_lblFliidx.right = new FormAttachment(lblCount, 0, SWT.RIGHT);
 		FormData fd_lblCount = new FormData();
-		fd_lblCount.left = new FormAttachment(0, 19);
+		fd_lblCount.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
+		fd_lblCount.left = new FormAttachment(0, 33);
 		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText("文件总数：");
 
 		txtCount = new Text(parent, SWT.BORDER);
-		fd_lblCount.right = new FormAttachment(txtCount, -20);
-		fd_lblCount.bottom = new FormAttachment(txtCount, 0, SWT.BOTTOM);
+		fd_lblCount.top = new FormAttachment(txtCount, 2, SWT.TOP);
 		FormData fd_txtCount = new FormData();
 		fd_txtCount.top = new FormAttachment(txtChecksum, 9);
 		fd_txtCount.right = new FormAttachment(100, -10);
@@ -88,13 +88,13 @@ public class SavePointPart {
 
 		Label lblFileNo = new Label(parent, SWT.NONE);
 		FormData fd_lblFileNo = new FormData();
-		fd_lblFileNo.left = new FormAttachment(lblCount, 0, SWT.LEFT);
-		fd_lblFileNo.top = new FormAttachment(lblCount, 18);
+		fd_lblFileNo.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
+		fd_lblFileNo.left = new FormAttachment(0, 33);
 		lblFileNo.setLayoutData(fd_lblFileNo);
 		lblFileNo.setText("文件行号：");
 
 		txtFileNo = new Text(parent, SWT.BORDER);
-		fd_lblFileNo.right = new FormAttachment(txtFileNo, -8);
+		fd_lblFileNo.top = new FormAttachment(txtFileNo, 2, SWT.TOP);
 		FormData fd_txtFileNo = new FormData();
 		fd_txtFileNo.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
 		fd_txtFileNo.top = new FormAttachment(txtCount, 15);
@@ -105,13 +105,13 @@ public class SavePointPart {
 
 		Label lblUpdateTime = new Label(parent, SWT.NONE);
 		FormData fd_lblUpdateTime = new FormData();
-		fd_lblUpdateTime.left = new FormAttachment(0, 19);
+		fd_lblUpdateTime.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
+		fd_lblUpdateTime.left = new FormAttachment(0, 33);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText("更新时间：");
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
-		fd_lblUpdateTime.right = new FormAttachment(txtUpdateTime, -10);
-		fd_lblUpdateTime.top = new FormAttachment(txtUpdateTime, 3, SWT.TOP);
+		fd_lblUpdateTime.top = new FormAttachment(txtUpdateTime, 2, SWT.TOP);
 		FormData fd_txtUpdateTime = new FormData();
 		fd_txtUpdateTime.top = new FormAttachment(txtFileNo, 17);
 		fd_txtUpdateTime.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
