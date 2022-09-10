@@ -77,9 +77,9 @@ public class SavePointPart {
 
 		txtCount = new Text(parent, SWT.BORDER);
 		FormData fd_txtCount = new FormData();
+		fd_txtCount.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtCount.top = new FormAttachment(txtChecksum, 15);
 		fd_txtCount.left = new FormAttachment(0, 99);
-		fd_txtCount.right = new FormAttachment(0, 190);
 		txtCount.setLayoutData(fd_txtCount);
 		txtCount.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtCount.setEditable(false);
@@ -92,7 +92,7 @@ public class SavePointPart {
 
 		txtFileNo = new Text(parent, SWT.BORDER);
 		FormData fd_txtFileNo = new FormData();
-		fd_txtFileNo.right = new FormAttachment(txtCount, 0, SWT.RIGHT);
+		fd_txtFileNo.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtFileNo.left = new FormAttachment(lblFileNo, 6);
 		fd_txtFileNo.top = new FormAttachment(lblFileNo, -2, SWT.TOP);
 		txtFileNo.setLayoutData(fd_txtFileNo);
@@ -109,7 +109,7 @@ public class SavePointPart {
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
 		FormData fd_txtUpdateTime = new FormData();
-		fd_txtUpdateTime.right = new FormAttachment(txtChecksum, -111, SWT.RIGHT);
+		fd_txtUpdateTime.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtUpdateTime.top = new FormAttachment(lblUpdateTime, -2, SWT.TOP);
 		fd_txtUpdateTime.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
 		txtUpdateTime.setLayoutData(fd_txtUpdateTime);
