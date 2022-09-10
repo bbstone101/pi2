@@ -54,8 +54,8 @@ public class SavePointPart {
 
 		Label lblFliidx = new Label(parent, SWT.NONE);
 		FormData fd_lblFliidx = new FormData();
-		fd_lblFliidx.top = new FormAttachment(0, 34);
-		fd_lblFliidx.left = new FormAttachment(0, 32);
+		fd_lblFliidx.top = new FormAttachment(0, 23);
+		fd_lblFliidx.left = new FormAttachment(0, 33);
 		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText("校验码：");
 
@@ -63,7 +63,7 @@ public class SavePointPart {
 		FormData fd_text = new FormData();
 		fd_text.top = new FormAttachment(lblFliidx, -2, SWT.TOP);
 		fd_text.left = new FormAttachment(lblFliidx, 6);
-		fd_text.right = new FormAttachment(100, -111);
+		fd_text.right = new FormAttachment(100, -10);
 		txtChecksum.setLayoutData(fd_text);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
@@ -71,33 +71,33 @@ public class SavePointPart {
 		Label lblCount = new Label(parent, SWT.NONE);
 		fd_lblFliidx.bottom = new FormAttachment(lblCount, -11);
 		FormData fd_lblCount = new FormData();
-		fd_lblCount.top = new FormAttachment(0, 61);
-		fd_lblCount.left = new FormAttachment(0, 20);
+		fd_lblCount.top = new FormAttachment(0, 50);
+		fd_lblCount.left = new FormAttachment(0, 21);
 		fd_lblCount.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
 		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText("文件总数：");
 
 		txtCount = new Text(parent, SWT.BORDER);
 		FormData fd_txtCount = new FormData();
+		fd_txtCount.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtCount.top = new FormAttachment(lblCount, -2, SWT.TOP);
 		fd_txtCount.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
-		fd_txtCount.right = new FormAttachment(100, -111);
 		txtCount.setLayoutData(fd_txtCount);
 		txtCount.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtCount.setEditable(false);
 
 		Label lblFileNo = new Label(parent, SWT.NONE);
 		FormData fd_lblFileNo = new FormData();
+		fd_lblFileNo.top = new FormAttachment(lblCount, 9);
 		fd_lblFileNo.left = new FormAttachment(lblCount, 0, SWT.LEFT);
 		lblFileNo.setLayoutData(fd_lblFileNo);
 		lblFileNo.setText("文件行号：");
 
 		txtFileNo = new Text(parent, SWT.BORDER);
-		fd_lblFileNo.top = new FormAttachment(txtFileNo, 2, SWT.TOP);
 		FormData fd_txtFileNo = new FormData();
-		fd_txtFileNo.left = new FormAttachment(lblFileNo, 6);
-		fd_txtFileNo.right = new FormAttachment(100, -111);
 		fd_txtFileNo.top = new FormAttachment(txtCount, 6);
+		fd_txtFileNo.left = new FormAttachment(lblFileNo, 6);
+		fd_txtFileNo.right = new FormAttachment(100, -10);
 		txtFileNo.setLayoutData(fd_txtFileNo);
 		txtFileNo.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtFileNo.setEditable(false);
@@ -113,7 +113,7 @@ public class SavePointPart {
 		FormData fd_txtUpdateTime = new FormData();
 		fd_txtUpdateTime.top = new FormAttachment(txtFileNo, 6);
 		fd_txtUpdateTime.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
-		fd_txtUpdateTime.right = new FormAttachment(100, -111);
+		fd_txtUpdateTime.right = new FormAttachment(100, -10);
 		txtUpdateTime.setLayoutData(fd_txtUpdateTime);
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
