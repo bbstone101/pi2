@@ -33,4 +33,8 @@
          id="cn.bbstone.pisces2.ui.3rdlib.feature"
          version="0.0.0"/>
 
+   <includes
+         id="cn.bbstone.pisces2.ui.feature"
+         version="0.0.0"/>
+
 </feature>
