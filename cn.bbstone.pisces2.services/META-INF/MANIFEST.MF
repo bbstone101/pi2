@@ -12,6 +12,11 @@ Service-Component: OSGI-INF/cn.bbstone.pisces2.services.impl.FileListServiceImpl
 Bundle-ActivationPolicy: lazy
 Import-Package: cn.bbstone.pisces2.model,
  cn.bbstone.pisces2.service,
- org.osgi.service.component.annotations;version="1.3.0";resolution:=optional
+ org.osgi.service.component.annotations;version="1.3.0";resolution:=optional,
+ org.slf4j;version="1.7.30",
+ org.slf4j.event;version="1.7.30",
+ org.slf4j.helpers;version="1.7.30",
+ org.slf4j.impl;version="1.7.25",
+ org.slf4j.spi;version="1.7.30"
 Automatic-Module-Name: cn.bbstone.pisces2.services
 Export-Package: cn.bbstone.pisces2.services.impl
