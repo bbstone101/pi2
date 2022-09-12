@@ -26,8 +26,7 @@ Require-Bundle: ch.qos.logback.classic;bundle-version="1.2.3",
  com.fasterxml.jackson.core.jackson-databind;bundle-version="2.10.2",
  com.fasterxml.jackson.datatype.jackson-datatype-jdk8;bundle-version="2.10.2",
  com.fasterxml.jackson.datatype.jackson-datatype-jsr310;bundle-version="2.10.2",
- com.fasterxml.jackson.module.jackson-module-parameter-names;bundle-version="2.10.2",
- org.slf4j.api;bundle-version="1.7.30"
+ com.fasterxml.jackson.module.jackson-module-parameter-names;bundle-version="2.10.2"
 Export-Package: cn.bbstone.pisces2.comm,
  cn.bbstone.pisces2.comm.cache,
  cn.bbstone.pisces2.comm.codec,
