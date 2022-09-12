@@ -143,7 +143,7 @@ public class Pi2ListenerRegister implements IListenerRegister {
 			
 
 		});
-		filter.add(OpEnum.s99_server_shutdown);
+		filter.add(OpEnum.s99_client_shutdown);
 	}
 	
 	

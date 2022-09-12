@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?pde version="3.5"?>
 
-<product name="Pi2" uid="cn.bbstone.pisces2" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
+<product name="Pi2" uid="cn.bbstone.pisces2.product" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
 
    <configIni use="default">
@@ -16,8 +16,13 @@
 
    <windowImages/>
 
-
+   <splash
+      location="cn.bbstone.pisces2.ui"
+      startupProgressRect="5,275,445,15"
+      startupMessageRect="7,252,445,20"
+      startupForegroundColor="000000" />
    <launcher name="Pi2">
+      <macosx icon="/cn.bbstone.pisces2.ui/icons/pi16.icns"/>
       <win useIco="false">
          <bmp/>
       </win>
@@ -25,9 +30,29 @@
 
 
    <vm>
-      <macos include="false">org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11</macos>
+      <macos include="true">org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11</macos>
+      <windows include="true">org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11</windows>
    </vm>
 
+   <license>
+        <url>https://bbstone.cn/about/</url>
+        <text>
+   Pi2 - File Transfer Tool
+            Copyright (C) 2022-2025 BBSTONE and others
+
+            Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+            you may not use this file except in compliance with the License.
+            You may obtain a copy of the License at
+
+            http://www.apache.org/licenses/LICENSE-2.0
+
+            Unless required by applicable law or agreed to in writing, software
+            distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+            WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+            See the License for the specific language governing permissions and
+            limitations under the License.
+         </text>
+   </license>
 
    <plugins>
    </plugins>

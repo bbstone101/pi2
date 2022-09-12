@@ -125,8 +125,8 @@ public class FileListView {
 
 	// This will create the columns for the table
 	private void createColumns(final Composite parent, final TableViewer viewer) {
-		String[] titles = { "文件序号", "文件类别", "文件相对路径", "已传输否？" };
-		int[] bounds = { 50, 50, 700, 50 };
+		String[] titles = { "序号", "类别", "相对路径", "已传输" };
+		int[] bounds = { 60, 60, 800, 80 };
 
 		// First column is for the File NO.
 		TableViewerColumn col = createTableViewerFixedColumn(titles[0], bounds[0], 0);

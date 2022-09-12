@@ -8,16 +8,36 @@
 
 	<properties>
 		<tycho-version>2.7.3</tycho-version>
+		<local-p2-repo.url>https://bbstone.cn/eclipse-repo</local-p2-repo.url>
 	</properties>
-	<!--
+	
 	<repositories>
+		<!--
+		<repository>
+            <id>local-contrib</id>
+            <url>${local-p2-repo.url}</url>
+            <layout>p2</layout>
+        </repository>
+        -->
 		<repository>
 			<id>SimRel202-06</id>
 			<layout>p2</layout>
 			<url>http://download.eclipse.org/releases/2022-06</url>
 		</repository>
+		<!--
+		<repository>
+			<id>SimRel202-06-Local</id>
+			<layout>p2</layout>
+			<url>file:////Applications/Eclipse.app/Contents/Eclipse</url>
+		</repository>
+		<repository>
+			<id>pi2-lib</id>
+			<layout>p2</layout>
+			<url>file:////Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib</url>
+		</repository>
+		-->
 	</repositories>
-	-->
+	
 	<build>
 		<plugins>
 			<plugin>
@@ -113,14 +133,18 @@
 
 	<!-- the modules that should be built together -->
 	<modules>
+		<module>cn.bbstone.pisces2.biz.cmm</module>
+		<module>cn.bbstone.pisces2.biz.server</module>
+		<module>cn.bbstone.pisces2.biz.client</module>
 		<module>cn.bbstone.pisces2.model</module>
-		<module>cn.bbstone.pisces2.comm</module>
-		<module>cn.bbstone.pisces2.service</module>
-		<module>cn.bbstone.pisces2.ui.base</module>
-		<module>cmm-lib/cn.bbstone.e4.ui.logview</module>
+		<module>cn.bbstone.pisces2.cmm</module>
+		<module>cn.bbstone.pisces2.services</module>
+		<module>cmm-lib/cn.bbstone.e4.ui.context</module>
+		<module>cmm-lib/cn.bbstone.e4.ui.log</module>
+		<module>cmm-lib/cn.bbstone.e4.ui.logpart</module>
 		<module>cn.bbstone.pisces2.ui</module>
 		<module>cn.bbstone.pisces2.feature</module>
-		<module>cn.bbstone.pisces2.product</module>
+<!--		<module>cn.bbstone.pisces2.product</module>-->
 	</modules>
 
 </project>
