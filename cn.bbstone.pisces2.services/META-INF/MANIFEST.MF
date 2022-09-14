@@ -4,8 +4,7 @@ Bundle-Name: Services
 Bundle-SymbolicName: cn.bbstone.pisces2.services;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-Vendor: BBSTONE
-Require-Bundle: org.slf4j.api;bundle-version="1.7.30",
- cn.bbstone.pisces2.biz.cmm;bundle-version="1.0.0",
+Require-Bundle: cn.bbstone.pisces2.biz.cmm;bundle-version="1.0.0",
  cn.bbstone.pisces2.cmm;bundle-version="1.0.0"
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Service-Component: OSGI-INF/cn.bbstone.pisces2.services.impl.FileListServiceImpl.xml,OSGI-INF/cn.bbstone.pisces2.services.impl.SavepointServiceImpl.xml,OSGI-INF/cn.bbstone.pisces2.services.impl.ServerConfigServiceImpl.xml
