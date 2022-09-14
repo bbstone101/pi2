@@ -7,8 +7,12 @@
    </configIni>
 
    <launcherArgs>
-      <programArgs>-os ${target.os} -ws ${target.ws} -arch ${target.arch} -nl ${target.nl} -consoleLog -clearPersistedState
+      <programArgs>-consoleLog -clearPersistedState
       </programArgs>
+      <programArgsMac>-os macosx -ws cocoa -arch aarch64 -nl zh_CN
+      </programArgsMac>
+      <programArgsWin>-os win32 -ws win32 -arch x86_64 -nl zh_CN
+      </programArgsWin>
       <vmArgs>-XX:+IgnoreUnrecognizedVMOptions --add-modules=ALL-SYSTEM -Dosgi.requiredJavaVersion=11 -Xms64m -Xmx1024m
 -Dorg.eclipse.swt.graphics.Resource.reportNonDisposed=true
       </vmArgs>
