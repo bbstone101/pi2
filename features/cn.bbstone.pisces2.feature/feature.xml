@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="cn.bbstone.pisces2.feature"
+      label="Feature"
+      version="1.0.0.qualifier"
+      provider-name="BBSTONE">
+
+   <description url="http://www.example.com/description">
+      [Enter Feature Description here.]
+   </description>
+
+   <copyright url="http://www.example.com/copyright">
+      [Enter Copyright Description here.]
+   </copyright>
+
+   <license url="http://www.example.com/license">
+      [Enter License Description here.]
+   </license>
+
+   <includes
+         id="cn.bbstone.pisces2.biz.feature"
+         version="0.0.0"/>
+
+   <includes
+         id="cn.bbstone.pisces2.ui.3rdlib.feature"
+         version="0.0.0"/>
+
+   <includes
+         id="cn.bbstone.pisces2.ui.feature"
+         version="0.0.0"/>
+
+   <includes
+         id="cn.bbstone.pisces2.ui.macos.feature"
+         version="0.0.0"/>
+
+   <includes
+         id="cn.bbstone.pisces2.ui.win32.feature"
+         version="0.0.0"/>
+
+</feature>

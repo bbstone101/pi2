@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+	xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>cn.bbstone</groupId>
+		<artifactId>cn.bbstone.parent</artifactId>
+		<version>1.0.0</version>
+	</parent>
+
+	<artifactId>plugins</artifactId>
+	<packaging>pom</packaging>
+
+	<modules>
+		<module>cn.bbstone.pisces2.biz.cmm</module>
+		<module>cn.bbstone.pisces2.biz.server</module>
+		<module>cn.bbstone.pisces2.biz.client</module>
+		<module>cn.bbstone.pisces2.model</module>
+		<module>cn.bbstone.pisces2.cmm</module>
+		<module>cn.bbstone.pisces2.services</module>
+		<module>cn.bbstone.pisces2.ui</module>
+		
+	</modules>
+
+
+</project>
