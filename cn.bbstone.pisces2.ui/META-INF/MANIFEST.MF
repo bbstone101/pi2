@@ -1,11 +1,11 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: Pisces2UI
+Bundle-Name: %Bundle-Name
 Bundle-SymbolicName: cn.bbstone.pisces2.ui;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-ClassPath: .
 Bundle-Activator: cn.bbstone.pisces2.ui.Activator
-Bundle-Vendor: BBSTONE
+Bundle-Vendor: %Bundle-Vendor
 Require-Bundle: org.eclipse.core.runtime;bundle-version="3.25.0",
  org.eclipse.e4.core.contexts;bundle-version="0.0.0",
  org.eclipse.e4.core.di;bundle-version="1.8.200",

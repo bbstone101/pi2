@@ -52,8 +52,8 @@ public class ExitHandler {
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
 				// runAs client
-				if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10008.getTitle(),
-						DialogInfoEnum.D10008.getMessage())) {
+				if (MessageDialog.openConfirm(shell, "请确认",
+						"服务器正在运行，确定要关闭窗口并退出？")) {
 					doCloseServer(workbench, shell);
 					
 //					Pi2ContextUtil.setRunning(false);
@@ -62,8 +62,8 @@ public class ExitHandler {
 //					workbench.close();
 				}
 			} else {
-				if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10010.getTitle(),
-						DialogInfoEnum.D10010.getMessage())) {
+				if (MessageDialog.openConfirm(shell, "请确认",
+						"是否确认要关闭窗口并退出？")) {
 					doCloseServer(workbench, shell);
 					
 //					Pi2ContextUtil.setRunning(false);
@@ -75,8 +75,8 @@ public class ExitHandler {
 			// runAs client
 			if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
 				if (Pi2ContextUtil.isRunning()) {
-					if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10009.getTitle(),
-							DialogInfoEnum.D10009.getMessage())) {
+					if (MessageDialog.openConfirm(shell, "请确认",
+							"客户端正在运行，确定要关闭窗口并退出？")) {
 						doCloseClient(workbench, shell);
 //						Pi2ContextUtil.setRunning(false);
 //						eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
@@ -85,8 +85,8 @@ public class ExitHandler {
 					}
 
 				} else {
-					if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10010.getTitle(),
-							DialogInfoEnum.D10010.getMessage())) {
+					if (MessageDialog.openConfirm(shell, "请确认",
+							"是否确认要关闭窗口并退出？")) {
 						doCloseClient(workbench, shell);
 //						Pi2ContextUtil.setRunning(false);
 //						eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());

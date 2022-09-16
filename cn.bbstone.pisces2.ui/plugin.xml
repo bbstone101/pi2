@@ -6,14 +6,15 @@
          point="org.eclipse.core.runtime.products">
       <product
             application="org.eclipse.e4.ui.workbench.swt.E4Application"
-            name="Pi2">
+            description="%product.description"
+            name="%product.name">
          <property
                name="applicationCSS"
                value="platform:/plugin/cn.bbstone.pisces2.ui/css/server.css">
          </property>
          <property
                name="appName"
-               value="Pi2">
+               value="%app.name">
          </property>
          <property
                name="lifeCycleURI"
@@ -48,7 +49,7 @@
       <page
             class="cn.bbstone.pisces2.ui.preference.ConfigurationPreferencePage"
             id="cn.bbstone.pisces2.ui.page.servrerconfig"
-            name="基本配置">
+            name="%preference.category.basic">
       </page>
    </extension>
 
