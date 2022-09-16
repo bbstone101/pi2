@@ -27,10 +27,10 @@ public class ExitHandler {
 
 	@Inject
 	IEventBroker eventBroker;
-	
+
 	@Inject
 	private JobService jobService;
-	
+
 	@Inject
 	private LogsService logsService;
 
@@ -41,93 +41,69 @@ public class ExitHandler {
 
 	@Execute
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
-//		System.out.println((this.getClass().getSimpleName() + " called"));
 		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
-		
-		if ( !Pi2ContextUtil.isRunning() ) {
-			doClose(workbench, shell);
-		}
-		
+
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
 				// runAs client
 				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
 						Messages.dialog_content_server_running_exit)) {
 					doCloseServer(workbench, shell);
-					
-//					Pi2ContextUtil.setRunning(false);
-//					eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
-//					Pi2ContextUtil.reset();
-//					workbench.close();
 				}
 			} else {
-				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
-						Messages.dialog_content_exit)) {
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_exit)) {
 					doCloseServer(workbench, shell);
-					
-//					Pi2ContextUtil.setRunning(false);
-//					eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
-//					Pi2ContextUtil.reset();
-//					workbench.close();
-				}
-			}
-			// runAs client
-			if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
-				if (Pi2ContextUtil.isRunning()) {
-					if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
-							Messages.dialog_content_client_running_exit)) {
-						doCloseClient(workbench, shell);
-//						Pi2ContextUtil.setRunning(false);
-//						eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
-//						Pi2ContextUtil.reset();
-//						workbench.close();
-					}
-
-				} else {
-					if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
-							Messages.dialog_content_exit)) {
-						doCloseClient(workbench, shell);
-//						Pi2ContextUtil.setRunning(false);
-//						eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
-//						Pi2ContextUtil.reset();
-//						workbench.close();
-					}
 				}
 			}
 
 		}
+		// runAs client
+		if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
+			if (Pi2ContextUtil.isRunning()) {
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+						Messages.dialog_content_client_running_exit)) {
+					doCloseClient(workbench, shell);
+				}
+
+			} else {
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_exit)) {
+					doCloseClient(workbench, shell);
+				}
+			}
+		}
 	}
-	
+
 	private void doClose(IWorkbench workbench, Shell shell) {
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
 		Pi2ContextUtil.reset();
 		jobService.cancelJobs();
-		
+
 		logsService.dispose();
-		
+
 		shell.close();
 		workbench.close();
 	}
-	
+
 	private void doCloseServer(IWorkbench workbench, Shell shell) {
 		ServerStarter.shutdown();
 		Pi2ContextUtil.setRunning(false);
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
 		Pi2ContextUtil.reset();
 		jobService.cancelJobs();
-		
+
 		logsService.dispose();
-		
+
 		shell.close();
 		workbench.close();
 	}
+
 	private void doCloseClient(IWorkbench workbench, Shell shell) {
 		ClientStarter.shutdown();
 		Pi2ContextUtil.setRunning(false);
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
 		Pi2ContextUtil.reset();
 		jobService.cancelJobs();
-		
+
 		logsService.dispose();
 //		EventManager.clos
 		shell.close();
