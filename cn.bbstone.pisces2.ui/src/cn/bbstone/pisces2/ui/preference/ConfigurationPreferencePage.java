@@ -10,16 +10,12 @@ import org.eclipse.jface.preference.RadioGroupFieldEditor;
 import org.eclipse.jface.preference.StringFieldEditor;
 import org.eclipse.jface.util.PropertyChangeEvent;
 import org.eclipse.swt.widgets.Composite;
-import org.osgi.service.prefs.BackingStoreException;
 
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 
 public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
-
-	// ----- preference name
-	private static final String RUN_AS = "run_as"; // server or client
 
 	private RadioGroupFieldEditor runAsFieldEditor;
 
@@ -52,56 +48,56 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		fieldEditorParent = getFieldEditorParent();
 		//
 		runAsFieldEditor = new RadioGroupFieldEditor(FieldInfoEnum.RUN_AS.getPreferenceName(),
-				FieldInfoEnum.RUN_AS.getLabelText(), 2,
+				Messages.basic_preference_runAs, 2,
 				new String[][] {
-						{ FieldInfoEnum.RUN_AS_SERVER.getLabelText(), FieldInfoEnum.RUN_AS_SERVER.getPreferenceName() },
-						{ FieldInfoEnum.RUN_AS_CLIENT.getLabelText(),
+						{ Messages.basic_preference_runAsServer, FieldInfoEnum.RUN_AS_SERVER.getPreferenceName() },
+						{ Messages.basic_preference_runAsClient,
 								FieldInfoEnum.RUN_AS_CLIENT.getPreferenceName() } },
 				fieldEditorParent, false);
 		addField(runAsFieldEditor);
 
 		// ---++++++++++++++++++++++++ common(required by server and client)
 		serverPort = new IntegerFieldEditor(FieldInfoEnum.SERVER_PORT.getPreferenceName(),
-				FieldInfoEnum.SERVER_PORT.getLabelText(), fieldEditorParent);
+				Messages.basic_preference_serverPort, fieldEditorParent);
 		serverPort.setValidRange(1, 65535); // portNum from 1 to 65535
 		addField(serverPort);
 
 		serverHost = new StringFieldEditor(FieldInfoEnum.SERVER_HOST.getPreferenceName(),
-				FieldInfoEnum.SERVER_HOST.getLabelText(), 20, fieldEditorParent);
+				Messages.basic_preference_serverHost, 20, fieldEditorParent);
 		addField(serverHost);
 
 		// max 500 characters
 		fileFilter = new StringFieldEditor(FieldInfoEnum.FLI_FILTER.getPreferenceName(),
-				FieldInfoEnum.FLI_FILTER.getLabelText(), 50, fieldEditorParent);
+				Messages.basic_preference_fileFilter, 50, fieldEditorParent);
 		addField(fileFilter);
 
 		// ----++++++++++++++++++++++++ server only
 		serverRoot = new DirectoryFieldEditor(FieldInfoEnum.SERVER_ROOT.getPreferenceName(),
-				FieldInfoEnum.SERVER_ROOT.getLabelText(), fieldEditorParent);
+				Messages.basic_preference_serverRoot, fieldEditorParent);
 		addField(serverRoot);
 
 		// -----++++++++++++++++++++++++ client only
 		clientTempFilePostfix = new StringFieldEditor(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(),
-				FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getLabelText(), 10, fieldEditorParent);
+				Messages.basic_preference_tempPostfix, 10, fieldEditorParent);
 		addField(clientTempFilePostfix);
 
 		clientFileOverwrite = new BooleanFieldEditor(FieldInfoEnum.CLIENT_FILE_OVERWRITE.getPreferenceName(),
-				FieldInfoEnum.CLIENT_FILE_OVERWRITE.getLabelText(), BooleanFieldEditor.SEPARATE_LABEL,
+				Messages.basic_preference_isOverwritten, BooleanFieldEditor.SEPARATE_LABEL,
 				fieldEditorParent);
 		addField(clientFileOverwrite);
 		addField(clientFileOverwrite);
 
 		clientConnNum = new IntegerFieldEditor(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(),
-				FieldInfoEnum.CLIENT_CONN_NUM.getLabelText(), fieldEditorParent);
+				Messages.basic_preference_clientNum, fieldEditorParent);
 		clientConnNum.setValidRange(1, 100);
 		addField(clientConnNum);
 
 		clientRecvBuff = new StringFieldEditor(FieldInfoEnum.CLIENT_RECV_BUFF.getPreferenceName(),
-				FieldInfoEnum.CLIENT_RECV_BUFF.getLabelText(), 10, fieldEditorParent);
+				Messages.basic_preference_recvBuff, 10, fieldEditorParent);
 		addField(clientRecvBuff);
 
 		clientRoot = new DirectoryFieldEditor(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(),
-				FieldInfoEnum.CLIENT_ROOT.getLabelText(), fieldEditorParent);
+				Messages.basic_preference_clientRoot, fieldEditorParent);
 		addField(clientRoot);
 
 //		addField(new ComboFieldEditor("prefCombo", "A combo field",
@@ -204,7 +200,7 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		if (source instanceof RadioGroupFieldEditor) {
 			RadioGroupFieldEditor fe = (RadioGroupFieldEditor) source;
 			// check preference name whether is expected
-			if (RUN_AS.equals(fe.getPreferenceName())) {
+			if (FieldInfoEnum.RUN_AS.getPreferenceName().equals(fe.getPreferenceName())) {
 				String newValue = (String) event.getNewValue();
 				// value really change
 				if (!event.getNewValue().equals(event.getOldValue())) {

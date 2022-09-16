@@ -45,7 +45,7 @@ public class SavePointPart {
 
 	public SavePointPart() {
 //		System.out.println(this.getClass().getSimpleName() + " constructed");
-		log.info((this.getClass().getSimpleName() + " constructed"));
+		log.info((this.getClass().getSimpleName() + " constructed")); //$NON-NLS-1$
 	}
 
 	@PostConstruct
@@ -56,7 +56,7 @@ public class SavePointPart {
 		FormData fd_lblFliidx = new FormData();
 		fd_lblFliidx.left = new FormAttachment(0, 45);
 		lblFliidx.setLayoutData(fd_lblFliidx);
-		lblFliidx.setText("校验码：");
+		lblFliidx.setText(Messages.SavePointPart_checksum);
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
 		fd_lblFliidx.right = new FormAttachment(txtChecksum, -6);
@@ -74,7 +74,7 @@ public class SavePointPart {
 		fd_lblCount.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
 		fd_lblCount.left = new FormAttachment(0, 33);
 		lblCount.setLayoutData(fd_lblCount);
-		lblCount.setText("文件总数：");
+		lblCount.setText(Messages.SavePointPart_count);
 
 		txtCount = new Text(parent, SWT.BORDER);
 		fd_lblCount.top = new FormAttachment(txtCount, 2, SWT.TOP);
@@ -91,7 +91,7 @@ public class SavePointPart {
 		fd_lblFileNo.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
 		fd_lblFileNo.left = new FormAttachment(0, 33);
 		lblFileNo.setLayoutData(fd_lblFileNo);
-		lblFileNo.setText("文件行号：");
+		lblFileNo.setText(Messages.SavePointPart_fileNo);
 
 		txtFileNo = new Text(parent, SWT.BORDER);
 		fd_lblFileNo.top = new FormAttachment(txtFileNo, 2, SWT.TOP);
@@ -108,7 +108,7 @@ public class SavePointPart {
 		fd_lblUpdateTime.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
 		fd_lblUpdateTime.left = new FormAttachment(0, 33);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
-		lblUpdateTime.setText("更新时间：");
+		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
 		fd_lblUpdateTime.top = new FormAttachment(txtUpdateTime, 2, SWT.TOP);
@@ -120,7 +120,7 @@ public class SavePointPart {
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
 
-		log.info(this.getClass().getSimpleName() + " @PostConstruct method called.");
+		log.info(this.getClass().getSimpleName() + " @PostConstruct method called."); //$NON-NLS-1$
 
 //		initFormData();
 	}
