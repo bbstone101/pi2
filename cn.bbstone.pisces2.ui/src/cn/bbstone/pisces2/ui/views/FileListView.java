@@ -41,7 +41,7 @@ public class FileListView {
 		GridLayout layout = new GridLayout(2, false);
 		parent.setLayout(layout);
 		Label searchLabel = new Label(parent, SWT.NONE);
-		searchLabel.setText("Search: ");
+		searchLabel.setText(Messages.FileListView_search);
 		searchText = new Text(parent, SWT.BORDER | SWT.SEARCH);
 		searchText.setLayoutData(new GridData(GridData.GRAB_HORIZONTAL | GridData.HORIZONTAL_ALIGN_FILL));
 		createViewer(parent);
@@ -125,7 +125,7 @@ public class FileListView {
 
 	// This will create the columns for the table
 	private void createColumns(final Composite parent, final TableViewer viewer) {
-		String[] titles = { "序号", "类别", "相对路径", "已传输" };
+		String[] titles = { Messages.FileListView_tb_seqNo, Messages.FileListView_tb_fileCat, Messages.FileListView_tb_rpath, Messages.FileListView_tb_isDelivery };
 		int[] bounds = { 60, 60, 800, 80 };
 
 		// First column is for the File NO.
@@ -206,7 +206,7 @@ public class FileListView {
 
 		public void setSearchText(String s) {
 			// ensure that the value can be used for matching
-			this.searchString = ".*" + s + ".*";
+			this.searchString = ".*" + s + ".*"; //$NON-NLS-1$ //$NON-NLS-2$
 		}
 
 		@Override
