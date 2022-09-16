@@ -19,7 +19,6 @@ import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
-import cn.bbstone.pisces2.ui.base.enums.DialogInfoEnum;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.bbstone.pisces2.ui.job.JobService;
 
@@ -43,7 +42,7 @@ public class ExitHandler {
 	@Execute
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
 //		System.out.println((this.getClass().getSimpleName() + " called"));
-		log.info((this.getClass().getSimpleName() + " called"));
+		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
 		
 		if ( !Pi2ContextUtil.isRunning() ) {
 			doClose(workbench, shell);
@@ -52,8 +51,8 @@ public class ExitHandler {
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
 				// runAs client
-				if (MessageDialog.openConfirm(shell, "请确认",
-						"服务器正在运行，确定要关闭窗口并退出？")) {
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+						Messages.dialog_content_server_running_exit)) {
 					doCloseServer(workbench, shell);
 					
 //					Pi2ContextUtil.setRunning(false);
@@ -62,8 +61,8 @@ public class ExitHandler {
 //					workbench.close();
 				}
 			} else {
-				if (MessageDialog.openConfirm(shell, "请确认",
-						"是否确认要关闭窗口并退出？")) {
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+						Messages.dialog_content_exit)) {
 					doCloseServer(workbench, shell);
 					
 //					Pi2ContextUtil.setRunning(false);
@@ -75,8 +74,8 @@ public class ExitHandler {
 			// runAs client
 			if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
 				if (Pi2ContextUtil.isRunning()) {
-					if (MessageDialog.openConfirm(shell, "请确认",
-							"客户端正在运行，确定要关闭窗口并退出？")) {
+					if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+							Messages.dialog_content_client_running_exit)) {
 						doCloseClient(workbench, shell);
 //						Pi2ContextUtil.setRunning(false);
 //						eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
@@ -85,8 +84,8 @@ public class ExitHandler {
 					}
 
 				} else {
-					if (MessageDialog.openConfirm(shell, "请确认",
-							"是否确认要关闭窗口并退出？")) {
+					if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+							Messages.dialog_content_exit)) {
 						doCloseClient(workbench, shell);
 //						Pi2ContextUtil.setRunning(false);
 //						eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());

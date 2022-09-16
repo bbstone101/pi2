@@ -63,7 +63,7 @@ public class StartupHandler {
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
 
 //		System.out.println((this.getClass().getSimpleName() + " called"));
-		log.info((this.getClass().getSimpleName() + " called"));
+		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
 
 		// set eventBroker on startup only once
 		((Pi2ListenerRegister) listenerRegister).setEventBroker(eventBroker);
@@ -73,14 +73,14 @@ public class StartupHandler {
 		// runAs client
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				MessageDialog.openConfirm(shell, DialogInfoEnum.D10001.getTitle(), DialogInfoEnum.D10001.getMessage());
+				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_startup_server_stated_conflict);
 				return;
 
 			}
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_server.getDisplayText());
 			// server always rebuild/overwrite fli.idx, directly startup
-			jobService.newJob(sync, "server-startup", () -> {
-				log.info("server starting...");
+			jobService.newJob(sync, "server-startup", () -> { //$NON-NLS-1$
+				log.info("server starting..."); //$NON-NLS-1$
 				ServerStarter.startup(configModel, listenerRegister); // will block thread
 			}, () -> { // will never run this because thread blocked by FileServer.startup() method
 				// job will not run here... why?(because callback defined run after task, and
@@ -95,7 +95,7 @@ public class StartupHandler {
 		// runAs client
 		if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				MessageDialog.openConfirm(shell, DialogInfoEnum.D10002.getTitle(), DialogInfoEnum.D10002.getMessage());
+				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_startup_client_stated_conflict);
 				return;
 			}
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_client.getDisplayText());
@@ -103,15 +103,15 @@ public class StartupHandler {
 			switch (startMode()) {
 			case NEW:
 				// TODO startup server in another thread, or will be block
-				jobService.newJob(sync, "client-startup-new", () -> {
-					log.info("client startup with NEW mode...");
+				jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
+					log.info("client startup with NEW mode..."); //$NON-NLS-1$
 					Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
 
 					ClientStarter.startup(configModel, listenerRegister); // will block thread
 				}, () -> { // will never run this because thread blocked by FileServer.startup() method
 					// TODO job will not run here... why?
 
-					log.info("enable/disable UI menu/buttons, update status, etc.");
+					log.info("enable/disable UI menu/buttons, update status, etc."); //$NON-NLS-1$
 					// enable/disable UI menu/buttons, update status, etc.
 
 				});
@@ -119,9 +119,9 @@ public class StartupHandler {
 //				eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
 				break;
 			case RERUN:
-				if (MessageDialog.openConfirm(shell, "请确认", "客户端根目录(ClientRoot)不为空，如果继续执行，可能会覆盖该目录里的文件，是否继续？")) {
-					jobService.newJob(sync, "client-startup-rerun", () -> {
-						log.info("client startup with RERUN mode...");
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_return_with_notempty_client_root)) {
+					jobService.newJob(sync, "client-startup-rerun", () -> { //$NON-NLS-1$
+						log.info("client startup with RERUN mode..."); //$NON-NLS-1$
 						Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
 						// clean ~/.fli_client directory first
 						if (clearClientBizMetaInfo())
@@ -165,7 +165,7 @@ public class StartupHandler {
 //			Files.deleteIfExists(Paths.get(clientRoot));
 			return true;
 		} catch (Exception e) {
-			log.error("error occurs when clear client biz meta info dirctory.", e);
+			log.error("error occurs when clear client biz meta info dirctory.", e); //$NON-NLS-1$
 		}
 		return false;
 	}

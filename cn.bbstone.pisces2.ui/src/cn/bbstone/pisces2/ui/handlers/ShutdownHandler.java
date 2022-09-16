@@ -19,7 +19,6 @@ import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
-import cn.bbstone.pisces2.ui.base.enums.DialogInfoEnum;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.bbstone.pisces2.ui.job.JobService;
 
@@ -43,41 +42,41 @@ public class ShutdownHandler {
 	@Execute
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
 //		System.out.println((this.getClass().getSimpleName() + " called"));
-		log.info((this.getClass().getSimpleName() + " called"));
+		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
 
 		String runAs = Pi2ContextUtil.getRunAs();
 		if (runAs == null || runAs.length() == 0) {
-			log.error("cannot shutdown, unkonwn error.");
+			log.error("cannot shutdown, unkonwn error."); //$NON-NLS-1$
 		}
 		// runAs server
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
 				// shutdown with user confirmation
 				if (Pi2ContextUtil.isClientConnected()) {
-					if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10004.getTitle(),
-							DialogInfoEnum.D10004.getMessage())) {
+					if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, //$NON-NLS-1$
+							Messages.dialog_content_shutdown_with_client_conn)) {
 						doShutdownServer();
 					}
 				} else {
-					if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10003.getTitle(),
-							DialogInfoEnum.D10003.getMessage())) {
+					if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, //$NON-NLS-1$
+							Messages.dialog_content_shutdown_server)) {
 						doShutdownServer();
 					}
 				}
 			} else {
-				MessageDialog.openConfirm(shell, DialogInfoEnum.D10006.getTitle(), DialogInfoEnum.D10006.getMessage());
+				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_shutdown_server_notstart); //$NON-NLS-1$
 
 			}
 		}
 		// runAs client
 		if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				if (MessageDialog.openConfirm(shell, DialogInfoEnum.D10005.getTitle(),
-						DialogInfoEnum.D10005.getMessage())) {
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, //$NON-NLS-1$
+						Messages.dialog_content_shutdown_client)) {
 					doShutdownClient();
 				}
 			} else {
-				MessageDialog.openConfirm(shell, DialogInfoEnum.D10007.getTitle(), DialogInfoEnum.D10007.getMessage());
+				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_shutdown_client_notstart); //$NON-NLS-1$
 			}
 		}
 	}

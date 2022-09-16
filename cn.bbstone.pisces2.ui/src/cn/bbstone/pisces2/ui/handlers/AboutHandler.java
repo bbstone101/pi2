@@ -17,8 +17,8 @@ public class AboutHandler {
 	@Execute
 	public void execute(IWorkbench workbench,  @Named (IServiceConstants.ACTIVE_SHELL)Shell shell) {
 //		System.out.println((this.getClass().getSimpleName() + " called"));
-		log.info((this.getClass().getSimpleName() + " called"));
-		MessageDialog.openInformation(shell, "About", "BBSTONE.cn \nEclipse 4 Application example.");
+		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
+		MessageDialog.openInformation(shell, Messages.dialog_title_about, Messages.dialog_content_about);
 	}
 		
 }
