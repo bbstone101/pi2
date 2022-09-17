@@ -4,8 +4,14 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
 
-import org.osgi.service.component.annotations.Component;
+import javax.inject.Inject;
 
+import org.eclipse.e4.core.services.events.IEventBroker;
+import org.osgi.service.component.annotations.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import cn.bbstone.e4.ui.log.event.LogPartEvents;
 import cn.bbstone.e4.ui.log.logger.ILogConsole;
 import cn.bbstone.e4.ui.log.logger.ILogOutputStream;
 import cn.bbstone.e4.ui.log.service.LogsService;
@@ -13,7 +19,12 @@ import cn.bbstone.e4.ui.log.service.LogsService;
 @Component
 public class LogsServiceImpl implements LogsService {
 
+	private static final Logger log = LoggerFactory.getLogger(LogsServiceImpl.class);
+	
 	private static final String MSG_DELIMILTER = "\r\n";
+	
+	
+	IEventBroker eventBroker;
 	
 	private ILogOutputStream logOutputStream;
 	private ILogConsole logConsole;
@@ -27,6 +38,13 @@ public class LogsServiceImpl implements LogsService {
 	public void setLogConsole(ILogConsole logConsole) {
 		this.logConsole = logConsole;
 	}
+	
+
+	@Override
+	public void setEventBroker(IEventBroker eventBroker) {
+		this.eventBroker = eventBroker;
+	}
+	
 
 	@Override
 	public void printLog(String log) {
@@ -84,6 +102,22 @@ public class LogsServiceImpl implements LogsService {
 		
 	}
 	
+
+	@Override
+	public void handleClearConsole() {
+		log.info("invoked handleClearConsole method...");
+	}
+
+	@Override
+	public void handleWordWrap() {
+		eventBroker.post(LogPartEvents.WORD_WRAP, "click word-wrap button");
+	}
+
+	@Override
+	public void handleLockConsole() {
+		eventBroker.post(LogPartEvents.LOCK_CO, "click lock-co button");
+	}
+
 	
 
 }

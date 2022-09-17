@@ -1,9 +1,9 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: Logview
+Bundle-Name: %Bundle-Name
 Bundle-SymbolicName: cn.bbstone.e4.ui.logpart;singleton:=true
 Bundle-Version: 1.0.0.qualifier
-Bundle-Vendor: BBSTONE
+Bundle-Vendor: %Bundle-Vendor
 Require-Bundle: org.eclipse.ui.console;bundle-version="3.11.200",
  org.eclipse.ui.workbench;bundle-version="3.125.100",
  org.eclipse.jface;bundle-version="3.26.0",

@@ -5,7 +5,10 @@ import javax.annotation.PreDestroy;
 import javax.inject.Inject;
 
 import org.eclipse.e4.core.contexts.IEclipseContext;
+import org.eclipse.e4.core.di.annotations.Optional;
+import org.eclipse.e4.core.services.events.IEventBroker;
 import org.eclipse.e4.ui.di.Focus;
+import org.eclipse.e4.ui.di.UIEventTopic;
 import org.eclipse.e4.ui.di.UISynchronize;
 import org.eclipse.e4.ui.model.application.MApplication;
 import org.eclipse.swt.widgets.Composite;
@@ -17,6 +20,7 @@ import org.slf4j.LoggerFactory;
 
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import cn.bbstone.e4.ui.log.appender.E4LogbackAppender;
+import cn.bbstone.e4.ui.log.event.LogPartEvents;
 import cn.bbstone.e4.ui.log.service.LogsService;
 import cn.bbstone.e4.ui.log.views.LogsIOConsole;
 import cn.bbstone.e4.ui.log.views.LogsIOConsoleViewer;
@@ -26,7 +30,9 @@ public class LogsPart {
 
 	@Inject
 	UISynchronize sync;
-
+	@Inject
+	IEventBroker eventBroker;
+	
 	@Inject
 	private LogsService logsService;
 	
@@ -34,7 +40,9 @@ public class LogsPart {
 	private E4LogbackAppender<ILoggingEvent> e4LogbackAppender;
 	
 	private LogsIOConsole ioConsole;
+	private LogsIOConsoleViewer consoleViewer;
 
+	private boolean lockConsole = false;
 	@Inject // Display display, WorkbenchAdvisor advisor,
 	public LogsPart(MApplication app, IEclipseContext appContext) {
 //		this.e4LogbackAppender = (E4LogbackAppender<ILoggingEvent>) appContext.get(E4LogbackAppender.class.getName());
@@ -56,11 +64,14 @@ public class LogsPart {
 		log.info(this.getClass().getSimpleName() + " @PostConstruct method called.");
 		
 		ioConsole = new LogsIOConsole(sync, "cn.bbstone.pisces2.logconsole", null);
-		LogsIOConsoleViewer consoleViewer = new LogsIOConsoleViewer(parent, ioConsole);
+		consoleViewer = new LogsIOConsoleViewer(parent, ioConsole);
 		consoleViewer.setWordWrap(true);
 		consoleViewer.setAutoScroll(true);
+		consoleViewer.setConsoleAutoScrollLock(lockConsole);
+		
 		logsService.setLogConsole(ioConsole);
 		logsService.setLogOutputStream(ioConsole.newOutputStream());
+		logsService.setEventBroker(eventBroker);
 		
 		// NOTICE: need logsService.getLogOutputStream() for appender to start up e4LogbackAppender
 		e4LogbackAppender.setLogsService(logsService);
@@ -113,5 +124,35 @@ public class LogsPart {
 			ioConsole.dispose();
 		}
 	}
+	
+	@Inject @Optional
+	void clickClear(final @UIEventTopic(LogPartEvents.CLEAR_CO) String message) {
+//		consoleViewer.cl
+	}
+	
+	@Inject @Optional
+	void clickWordWrap(final @UIEventTopic(LogPartEvents.WORD_WRAP) String message) {
+		if (consoleViewer.isWordWrap()) {
+			consoleViewer.setWordWrap(false);
+			consoleViewer.refresh();
+		} else {
+			this.consoleViewer.setWordWrap(true);
+			consoleViewer.refresh();
+		}
+	}
+	
+	@Inject @Optional
+	void clickLock(final @UIEventTopic(LogPartEvents.LOCK_CO) String message) {
+		if (lockConsole) {
+			consoleViewer.setConsoleAutoScrollLock(false);
+			consoleViewer.refresh();
+			lockConsole = false;
+		} else {
+			consoleViewer.setConsoleAutoScrollLock(true);
+			consoleViewer.refresh();
+			lockConsole = true;
+		}
+	}
+	
 
 }
