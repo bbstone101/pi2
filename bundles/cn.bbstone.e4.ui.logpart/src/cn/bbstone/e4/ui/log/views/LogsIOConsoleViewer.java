@@ -15,11 +15,21 @@
  *******************************************************************************/
 package cn.bbstone.e4.ui.log.views;
 
+import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Status;
+import org.eclipse.e4.ui.di.UISynchronize;
+import org.eclipse.jface.text.DocumentEvent;
+import org.eclipse.jface.text.IDocument;
+import org.eclipse.jface.text.IDocumentListener;
+import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.ui.console.IOConsole;
 import org.eclipse.ui.console.IScrollLockStateProvider;
 import org.eclipse.ui.console.TextConsole;
 import org.eclipse.ui.internal.console.IOConsoleViewer;
+
+import cn.bbstone.e4.ui.log.job.E4WorkbenchJob;
 
 /**
  * 
@@ -31,13 +41,29 @@ import org.eclipse.ui.internal.console.IOConsoleViewer;
  * @see org.eclipse.ui.internal.console.IOConsoleViewer
  * 
  * 
- * NOTICE: this source file is copy from {@link org.eclipse.ui.internal.console.IOConsoleViewer}, 
- * 	and adapted to match E4 application model.
+ *      NOTICE: this source file is copy from
+ *      {@link org.eclipse.ui.internal.console.IOConsoleViewer}, and adapted to
+ *      match E4 application model.
+ * 
+ *      replace revealJob implementation in TextConsoleViewer(E3) with
+ *      E4WorkbenchJob( extends E4UIJob) for autoScroll function, can referTo
+ *      TrimJob in this class
+ * 
+ * 
  * 
  * 
  */
 @SuppressWarnings("restriction")
 public class LogsIOConsoleViewer extends IOConsoleViewer {
+
+	private UISynchronize sync;
+
+	/**
+	 * Listener required for auto scroll.
+	 */
+	private IDocumentListener fAutoScrollListener;
+	
+	private E4WorkbenchJob revealJobx;
 
 	/**
 	 * Constructs a new viewer in the given parent for the specified console.
@@ -45,12 +71,30 @@ public class LogsIOConsoleViewer extends IOConsoleViewer {
 	 * @param parent  the containing composite
 	 * @param console the IO console
 	 */
-	public LogsIOConsoleViewer(Composite parent, TextConsole console) {
+	public LogsIOConsoleViewer(Composite parent, TextConsole console, UISynchronize sync) {
 		super(parent, console);
+		this.sync = sync;
+
+		initAutoScroll(console);
 	}
-	
-	public LogsIOConsoleViewer(Composite parent, LogsIOConsole console) {
+
+	public LogsIOConsoleViewer(Composite parent, LogsIOConsole console, UISynchronize sync) {
 		super(parent, console);
+		this.sync = sync;
+
+		initAutoScroll(console);
+	}
+
+	private void initAutoScroll(TextConsole console) {
+		IDocument document = console.getDocument();
+
+		revealJobx = new AutoScrollJob(sync);
+		revealJobx.setRule(console.getSchedulingRule());
+		revealJobx.setSystem(true);
+
+		if (document != null) {
+			document.addDocumentListener(getAutoScrollListener());
+		}
 	}
 
 	/**
@@ -96,5 +140,70 @@ public class LogsIOConsoleViewer extends IOConsoleViewer {
 		return super.isReadOnly();
 	}
 
+	/**
+	 * Job to trim the console document, runs in the UI thread.
+	 */
+	private class AutoScrollJob extends E4WorkbenchJob {
+
+		/**
+		 * Creates a new job for auto scrolling
+		 */
+		AutoScrollJob(UISynchronize sync) {
+			super(sync, "Auto Scroll Job"); //$NON-NLS-1$
+//			setSystem(true);
+		}
+
+		@Override
+		public IStatus runInUIThread(IProgressMonitor monitor) {
+			scrollToEndOfDocument();
+			return Status.OK_STATUS;
+		}
+
+	}
+
+//	E4WorkbenchJob revealJobx = new AutoScrollJob(sync);
+//	E4WorkbenchJob(sync, "Reveal End of Document") {
+//		@Override
+//		public IStatus runInUIThread(IProgressMonitor monitor) {
+//			scrollToEndOfDocument();
+//			return Status.OK_STATUS;
+//		}
+//	};
+
+	// reveal the end of the document
+	private void scrollToEndOfDocument() {
+		StyledText textWidget = getTextWidget();
+		if (textWidget != null && !textWidget.isDisposed()) {
+			int lineCount = textWidget.getLineCount();
+			textWidget.setTopIndex(lineCount > 0 ? lineCount - 1 : 0);
+		}
+
+	}
+
+	protected void revealEndOfDocument() {
+		revealJobx.schedule();
+	}
+
+	private IDocumentListener getAutoScrollListener() {
+		if (fAutoScrollListener == null) {
+			fAutoScrollListener = new IDocumentListener() {
+				@Override
+				public void documentAboutToBeChanged(DocumentEvent event) {
+				}
+
+				@Override
+				public void documentChanged(DocumentEvent event) {
+					if (isAutoScroll()) {
+						revealEndOfDocument();
+					}
+				}
+			};
+		}
+		return fAutoScrollListener;
+	}
 	
+	public void dispose() {
+		revealJobx.cancel();
+	}
+
 }

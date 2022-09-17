@@ -64,7 +64,7 @@ public class LogsPart {
 		log.info(this.getClass().getSimpleName() + " @PostConstruct method called.");
 		
 		ioConsole = new LogsIOConsole(sync, "cn.bbstone.pisces2.logconsole", null);
-		consoleViewer = new LogsIOConsoleViewer(parent, ioConsole);
+		consoleViewer = new LogsIOConsoleViewer(parent, ioConsole, sync);
 		consoleViewer.setWordWrap(true);
 		consoleViewer.setAutoScroll(true);
 		consoleViewer.setConsoleAutoScrollLock(lockConsole);
@@ -121,7 +121,12 @@ public class LogsPart {
 	@PreDestroy
 	public void dispose() {
 		if (ioConsole != null) {
+			// required: close console output stream 
 			ioConsole.dispose();
+		}
+		if (consoleViewer != null) {
+			// required: cancel revealJobx
+			consoleViewer.dispose();
 		}
 	}
 	
@@ -143,7 +148,7 @@ public class LogsPart {
 	
 	@Inject @Optional
 	void clickLock(final @UIEventTopic(LogPartEvents.LOCK_CO) String message) {
-		if (lockConsole) {
+		if (lockConsole) { // TODO maybe can used TextConsole.isConsoleAutoScrollLock()
 			consoleViewer.setConsoleAutoScrollLock(false);
 			consoleViewer.refresh();
 			lockConsole = false;

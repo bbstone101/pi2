@@ -82,13 +82,13 @@ public abstract class E4WorkbenchJob extends E4UIJob {
 	}
 
 	@Override
-	public boolean shouldSchedule() {
-		return super.shouldSchedule() && PlatformUI.isWorkbenchRunning();
+	public boolean shouldSchedule() { // check workbenchRunning work for E3, E4 should remove it
+		return super.shouldSchedule();// && PlatformUI.isWorkbenchRunning();
 	}
 
 	@Override
-	public boolean shouldRun() {
-		return super.shouldRun() && PlatformUI.isWorkbenchRunning();
+	public boolean shouldRun() { // check workbenchRunning work for E3, E4 should remove it
+		return super.shouldRun();// && PlatformUI.isWorkbenchRunning();
 	}
 
 }
