@@ -13,9 +13,9 @@ import au.com.cybersearch2.controls.ImageFactory;
  */
 public enum PresenceEnum {
 	
-	online("Online", "icons/statusbar/online.gif"), 
-    loading("Loading", "icons/statusbar/loading16.png"),
-    offline("Offline", "icons/statusbar/offline.gif"); 
+	online(Messages.PresenceEnum_online, "icons/statusbar/online.gif"),  //$NON-NLS-2$
+    loading(Messages.PresenceEnum_loading, "icons/statusbar/loading16.png"), //$NON-NLS-2$
+    offline(Messages.PresenceEnum_offline, "icons/statusbar/offline.gif");  //$NON-NLS-2$
     
 	private String displayText;
 	private String imagePath;

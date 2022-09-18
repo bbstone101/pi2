@@ -6,8 +6,8 @@ import au.com.cybersearch2.controls.ImageFactory;
 
 public enum ConnectionEnum {
 
-	connected("Connected", "icons/statusbar/link16.png"),
-	disconnected("Disconnected", "icons/statusbar/brokenLink16.png"); 
+	connected(Messages.ConnEnum_connected, "icons/statusbar/link16.png"), //$NON-NLS-2$
+	disconnected(Messages.ConnEnum_disconnected, "icons/statusbar/brokenLink16.png");  //$NON-NLS-2$
     
 	private String displayText;
 	private String imagePath;

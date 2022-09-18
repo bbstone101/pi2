@@ -4,6 +4,9 @@ import org.eclipse.osgi.util.NLS;
 
 public class Messages extends NLS {
 	private static final String BUNDLE_NAME = Messages.class.getPackageName() + ".messages"; //$NON-NLS-1$
+	public static String ConnInfoPart_clients;
+	public static String ConnInfoPart_serverHost;
+	public static String ConnInfoPart_serverPort;
 	public static String SavePointPart_checksum;
 	public static String SavePointPart_count;
 	public static String SavePointPart_fileNo;

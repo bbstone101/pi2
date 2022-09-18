@@ -42,7 +42,7 @@ public class ConnectionInfoPart {
 		
 		Label lblServerPort = new Label(parent, SWT.NONE);
 		lblServerPort.setAlignment(SWT.RIGHT);
-		lblServerPort.setText("服务器端口：");
+		lblServerPort.setText(Messages.ConnInfoPart_serverPort);
 		
 		txtServerPort = new Text(parent, SWT.BORDER);
 		GridData gd_txtServerPort = new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1);
@@ -51,7 +51,7 @@ public class ConnectionInfoPart {
 		
 		Label lblServerHost = new Label(parent, SWT.NONE);
 		lblServerHost.setAlignment(SWT.RIGHT);
-		lblServerHost.setText("服务器主机：");
+		lblServerHost.setText(Messages.ConnInfoPart_serverHost);
 		
 		txtServerHost = new Text(parent, SWT.BORDER);
 		GridData gd_txtServerHost = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
@@ -61,7 +61,7 @@ public class ConnectionInfoPart {
 		Label lblConnClients = new Label(parent, SWT.NONE);
 		lblConnClients.setLayoutData(new GridData(SWT.LEFT, SWT.TOP, false, false, 1, 1));
 		lblConnClients.setAlignment(SWT.RIGHT);
-		lblConnClients.setText("连接客户端：");
+		lblConnClients.setText(Messages.ConnInfoPart_clients);
 		
 		listConnClients = new List(parent, SWT.BORDER);
 		GridData gd_listConnClients = new GridData(SWT.FILL, SWT.FILL, false, false, 1, 1);
