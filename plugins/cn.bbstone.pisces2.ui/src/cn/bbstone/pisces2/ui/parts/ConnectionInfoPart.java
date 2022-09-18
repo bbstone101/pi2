@@ -62,9 +62,9 @@ public class ConnectionInfoPart {
 		lblConnClients.setText("连接客户端：");
 		
 		List listConnClients = new List(parent, SWT.BORDER);
-		GridData gd_listConnClients = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		GridData gd_listConnClients = new GridData(SWT.FILL, SWT.FILL, false, true, 1, 1);
 		gd_listConnClients.widthHint = 165;
-		gd_listConnClients.heightHint = 174;
+		gd_listConnClients.heightHint = 232;
 		listConnClients.setLayoutData(gd_listConnClients);
 		// presenceItem
 		eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
