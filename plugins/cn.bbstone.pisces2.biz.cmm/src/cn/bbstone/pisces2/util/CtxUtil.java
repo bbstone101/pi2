@@ -1,10 +1,12 @@
 package cn.bbstone.pisces2.util;
 
 import cn.bbstone.pisces2.config.ConfigModel;
+import cn.bbstone.pisces2.conn.ConnInfo;
 
 public class CtxUtil {
 	
     private static ConfigModel configModel = null;
+    private static ConnInfo connInfo = new ConnInfo();
 
     public static ConfigModel getConfigModel() {
         return configModel;
@@ -28,5 +30,17 @@ public class CtxUtil {
 //        return null;
 //    }
 
+    public static void updateConnInfo(String clientAddress) {
+    	connInfo.setServerPort(configModel.getServerPort());
+    	connInfo.setServerHost(configModel.getServerHost());
+    	
+    	connInfo.getClientAddrList().add(clientAddress);
+    	
+    }
+    
+    public static ConnInfo getConnInfo() {
+    	 return connInfo;
+    }
+    
 
 }

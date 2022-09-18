@@ -3,6 +3,8 @@ package cn.bbstone.pisces2.ui.base.util;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.core.runtime.preferences.InstanceScope;
 
+import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.ui.preference.FieldInfoEnum;
 
@@ -26,16 +28,21 @@ public class PreferenceUtil {
 	}
 
 	public static ConfigModel getConfigModel() {
+		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
+		
 		IEclipsePreferences preferences = getPreference();
-
 		ConfigModel configModel = new ConfigModel();
-
 		configModel.setFilter(preferences.get(FieldInfoEnum.FLI_FILTER.getPreferenceName(), null));
 		configModel.setServerPort(preferences.getInt(FieldInfoEnum.SERVER_PORT.getPreferenceName(), 0));
 		configModel.setServerHost(preferences.get(FieldInfoEnum.SERVER_HOST.getPreferenceName(), null));
 		configModel.setServerRoot(preferences.get(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), null));
+		configModel.setServerRootNix(serverConfigModel.getServerRootNix());
+		configModel.setServerRootWin(serverConfigModel.getServerRootWin());
 		// client only
 		configModel.setClientRoot(preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null));
+		configModel.setClientRootNix(serverConfigModel.getClientRootNix());
+		configModel.setClientRootWin(serverConfigModel.getClientRootWin());
+		
 		configModel.setPostfix(preferences.get(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(), null));
 		configModel.setConnNum(preferences.getInt(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(), 0));
 		configModel

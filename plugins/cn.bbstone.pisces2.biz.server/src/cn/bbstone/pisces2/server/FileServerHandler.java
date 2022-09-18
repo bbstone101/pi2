@@ -22,6 +22,7 @@ import org.slf4j.LoggerFactory;
 import cn.bbstone.pisces2.comm.codec.ReqFileDecoder;
 import cn.bbstone.pisces2.proto.req.ReqFile;
 import cn.bbstone.pisces2.server.base.ReqDispatcher;
+import cn.bbstone.pisces2.util.CtxUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
@@ -47,6 +48,7 @@ public class FileServerHandler extends SimpleChannelInboundHandler<ByteBuf> {
 //        ctx.writeAndFlush("HELLO: Type the path of the file to retrieve.\n");
     	log.info("client connected, remoteIp: {}", ctx.channel().remoteAddress());
     	// TODO notify UI load connectionInfo
+    	CtxUtil.updateConnInfo(ctx.channel().remoteAddress().toString());
     }
 
     @Override
