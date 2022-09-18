@@ -108,8 +108,8 @@ public class SavePointPart {
 
 		Label lblUpdateTime = new Label(parent, SWT.NONE);
 		FormData fd_lblUpdateTime = new FormData();
-		fd_lblUpdateTime.bottom = new FormAttachment(100, -173);
 		fd_lblUpdateTime.top = new FormAttachment(100, -189);
+		fd_lblUpdateTime.bottom = new FormAttachment(100, -173);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
