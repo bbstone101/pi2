@@ -54,68 +54,68 @@ public class SavePointPart {
 
 		Label lblFliidx = new Label(parent, SWT.NONE);
 		FormData fd_lblFliidx = new FormData();
-		fd_lblFliidx.left = new FormAttachment(0, 45);
+		fd_lblFliidx.top = new FormAttachment(0, 12);
+		fd_lblFliidx.right = new FormAttachment(0, 81);
+		fd_lblFliidx.left = new FormAttachment(0, 33);
 		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText(Messages.SavePointPart_checksum);
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
-		fd_lblFliidx.right = new FormAttachment(txtChecksum, -6);
-		fd_lblFliidx.top = new FormAttachment(txtChecksum, 2, SWT.TOP);
 		FormData fd_text = new FormData();
-		fd_text.right = new FormAttachment(100, -10);
-		fd_text.left = new FormAttachment(0, 99);
-		fd_text.top = new FormAttachment(0, 10);
+		fd_text.right = new FormAttachment(lblFliidx, 358, SWT.RIGHT);
+		fd_text.top = new FormAttachment(lblFliidx, -2, SWT.TOP);
+		fd_text.left = new FormAttachment(lblFliidx, 6);
 		txtChecksum.setLayoutData(fd_text);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
 
 		Label lblCount = new Label(parent, SWT.NONE);
 		FormData fd_lblCount = new FormData();
-		fd_lblCount.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
-		fd_lblCount.left = new FormAttachment(0, 33);
+		fd_lblCount.top = new FormAttachment(lblFliidx, 12);
+		fd_lblCount.right = new FormAttachment(0, 81);
+		fd_lblCount.left = new FormAttachment(0, 21);
 		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText(Messages.SavePointPart_count);
 
 		txtCount = new Text(parent, SWT.BORDER);
-		fd_lblCount.top = new FormAttachment(txtCount, 2, SWT.TOP);
 		FormData fd_txtCount = new FormData();
-		fd_txtCount.top = new FormAttachment(txtChecksum, 9);
-		fd_txtCount.right = new FormAttachment(100, -10);
-		fd_txtCount.left = new FormAttachment(0, 99);
+		fd_txtCount.right = new FormAttachment(lblCount, 358, SWT.RIGHT);
+		fd_txtCount.left = new FormAttachment(lblCount, 6);
+		fd_txtCount.top = new FormAttachment(lblCount, -2, SWT.TOP);
 		txtCount.setLayoutData(fd_txtCount);
 		txtCount.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtCount.setEditable(false);
 
 		Label lblFileNo = new Label(parent, SWT.NONE);
 		FormData fd_lblFileNo = new FormData();
-		fd_lblFileNo.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
-		fd_lblFileNo.left = new FormAttachment(0, 33);
+		fd_lblFileNo.top = new FormAttachment(lblCount, 18);
+		fd_lblFileNo.right = new FormAttachment(0, 81);
+		fd_lblFileNo.left = new FormAttachment(0, 21);
 		lblFileNo.setLayoutData(fd_lblFileNo);
 		lblFileNo.setText(Messages.SavePointPart_fileNo);
 
 		txtFileNo = new Text(parent, SWT.BORDER);
-		fd_lblFileNo.top = new FormAttachment(txtFileNo, 2, SWT.TOP);
 		FormData fd_txtFileNo = new FormData();
-		fd_txtFileNo.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
-		fd_txtFileNo.top = new FormAttachment(txtCount, 15);
-		fd_txtFileNo.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
+		fd_txtFileNo.right = new FormAttachment(lblFileNo, 358, SWT.RIGHT);
+		fd_txtFileNo.left = new FormAttachment(lblFileNo, 6);
+		fd_txtFileNo.top = new FormAttachment(lblFileNo, -2, SWT.TOP);
 		txtFileNo.setLayoutData(fd_txtFileNo);
 		txtFileNo.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtFileNo.setEditable(false);
 
 		Label lblUpdateTime = new Label(parent, SWT.NONE);
 		FormData fd_lblUpdateTime = new FormData();
-		fd_lblUpdateTime.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
-		fd_lblUpdateTime.left = new FormAttachment(0, 33);
+		fd_lblUpdateTime.top = new FormAttachment(lblFileNo, 20);
+		fd_lblUpdateTime.right = new FormAttachment(0, 81);
+		fd_lblUpdateTime.left = new FormAttachment(0, 21);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
-		fd_lblUpdateTime.top = new FormAttachment(txtUpdateTime, 2, SWT.TOP);
 		FormData fd_txtUpdateTime = new FormData();
-		fd_txtUpdateTime.top = new FormAttachment(txtFileNo, 17);
-		fd_txtUpdateTime.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
-		fd_txtUpdateTime.right = new FormAttachment(100, -10);
+		fd_txtUpdateTime.right = new FormAttachment(lblUpdateTime, 358, SWT.RIGHT);
+		fd_txtUpdateTime.left = new FormAttachment(lblUpdateTime, 6);
+		fd_txtUpdateTime.top = new FormAttachment(lblUpdateTime, -2, SWT.TOP);
 		txtUpdateTime.setLayoutData(fd_txtUpdateTime);
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
