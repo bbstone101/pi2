@@ -28,6 +28,8 @@ import cn.bbstone.pisces2.ui.base.enums.CmdEnum;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
+import org.eclipse.swt.layout.GridLayout;
+import org.eclipse.swt.layout.GridData;
 
 public class SavePointPart {
 	private static Logger log = LoggerFactory.getLogger(SavePointPart.class);
@@ -50,81 +52,49 @@ public class SavePointPart {
 
 	@PostConstruct
 	public void createControls(Composite parent) {
-		parent.setLayout(new FormLayout());
+		parent.setLayout(new GridLayout(2, false));
 
 		Label lblFliidx = new Label(parent, SWT.NONE);
 		lblFliidx.setAlignment(SWT.RIGHT);
-		FormData fd_lblFliidx = new FormData();
-		fd_lblFliidx.top = new FormAttachment(0, 12);
-		fd_lblFliidx.left = new FormAttachment(0);
-		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText(Messages.SavePointPart_checksum);
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
-		fd_lblFliidx.right = new FormAttachment(txtChecksum, -6);
-		FormData fd_text = new FormData();
-		fd_text.left = new FormAttachment(0, 98);
-		fd_text.right = new FormAttachment(100, -10);
-		fd_text.top = new FormAttachment(0, 10);
-		txtChecksum.setLayoutData(fd_text);
+		GridData gd_txtChecksum = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		gd_txtChecksum.widthHint = 370;
+		txtChecksum.setLayoutData(gd_txtChecksum);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
 
 		Label lblCount = new Label(parent, SWT.NONE);
-		fd_lblFliidx.bottom = new FormAttachment(lblCount, -12);
 		lblCount.setAlignment(SWT.RIGHT);
-		FormData fd_lblCount = new FormData();
-		fd_lblCount.top = new FormAttachment(0, 40);
-		fd_lblCount.left = new FormAttachment(0);
-		fd_lblCount.bottom = new FormAttachment(0, 56);
-		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText(Messages.SavePointPart_count);
 
 		txtCount = new Text(parent, SWT.BORDER);
-		fd_lblCount.right = new FormAttachment(txtCount, -6);
-		FormData fd_txtCount = new FormData();
-		fd_txtCount.top = new FormAttachment(txtChecksum, 9);
-		fd_txtCount.right = new FormAttachment(100, -10);
-		fd_txtCount.left = new FormAttachment(0, 98);
-		txtCount.setLayoutData(fd_txtCount);
+		GridData gd_txtCount = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		gd_txtCount.widthHint = 358;
+		txtCount.setLayoutData(gd_txtCount);
 		txtCount.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtCount.setEditable(false);
 
 		Label lblFileNo = new Label(parent, SWT.NONE);
 		lblFileNo.setAlignment(SWT.RIGHT);
-		FormData fd_lblFileNo = new FormData();
-		fd_lblFileNo.top = new FormAttachment(0, 74);
-		fd_lblFileNo.left = new FormAttachment(0);
-		fd_lblFileNo.bottom = new FormAttachment(0, 93);
-		lblFileNo.setLayoutData(fd_lblFileNo);
 		lblFileNo.setText(Messages.SavePointPart_fileNo);
 
 		txtFileNo = new Text(parent, SWT.BORDER);
-		fd_lblFileNo.right = new FormAttachment(txtFileNo, -6);
-		FormData fd_txtFileNo = new FormData();
-		fd_txtFileNo.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
-		fd_txtFileNo.top = new FormAttachment(txtCount, 15);
-		fd_txtFileNo.right = new FormAttachment(100, -10);
-		txtFileNo.setLayoutData(fd_txtFileNo);
+		GridData gd_txtFileNo = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		gd_txtFileNo.widthHint = 354;
+		txtFileNo.setLayoutData(gd_txtFileNo);
 		txtFileNo.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtFileNo.setEditable(false);
 
 		Label lblUpdateTime = new Label(parent, SWT.NONE);
 		lblUpdateTime.setAlignment(SWT.RIGHT);
-		FormData fd_lblUpdateTime = new FormData();
-		fd_lblUpdateTime.top = new FormAttachment(100, -193);
-		fd_lblUpdateTime.bottom = new FormAttachment(100, -176);
-		fd_lblUpdateTime.left = new FormAttachment(0);
-		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
-		fd_lblUpdateTime.right = new FormAttachment(txtUpdateTime, -6);
-		FormData fd_txtUpdateTime = new FormData();
-		fd_txtUpdateTime.left = new FormAttachment(txtChecksum, 0, SWT.LEFT);
-		fd_txtUpdateTime.top = new FormAttachment(txtFileNo, 13);
-		fd_txtUpdateTime.right = new FormAttachment(100, -10);
-		txtUpdateTime.setLayoutData(fd_txtUpdateTime);
+		GridData gd_txtUpdateTime = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		gd_txtUpdateTime.widthHint = 355;
+		txtUpdateTime.setLayoutData(gd_txtUpdateTime);
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
 
