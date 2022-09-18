@@ -3,10 +3,10 @@
   <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pi2" label="Pi2" tooltip="Pi2" x="0" y="0" width="1000" height="600">
     <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
       <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
-        <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="60">
+        <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="50">
           <children xsi:type="basic:Part" xmi:id="_mBoQQAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.savepoint" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.SavePointPart" label="%part.savepoint.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/savepoint24.png" tooltip="%part.savepoint.title"/>
         </children>
-        <children xsi:type="basic:PartStack" xmi:id="_57U_AAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partstack.progress" containerData="40">
+        <children xsi:type="basic:PartStack" xmi:id="_57U_AAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partstack.progress" containerData="50">
           <children xsi:type="basic:Part" xmi:id="_-Z-UkAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.part.progress" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.ConnectionInfoPart" label="%part.conn-info.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/link24.png" tooltip="%part.conn-info.title"/>
         </children>
       </children>
