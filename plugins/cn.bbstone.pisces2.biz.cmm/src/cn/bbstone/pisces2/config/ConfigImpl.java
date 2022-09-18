@@ -63,11 +63,14 @@ public class ConfigImpl implements Config {
                 configModel.setServerHost(String.valueOf(props.getProperty(ConfigModel.SERVER_HOST_KEY)));
                 configModel.setServerPort(Integer.valueOf(props.getProperty(ConfigModel.SERVER_PORT_KEY)));
                 if (Const.SERVER.equals(serverOrClient)) {
-                    configModel.setServerRoot(String.valueOf(props.getProperty(ConfigModel.SERVER_DIR_KEY)));
+                    configModel.setServerRootNix(String.valueOf(props.getProperty(ConfigModel.SERVER_DIR_NIX_KEY)));
+                    configModel.setServerRootWin(String.valueOf(props.getProperty(ConfigModel.SERVER_DIR_WIN_KEY)));
                 }
                 // client
                 if (Const.CLIENT.equals(serverOrClient)) {
-                    configModel.setClientRoot(String.valueOf(props.getProperty(ConfigModel.CLIENT_DIR_KEY)));
+                    configModel.setClientRootNix(String.valueOf(props.getProperty(ConfigModel.CLIENT_DIR_NIX_KEY)));
+                    configModel.setClientRootWin(String.valueOf(props.getProperty(ConfigModel.CLIENT_DIR_WIN_KEY)));
+                    
                     configModel.setPostfix(String.valueOf(props.getProperty(ConfigModel.FILE_TEMP_POSTFIX_KEY)));
                     configModel.setOverwrite(Boolean.valueOf(props.getProperty(ConfigModel.CLIENT_FILE_OVERWRITE)));
                     configModel.setConnNum(Integer.valueOf(props.getProperty(ConfigModel.CLIENT_CONN_NUM_KEY)));
@@ -85,11 +88,14 @@ public class ConfigImpl implements Config {
                 configModel.setServerHost(String.valueOf(configs.getProperty(ConfigModel.SERVER_HOST_KEY)));
                 configModel.setServerPort(configs.getInt(ConfigModel.SERVER_PORT_KEY));
                 if (Const.SERVER.equals(serverOrClient)) {
-                    configModel.setServerRoot(String.valueOf(configs.getProperty(ConfigModel.SERVER_DIR_KEY)));
+                    configModel.setServerRootNix(String.valueOf(configs.getProperty(ConfigModel.SERVER_DIR_NIX_KEY)));
+                    configModel.setServerRootWin(String.valueOf(configs.getProperty(ConfigModel.SERVER_DIR_WIN_KEY)));
                 }
                 // client
                 if (Const.CLIENT.equals(serverOrClient)) {
-                    configModel.setClientRoot(String.valueOf(configs.getProperty(ConfigModel.CLIENT_DIR_KEY)));
+                    configModel.setClientRootNix(String.valueOf(configs.getProperty(ConfigModel.CLIENT_DIR_NIX_KEY)));
+                    configModel.setClientRootWin(String.valueOf(configs.getProperty(ConfigModel.CLIENT_DIR_WIN_KEY)));
+                    
                     configModel.setPostfix(String.valueOf(configs.getProperty(ConfigModel.FILE_TEMP_POSTFIX_KEY)));
                     configModel.setOverwrite(configs.getBoolean(ConfigModel.CLIENT_FILE_OVERWRITE));
                     configModel.setConnNum(configs.getInt(ConfigModel.CLIENT_CONN_NUM_KEY));

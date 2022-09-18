@@ -1,12 +1,7 @@
 package cn.bbstone.pisces2.comm.cache;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -144,28 +139,28 @@ public class ServerFliIndexCache {
         return fliIndex;
     }
 
-    private static FliIndex readIndexFromFile(long fileNo) {
-        FliIndex fliIndex = null;
-        // read FliIndex from fli.idx
-        String indexPath = Const.SERVER.equals(cacheFlag) ? FLIUtil.getServerIndexPath() : FLIUtil.getClientIndexPath();
-        try (Stream<String> stream = Files.lines(Paths.get(indexPath))) {
-            // e.g.  30,
-            String filter = fileNo + Const.FLI_FIELD_SEPARATOR;
-            List<String> stringLines = null;
-            stringLines = stream.filter(e -> e.startsWith(filter)).collect(Collectors.toList());
-            if (stringLines == null) {
-                throw new RuntimeException(String.format("fileNo line not exists in fli.idx(%s) file.", indexPath));
-            }
-            // When fli.idx rpath field contains the separator, will return multiple lines with same fileNo
-            if (stringLines.size() != 1) {
-                throw new RuntimeException(String.format("fileNo has multiple lines in fli.idx(%s) file.", indexPath));
-            }
-            fliIndex = FLIUtil.convertToFliIndex(stringLines.get(0));
-        } catch (IOException e) {
-            log.error("directly read fileNo index from fli.idx file error. fileNo: ", fileNo);
-        }
-        return fliIndex;
-    }
+//    private static FliIndex readIndexFromFile(long fileNo) {
+//        FliIndex fliIndex = null;
+//        // read FliIndex from fli.idx
+//        String indexPath = Const.SERVER.equals(cacheFlag) ? FLIUtil.getServerIndexPath() : FLIUtil.getClientIndexPath();
+//        try (Stream<String> stream = Files.lines(Paths.get(indexPath))) {
+//            // e.g.  30,
+//            String filter = fileNo + Const.FLI_FIELD_SEPARATOR;
+//            List<String> stringLines = null;
+//            stringLines = stream.filter(e -> e.startsWith(filter)).collect(Collectors.toList());
+//            if (stringLines == null) {
+//                throw new RuntimeException(String.format("fileNo line not exists in fli.idx(%s) file.", indexPath));
+//            }
+//            // When fli.idx rpath field contains the separator, will return multiple lines with same fileNo
+//            if (stringLines.size() != 1) {
+//                throw new RuntimeException(String.format("fileNo has multiple lines in fli.idx(%s) file.", indexPath));
+//            }
+//            fliIndex = FLIUtil.convertToFliIndex(stringLines.get(0));
+//        } catch (IOException e) {
+//            log.error("directly read fileNo index from fli.idx file error. fileNo: ", fileNo);
+//        }
+//        return fliIndex;
+//    }
 
     private static void clearCache() {
         Arrays.fill(fliIndices, null);

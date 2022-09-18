@@ -16,6 +16,9 @@
 
 package cn.bbstone.pisces2.server;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import cn.bbstone.pisces2.comm.codec.ReqFileDecoder;
 import cn.bbstone.pisces2.proto.req.ReqFile;
 import cn.bbstone.pisces2.server.base.ReqDispatcher;
@@ -23,8 +26,6 @@ import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * cannot used ObjectEncoder/ObjectDecoder, because FileRegion write bytes to socket channel directly,
@@ -37,9 +38,15 @@ public class FileServerHandler extends SimpleChannelInboundHandler<ByteBuf> {
     private static Logger log = LoggerFactory.getLogger(FileServerHandler.class);
 
 
+	/**
+	 * when connected
+	 * 
+	 */
     @Override
     public void channelActive(ChannelHandlerContext ctx) {
 //        ctx.writeAndFlush("HELLO: Type the path of the file to retrieve.\n");
+    	log.info("client connected, remoteIp: {}", ctx.channel().remoteAddress());
+    	// TODO notify UI load connectionInfo
     }
 
     @Override

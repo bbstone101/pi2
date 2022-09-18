@@ -20,9 +20,9 @@ public class ReqFileInfoSkipAckHandler implements ServerHandler {
         long fileNo = reqFile.getFileNo();
         FileDataCacheItem cacheItem = ServerCache.get(fileNo);
         log.info("file info skip ack, fileNo: {}, chunks: {}, chunkNo: {}", fileNo, cacheItem.getChunks(), cacheItem.getChunkNo());
-        if (cacheItem == null) {
-            throw new RuntimeException(String.format("not foud cacheItem for fileNo: %d", fileNo));
-        }
+//        if (cacheItem == null) {
+//            throw new RuntimeException(String.format("not foud cacheItem for fileNo: %d", fileNo));
+//        }
         MsgUtil.closeServerFis(cacheItem);
         ServerCache.remove(cacheItem.getFileNo());
         log.debug("now (FileDataCacheItem)serverCache.size: {}", ServerCache.size());

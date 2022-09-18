@@ -1,5 +1,6 @@
 package cn.bbstone.pisces2.ui.preference;
 
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.core.runtime.preferences.AbstractPreferenceInitializer;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.core.runtime.preferences.IEclipsePreferences.PreferenceChangeEvent;
@@ -15,6 +16,12 @@ import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
 
 public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
+	
+	private static final boolean IS_WINDOWS = Platform.getOS().equals(Platform.OS_WIN32);
+    private static final boolean IS_MACOS = Platform.getOS().equals(Platform.OS_MACOSX);
+    private static final boolean IS_LINUX = Platform.getOS().equals(Platform.OS_LINUX);
+    
+    
 	private static Logger log = LoggerFactory.getLogger(DefaultValuesInitializer.class);
 
 //	public static final String NODE_PATH = FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName(); // "cn.bbstone.pisces2.ui"; // 

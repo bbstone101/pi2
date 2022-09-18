@@ -167,8 +167,8 @@ public class FliBuilder {
 
 
     public static void main(String[] args) {
-        List<String> filter = Arrays.asList(".DS_Store", ".mvn");
-        int size = buildServerFliIndex(BFileUtil.getServerDir(), filter);
+//        List<String> filter = Arrays.asList(".DS_Store", ".mvn");
+//        int size = buildServerFliIndex(BFileUtil.getServerDir(), filter);
 
 //        String path = "/Users/bbstone/workdir/assets/assets_pro/neomind/blessing-deploy/bless";
 //        log.info("fileType: {}", determineFileCat(new File(path)));

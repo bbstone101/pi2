@@ -3,6 +3,7 @@ package cn.bbstone.pisces2.util;
 import cn.bbstone.pisces2.config.ConfigModel;
 
 public class CtxUtil {
+	
     private static ConfigModel configModel = null;
 
     public static ConfigModel getConfigModel() {

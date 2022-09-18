@@ -15,10 +15,13 @@
  */
 package cn.bbstone.pisces2.server;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.comm.cache.ServerFliIndexCache;
 import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.BaseListenerRegister;
@@ -26,7 +29,9 @@ import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.server.base.ServerCmdRegister;
+import cn.bbstone.pisces2.server.fli.FliBuilder;
 import cn.bbstone.pisces2.util.CtxUtil;
+import cn.hutool.core.collection.CollUtil;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelFutureListener;
@@ -97,6 +102,7 @@ public final class FileServer {
 			// Start the server.
 			ChannelFuture f = b.bind(CtxUtil.getConfigModel().getServerPort()).sync();
 			f.addListener((ChannelFutureListener) future -> {
+				buildServerIndexSp();
 				OpUtil.execListener(OpEnum.s4_done_startup_server);
 			});
 			log.info("server is running...");
@@ -132,5 +138,14 @@ public final class FileServer {
 		}
 		OpUtil.execListener(OpEnum.s99_server_shutdown);
 		log.info("server is shutdown.");
+	}
+	
+	private void buildServerIndexSp() {
+		// TODO build buildServerFliIndex & notify ui to load data 
+   	 // build fli.idx file and send this file info to client
+       List<String> filterList = CollUtil.toList(CtxUtil.getConfigModel().getFilter());
+       int totalLines = FliBuilder.buildServerFliIndex(CtxUtil.getConfigModel().getServerRoot(), filterList);
+       ServerFliIndexCache.init(Const.SERVER);
+       log.debug("File index list size: {}", totalLines);
 	}
 }
