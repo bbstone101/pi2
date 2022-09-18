@@ -60,7 +60,7 @@ public class SavePointPart {
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
 		GridData gd_txtChecksum = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
-		gd_txtChecksum.widthHint = 370;
+		gd_txtChecksum.widthHint = 271;
 		txtChecksum.setLayoutData(gd_txtChecksum);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
@@ -71,7 +71,7 @@ public class SavePointPart {
 
 		txtCount = new Text(parent, SWT.BORDER);
 		GridData gd_txtCount = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
-		gd_txtCount.widthHint = 358;
+		gd_txtCount.widthHint = 250;
 		txtCount.setLayoutData(gd_txtCount);
 		txtCount.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtCount.setEditable(false);
@@ -82,7 +82,7 @@ public class SavePointPart {
 
 		txtFileNo = new Text(parent, SWT.BORDER);
 		GridData gd_txtFileNo = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
-		gd_txtFileNo.widthHint = 354;
+		gd_txtFileNo.widthHint = 266;
 		txtFileNo.setLayoutData(gd_txtFileNo);
 		txtFileNo.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtFileNo.setEditable(false);
@@ -92,8 +92,8 @@ public class SavePointPart {
 		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
-		GridData gd_txtUpdateTime = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
-		gd_txtUpdateTime.widthHint = 355;
+		GridData gd_txtUpdateTime = new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1);
+		gd_txtUpdateTime.widthHint = 269;
 		txtUpdateTime.setLayoutData(gd_txtUpdateTime);
 		txtUpdateTime.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtUpdateTime.setEditable(false);
