@@ -43,8 +43,8 @@ public class ConnectionInfoPart {
 		lblServerPort.setText("服务器端口：");
 		
 		txtServerPort = new Text(parent, SWT.BORDER);
-		GridData gd_txtServerPort = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
-		gd_txtServerPort.widthHint = 351;
+		GridData gd_txtServerPort = new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1);
+		gd_txtServerPort.widthHint = 257;
 		txtServerPort.setLayoutData(gd_txtServerPort);
 		
 		Label lblServerHost = new Label(parent, SWT.NONE);
@@ -52,7 +52,9 @@ public class ConnectionInfoPart {
 		lblServerHost.setText("服务器主机：");
 		
 		txtServerHost = new Text(parent, SWT.BORDER);
-		txtServerHost.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1));
+		GridData gd_txtServerHost = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		gd_txtServerHost.widthHint = 248;
+		txtServerHost.setLayoutData(gd_txtServerHost);
 		
 		Label lblConnClients = new Label(parent, SWT.NONE);
 		lblConnClients.setLayoutData(new GridData(SWT.LEFT, SWT.TOP, false, false, 1, 1));
@@ -60,7 +62,8 @@ public class ConnectionInfoPart {
 		lblConnClients.setText("连接客户端：");
 		
 		List listConnClients = new List(parent, SWT.BORDER);
-		GridData gd_listConnClients = new GridData(SWT.FILL, SWT.CENTER, true, false, 1, 1);
+		GridData gd_listConnClients = new GridData(SWT.FILL, SWT.CENTER, false, false, 1, 1);
+		gd_listConnClients.widthHint = 252;
 		gd_listConnClients.heightHint = 174;
 		listConnClients.setLayoutData(gd_listConnClients);
 		// presenceItem
