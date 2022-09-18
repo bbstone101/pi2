@@ -37,6 +37,7 @@ public class ConnectionInfoPart {
 		parent.setLayout(new FormLayout());
 		
 		Label lblServerHost = new Label(parent, SWT.NONE);
+		lblServerHost.setAlignment(SWT.RIGHT);
 		FormData fd_lblServerHost = new FormData();
 		fd_lblServerHost.left = new FormAttachment(0);
 		fd_lblServerHost.right = new FormAttachment(0, 83);
@@ -44,6 +45,7 @@ public class ConnectionInfoPart {
 		lblServerHost.setText("服务器主机：");
 		
 		Label lblServerPort = new Label(parent, SWT.NONE);
+		lblServerPort.setAlignment(SWT.RIGHT);
 		fd_lblServerHost.top = new FormAttachment(lblServerPort, 24);
 		FormData fd_lblServerPort = new FormData();
 		fd_lblServerPort.left = new FormAttachment(0);
@@ -67,6 +69,7 @@ public class ConnectionInfoPart {
 		txtServerHost.setLayoutData(fd_txtServerHost);
 		
 		Label lblConnClients = new Label(parent, SWT.NONE);
+		lblConnClients.setAlignment(SWT.RIGHT);
 		FormData fd_lblConnClients = new FormData();
 		fd_lblConnClients.left = new FormAttachment(0);
 		fd_lblConnClients.top = new FormAttachment(lblServerHost, 26);
