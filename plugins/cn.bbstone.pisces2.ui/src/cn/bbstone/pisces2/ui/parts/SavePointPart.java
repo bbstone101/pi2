@@ -62,9 +62,9 @@ public class SavePointPart {
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
 		FormData fd_text = new FormData();
-		fd_text.right = new FormAttachment(lblFliidx, 358, SWT.RIGHT);
-		fd_text.top = new FormAttachment(lblFliidx, -2, SWT.TOP);
+		fd_text.right = new FormAttachment(100, -10);
 		fd_text.left = new FormAttachment(lblFliidx, 6);
+		fd_text.top = new FormAttachment(lblFliidx, -2, SWT.TOP);
 		txtChecksum.setLayoutData(fd_text);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
@@ -79,7 +79,7 @@ public class SavePointPart {
 
 		txtCount = new Text(parent, SWT.BORDER);
 		FormData fd_txtCount = new FormData();
-		fd_txtCount.right = new FormAttachment(lblCount, 358, SWT.RIGHT);
+		fd_txtCount.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtCount.left = new FormAttachment(lblCount, 6);
 		fd_txtCount.top = new FormAttachment(lblCount, -2, SWT.TOP);
 		txtCount.setLayoutData(fd_txtCount);
@@ -96,7 +96,7 @@ public class SavePointPart {
 
 		txtFileNo = new Text(parent, SWT.BORDER);
 		FormData fd_txtFileNo = new FormData();
-		fd_txtFileNo.right = new FormAttachment(lblFileNo, 358, SWT.RIGHT);
+		fd_txtFileNo.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtFileNo.left = new FormAttachment(lblFileNo, 6);
 		fd_txtFileNo.top = new FormAttachment(lblFileNo, -2, SWT.TOP);
 		txtFileNo.setLayoutData(fd_txtFileNo);
@@ -113,7 +113,7 @@ public class SavePointPart {
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
 		FormData fd_txtUpdateTime = new FormData();
-		fd_txtUpdateTime.right = new FormAttachment(lblUpdateTime, 358, SWT.RIGHT);
+		fd_txtUpdateTime.right = new FormAttachment(txtChecksum, 0, SWT.RIGHT);
 		fd_txtUpdateTime.left = new FormAttachment(lblUpdateTime, 6);
 		fd_txtUpdateTime.top = new FormAttachment(lblUpdateTime, -2, SWT.TOP);
 		txtUpdateTime.setLayoutData(fd_txtUpdateTime);
