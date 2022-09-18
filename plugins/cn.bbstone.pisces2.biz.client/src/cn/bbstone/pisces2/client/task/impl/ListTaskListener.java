@@ -69,7 +69,6 @@ public class ListTaskListener implements TaskListener {
         ClientCache.removeTask(fliSavePoint.getFileNo());
         
         // notify UI to update(load sp, idx to display)
-        // TODO
         OpUtil.execListener(OpEnum.client_biz_meta_created);
         
         

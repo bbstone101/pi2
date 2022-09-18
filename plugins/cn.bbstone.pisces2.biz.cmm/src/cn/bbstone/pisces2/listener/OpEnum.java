@@ -2,43 +2,43 @@ package cn.bbstone.pisces2.listener;
 
 public enum OpEnum {
 	
-	loading_file_list("loading file list ..."),
+	loading_file_list(Messages.OpEnum_loading_file_list),
 	
 	
-	s101_server_shutdown("server is shutdonw."),
-	s101_client_shutdown("client is shutdonw."),
+	s101_server_shutdown(Messages.OpEnum_s101_server_shutdown),
+	s101_client_shutdown(Messages.OpEnum_s101_client_shutdown),
 	
 	
-    s1_initial("done initialize window."),
+    s1_initial(Messages.OpEnum_s1_initial),
 
-    s2_loading_server("server is starting..."),
-    s2_loading_client("client is starting..."),
+    s2_loading_server(Messages.OpEnum_s2_loading_server),
+    s2_loading_client(Messages.OpEnum_s2_loading_client),
 
-    s3_update_ui_savepoint_after_startup("done loading savepoint ui data after startup."),
-    s3_update_ui_after_startup("done update ui status after startup."),
+    s3_update_ui_savepoint_after_startup(Messages.OpEnum_s3_update_ui_savepoint_after_startup),
+    s3_update_ui_after_startup(Messages.OpEnum_s3_update_ui_after_startup),
 
-    s4_done_startup_server("done server startup."),
-    s4_done_startup_client("done client startup."),
+    s4_done_startup_server(Messages.OpEnum_s4_done_startup_server),
+    s4_done_startup_client(Messages.OpEnum_s4_done_startup_client),
 
-    s5_client_connected("client connected."),
-    s6_client_disconnected("client disconnected."),
-    s7_config_updated("config updated"),
+    s5_client_connected(Messages.OpEnum_s5_client_connected),
+    s6_client_disconnected(Messages.OpEnum_s6_client_disconnected),
+    s7_config_updated(Messages.OpEnum_s7_config_updated),
     
-    s99_server_shutdown("server shutdown."),
-    s99_client_shutdown("client shutdown."),
+    s99_server_shutdown(Messages.OpEnum_s99_server_shutdown),
+    s99_client_shutdown(Messages.OpEnum_s99_client_shutdown),
 
-    client_biz_meta_created("client biz meta created."),
-    client_biz_meta_loaded("client biz meta loaded."),
+    client_biz_meta_created(Messages.OpEnum_client_biz_meta_created),
+    client_biz_meta_loaded(Messages.OpEnum_client_biz_meta_loaded),
     
-    scaning_file_list("scanning file list data({0}/{1})"),
-    done_scan_file_list("done scan file list data ({0}/{1}), loading data to UI..."),
-    done_loading_file_list("done loading all file list data."),
-    
-    
+    scaning_file_list(Messages.OpEnum_scaning_file_list),
+    done_scan_file_list(Messages.OpEnum_done_scan_file_list),
+    done_loading_file_list(Messages.OpEnum_done_loading_file_list),
     
     
     
-    Other("other");
+    
+    
+    Other(Messages.OpEnum_Other);
 
 
     private String displayText;
