@@ -54,8 +54,8 @@ public class SavePointPart {
 
 		Label lblFliidx = new Label(parent, SWT.NONE);
 		FormData fd_lblFliidx = new FormData();
-		fd_lblFliidx.left = new FormAttachment(0, 10);
 		fd_lblFliidx.top = new FormAttachment(0, 12);
+		fd_lblFliidx.left = new FormAttachment(0, 10);
 		fd_lblFliidx.right = new FormAttachment(0, 81);
 		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText(Messages.SavePointPart_checksum);
@@ -70,8 +70,8 @@ public class SavePointPart {
 		txtChecksum.setEditable(false);
 
 		Label lblCount = new Label(parent, SWT.NONE);
+		fd_lblFliidx.bottom = new FormAttachment(lblCount, -12);
 		FormData fd_lblCount = new FormData();
-		fd_lblCount.top = new FormAttachment(lblFliidx, 12);
 		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText(Messages.SavePointPart_count);
 
@@ -87,8 +87,10 @@ public class SavePointPart {
 		txtCount.setEditable(false);
 
 		Label lblFileNo = new Label(parent, SWT.NONE);
+		fd_lblCount.top = new FormAttachment(lblFileNo, -34, SWT.TOP);
+		fd_lblCount.bottom = new FormAttachment(lblFileNo, -18);
 		FormData fd_lblFileNo = new FormData();
-		fd_lblFileNo.top = new FormAttachment(lblCount, 18);
+		fd_lblFileNo.top = new FormAttachment(0, 74);
 		lblFileNo.setLayoutData(fd_lblFileNo);
 		lblFileNo.setText(Messages.SavePointPart_fileNo);
 
@@ -104,8 +106,10 @@ public class SavePointPart {
 		txtFileNo.setEditable(false);
 
 		Label lblUpdateTime = new Label(parent, SWT.NONE);
+		fd_lblFileNo.bottom = new FormAttachment(lblUpdateTime, -20);
 		FormData fd_lblUpdateTime = new FormData();
-		fd_lblUpdateTime.top = new FormAttachment(lblFileNo, 20);
+		fd_lblUpdateTime.top = new FormAttachment(100, -189);
+		fd_lblUpdateTime.bottom = new FormAttachment(100, -173);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
