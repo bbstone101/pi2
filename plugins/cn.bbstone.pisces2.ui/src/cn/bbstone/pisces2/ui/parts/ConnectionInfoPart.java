@@ -40,20 +40,20 @@ public class ConnectionInfoPart {
 		lblServerHost.setAlignment(SWT.RIGHT);
 		FormData fd_lblServerHost = new FormData();
 		fd_lblServerHost.left = new FormAttachment(0);
-		fd_lblServerHost.right = new FormAttachment(0, 83);
 		lblServerHost.setLayoutData(fd_lblServerHost);
 		lblServerHost.setText("服务器主机：");
 		
 		Label lblServerPort = new Label(parent, SWT.NONE);
-		lblServerPort.setAlignment(SWT.RIGHT);
+		fd_lblServerHost.right = new FormAttachment(lblServerPort, 0, SWT.RIGHT);
 		fd_lblServerHost.top = new FormAttachment(lblServerPort, 24);
+		lblServerPort.setAlignment(SWT.RIGHT);
 		FormData fd_lblServerPort = new FormData();
 		fd_lblServerPort.left = new FormAttachment(0);
 		lblServerPort.setLayoutData(fd_lblServerPort);
 		lblServerPort.setText("服务器端口：");
 		
 		txtServerPort = new Text(parent, SWT.BORDER);
-		fd_lblServerPort.right = new FormAttachment(txtServerPort, -7);
+		fd_lblServerPort.right = new FormAttachment(txtServerPort, -18);
 		fd_lblServerPort.top = new FormAttachment(txtServerPort, 2, SWT.TOP);
 		FormData fd_txtServerPort = new FormData();
 		fd_txtServerPort.left = new FormAttachment(0, 90);
@@ -63,7 +63,7 @@ public class ConnectionInfoPart {
 		
 		txtServerHost = new Text(parent, SWT.BORDER);
 		FormData fd_txtServerHost = new FormData();
-		fd_txtServerHost.left = new FormAttachment(lblServerHost, 7);
+		fd_txtServerHost.left = new FormAttachment(lblServerHost, 18);
 		fd_txtServerHost.right = new FormAttachment(100, -5);
 		fd_txtServerHost.top = new FormAttachment(txtServerPort, 21);
 		txtServerHost.setLayoutData(fd_txtServerHost);
@@ -71,15 +71,15 @@ public class ConnectionInfoPart {
 		Label lblConnClients = new Label(parent, SWT.NONE);
 		lblConnClients.setAlignment(SWT.RIGHT);
 		FormData fd_lblConnClients = new FormData();
-		fd_lblConnClients.left = new FormAttachment(0);
 		fd_lblConnClients.top = new FormAttachment(lblServerHost, 26);
-		fd_lblConnClients.right = new FormAttachment(0, 83);
+		fd_lblConnClients.left = new FormAttachment(0);
+		fd_lblConnClients.right = new FormAttachment(0, 72);
 		lblConnClients.setLayoutData(fd_lblConnClients);
 		lblConnClients.setText("连接客户端：");
 		
 		List listConnClients = new List(parent, SWT.BORDER);
 		FormData fd_listConnClients = new FormData();
-		fd_listConnClients.left = new FormAttachment(lblConnClients, 7);
+		fd_listConnClients.left = new FormAttachment(lblConnClients, 18);
 		fd_listConnClients.right = new FormAttachment(100, -5);
 		fd_listConnClients.bottom = new FormAttachment(100, -10);
 		fd_listConnClients.top = new FormAttachment(txtServerHost, 25);

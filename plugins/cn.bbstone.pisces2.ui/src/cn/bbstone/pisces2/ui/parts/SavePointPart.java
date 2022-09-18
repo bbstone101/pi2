@@ -56,23 +56,23 @@ public class SavePointPart {
 		lblFliidx.setAlignment(SWT.RIGHT);
 		FormData fd_lblFliidx = new FormData();
 		fd_lblFliidx.top = new FormAttachment(0, 12);
-		fd_lblFliidx.right = new FormAttachment(0, 81);
-		fd_lblFliidx.left = new FormAttachment(0, 10);
+		fd_lblFliidx.right = new FormAttachment(0, 72);
+		fd_lblFliidx.left = new FormAttachment(0);
 		lblFliidx.setLayoutData(fd_lblFliidx);
 		lblFliidx.setText(Messages.SavePointPart_checksum);
 
 		txtChecksum = new Text(parent, SWT.BORDER | SWT.READ_ONLY);
 		FormData fd_text = new FormData();
+		fd_text.left = new FormAttachment(lblFliidx, 15);
 		fd_text.right = new FormAttachment(100, -10);
-		fd_text.left = new FormAttachment(lblFliidx, 6);
 		fd_text.top = new FormAttachment(0, 10);
 		txtChecksum.setLayoutData(fd_text);
 		txtChecksum.setBackground(SWTResourceManager.getColor(SWT.COLOR_WHITE));
 		txtChecksum.setEditable(false);
 
 		Label lblCount = new Label(parent, SWT.NONE);
-		lblCount.setAlignment(SWT.RIGHT);
 		fd_lblFliidx.bottom = new FormAttachment(lblCount, -12);
+		lblCount.setAlignment(SWT.RIGHT);
 		FormData fd_lblCount = new FormData();
 		fd_lblCount.left = new FormAttachment(lblFliidx, 0, SWT.LEFT);
 		fd_lblCount.bottom = new FormAttachment(0, 56);
@@ -81,7 +81,7 @@ public class SavePointPart {
 		lblCount.setText(Messages.SavePointPart_count);
 
 		txtCount = new Text(parent, SWT.BORDER);
-		fd_lblCount.right = new FormAttachment(txtCount, -6);
+		fd_lblCount.right = new FormAttachment(txtCount, -17);
 		FormData fd_txtCount = new FormData();
 		fd_txtCount.top = new FormAttachment(txtChecksum, 9);
 		fd_txtCount.right = new FormAttachment(100, -10);
@@ -100,7 +100,7 @@ public class SavePointPart {
 		lblFileNo.setText(Messages.SavePointPart_fileNo);
 
 		txtFileNo = new Text(parent, SWT.BORDER);
-		fd_lblFileNo.right = new FormAttachment(txtFileNo, -6);
+		fd_lblFileNo.right = new FormAttachment(txtFileNo, -17);
 		FormData fd_txtFileNo = new FormData();
 		fd_txtFileNo.top = new FormAttachment(txtCount, 15);
 		fd_txtFileNo.right = new FormAttachment(100, -10);
@@ -113,11 +113,11 @@ public class SavePointPart {
 		lblUpdateTime.setAlignment(SWT.RIGHT);
 		FormData fd_lblUpdateTime = new FormData();
 		fd_lblUpdateTime.left = new FormAttachment(lblFliidx, 0, SWT.LEFT);
-		fd_lblUpdateTime.right = new FormAttachment(lblFliidx, 0, SWT.RIGHT);
 		lblUpdateTime.setLayoutData(fd_lblUpdateTime);
 		lblUpdateTime.setText(Messages.SavePointPart_updateTime);
 
 		txtUpdateTime = new Text(parent, SWT.BORDER);
+		fd_lblUpdateTime.right = new FormAttachment(txtUpdateTime, -17);
 		fd_lblUpdateTime.top = new FormAttachment(txtUpdateTime, 2, SWT.TOP);
 		FormData fd_txtUpdateTime = new FormData();
 		fd_txtUpdateTime.top = new FormAttachment(txtFileNo, 13);
