@@ -72,6 +72,7 @@ public class SavePointPart {
 		Label lblCount = new Label(parent, SWT.NONE);
 		fd_lblFliidx.bottom = new FormAttachment(lblCount, -12);
 		FormData fd_lblCount = new FormData();
+		fd_lblCount.top = new FormAttachment(0, 40);
 		lblCount.setLayoutData(fd_lblCount);
 		lblCount.setText(Messages.SavePointPart_count);
 
@@ -87,7 +88,6 @@ public class SavePointPart {
 		txtCount.setEditable(false);
 
 		Label lblFileNo = new Label(parent, SWT.NONE);
-		fd_lblCount.top = new FormAttachment(lblFileNo, -34, SWT.TOP);
 		fd_lblCount.bottom = new FormAttachment(lblFileNo, -18);
 		FormData fd_lblFileNo = new FormData();
 		fd_lblFileNo.top = new FormAttachment(0, 74);
