@@ -30,12 +30,15 @@ public class CtxUtil {
 //        return null;
 //    }
 
-    public static void updateConnInfo(String clientAddress) {
+    public static void addConnInfo(String clientAddress) {
     	connInfo.setServerPort(configModel.getServerPort());
     	connInfo.setServerHost(configModel.getServerHost());
     	
     	connInfo.getClientAddrList().add(clientAddress);
-    	
+    }
+    
+    public static void removeConnInfo(String clientAddress) {
+    	connInfo.getClientAddrList().remove(clientAddress);
     }
     
     public static ConnInfo getConnInfo() {

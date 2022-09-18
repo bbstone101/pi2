@@ -245,5 +245,22 @@ public class FileListPart {
 //			}
 		}
 	}
+	
+	@Inject
+	@Optional
+	void onServerShutdown(final @UIEventTopic(Pi2Events.SERVER_SHUTDOWN_FILELIST) String message) {
+		clearTableViewer();
+	}
+	
+	@Inject
+	@Optional
+	void onClientShutdown(final @UIEventTopic(Pi2Events.CLIENT_SHUTDOWN_FILELIST) String message) {
+		clearTableViewer();
+	}
+	
+	private void clearTableViewer() {
+		viewer.setInput(new ArrayList<FileListItem>());
+		viewer.refresh();
+	}
 
 }

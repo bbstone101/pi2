@@ -7,9 +7,8 @@ import org.eclipse.e4.core.di.annotations.Optional;
 import org.eclipse.e4.core.services.events.IEventBroker;
 import org.eclipse.e4.ui.di.UIEventTopic;
 import org.eclipse.swt.SWT;
-import org.eclipse.swt.layout.FormAttachment;
-import org.eclipse.swt.layout.FormData;
-import org.eclipse.swt.layout.FormLayout;
+import org.eclipse.swt.layout.GridData;
+import org.eclipse.swt.layout.GridLayout;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
@@ -28,8 +27,6 @@ import cn.bbstone.pisces2.ui.base.enums.CmdEnum;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
-import org.eclipse.swt.layout.GridLayout;
-import org.eclipse.swt.layout.GridData;
 
 public class SavePointPart {
 	private static Logger log = LoggerFactory.getLogger(SavePointPart.class);
@@ -164,6 +161,18 @@ public class SavePointPart {
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s3_update_ui_after_startup.getDisplayText());
 		}
 	}
+	
+	@Inject
+	@Optional
+	void onServerShutdown(final @UIEventTopic(Pi2Events.SERVER_SHUTDOWN_SAVEPOINT) String message) {
+		clearFormData();
+	}
+	
+	@Inject
+	@Optional
+	void onClientShutdown(final @UIEventTopic(Pi2Events.CLIENT_SHUTDOWN_SAVEPOINT) String message) {
+		clearFormData();
+	}
 
 	private void initFormData() {
 		Savepoint sp = savepointService.load();
@@ -173,6 +182,13 @@ public class SavePointPart {
 		txtFileNo.setText(String.valueOf(sp.getFileNo()));
 		txtUpdateTime.setText(longToDateStr(sp.getUpdateTime()));
 
+	}
+	
+	private void clearFormData() {
+		txtChecksum.setText(UIConst.EMPTY_STR);
+		txtCount.setText(UIConst.EMPTY_STR);
+		txtFileNo.setText(UIConst.EMPTY_STR);
+		txtUpdateTime.setText(UIConst.EMPTY_STR);
 	}
 
 	private String longToDateStr(long time) {

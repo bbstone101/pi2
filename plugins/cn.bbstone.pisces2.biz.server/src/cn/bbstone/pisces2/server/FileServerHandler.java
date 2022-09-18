@@ -20,6 +20,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.comm.codec.ReqFileDecoder;
+import cn.bbstone.pisces2.listener.OpEnum;
+import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.proto.req.ReqFile;
 import cn.bbstone.pisces2.server.base.ReqDispatcher;
 import cn.bbstone.pisces2.util.CtxUtil;
@@ -47,8 +49,9 @@ public class FileServerHandler extends SimpleChannelInboundHandler<ByteBuf> {
     public void channelActive(ChannelHandlerContext ctx) {
 //        ctx.writeAndFlush("HELLO: Type the path of the file to retrieve.\n");
     	log.info("client connected, remoteIp: {}", ctx.channel().remoteAddress());
-    	// TODO notify UI load connectionInfo
-    	CtxUtil.updateConnInfo(ctx.channel().remoteAddress().toString());
+    	// notify UI load connectionInfo
+    	CtxUtil.addConnInfo(ctx.channel().remoteAddress().toString());
+    	OpUtil.execListener(OpEnum.s5_client_connected);
     }
 
     @Override
@@ -70,6 +73,16 @@ public class FileServerHandler extends SimpleChannelInboundHandler<ByteBuf> {
                     cause.getMessage() + '\n').addListener(ChannelFutureListener.CLOSE);
         }
     }
+
+	@Override
+	public void channelInactive(ChannelHandlerContext ctx) throws Exception {
+		super.channelInactive(ctx);
+		// notify UI load connectionInfo
+    	CtxUtil.removeConnInfo(ctx.channel().remoteAddress().toString());
+    	OpUtil.execListener(OpEnum.s6_client_disconnected);
+	}
+    
+    
 
 }
 

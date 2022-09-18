@@ -84,21 +84,39 @@ public class ShutdownHandler {
 	public void doShutdownServer() {
 		ServerStarter.shutdown();
 		Pi2ContextUtil.setRunning(false);
-		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
-		Pi2ContextUtil.reset();
-		jobService.cancelJobs();
 		
+		notifyClearServerUIData();
+		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
+		
+		Pi2ContextUtil.reset();
+		
+		jobService.cancelJobs();
 		logsService.dispose();
 	}
 	
 	public void doShutdownClient() {
 		ClientStarter.shutdown();
 		Pi2ContextUtil.setRunning(false);
-		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
-		Pi2ContextUtil.reset();
-		jobService.cancelJobs();
 		
+		notifyClearClientUIData();
+		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
+		
+		Pi2ContextUtil.reset();
+		
+		jobService.cancelJobs();
 		logsService.dispose();
+	}
+	
+	private void notifyClearServerUIData() {
+		eventBroker.post(Pi2Events.SERVER_SHUTDOWN_SAVEPOINT, null);
+		eventBroker.post(Pi2Events.SERVER_SHUTDOWN_CONNINFO, null);
+		eventBroker.post(Pi2Events.SERVER_SHUTDOWN_FILELIST, null);
+	}
+	private void notifyClearClientUIData() {
+		eventBroker.post(Pi2Events.CLIENT_SHUTDOWN_SAVEPOINT, null);
+		eventBroker.post(Pi2Events.CLIENT_SHUTDOWN_CONNINFO, null);
+		eventBroker.post(Pi2Events.CLIENT_SHUTDOWN_FILELIST, null);
+		
 	}
 
 }

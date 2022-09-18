@@ -35,7 +35,19 @@ public class Pi2Events {
 	public static final String CLIENT_BIZ_META_CREATED_FILELIST = BASE_PKG + "command/client/biz/meta/created/notifyFL";
 	
 	
-//	public static final String SHUTDOWN = "command/shutdown";
+	public static final String CLIENT_SHUTDOWN_SAVEPOINT = BASE_PKG + "command/client/shutdown/savepoint";
+	public static final String CLIENT_SHUTDOWN_FILELIST = BASE_PKG + "command/client/shutdown/filelist";
+	public static final String CLIENT_SHUTDOWN_CONNINFO = BASE_PKG + "command/client/shutdown/conninfo";
+	
+	public static final String CLIENT_CONNECTED_CONNINFO = BASE_PKG + "command/client/connected/conninfo";
+	
+	
+	public static final String SERVER_SHUTDOWN_SAVEPOINT = BASE_PKG + "command/server/shutdown/savepoint";
+	public static final String SERVER_SHUTDOWN_FILELIST = BASE_PKG + "command/server/shutdown/filelist";
+	public static final String SERVER_SHUTDOWN_CONNINFO = BASE_PKG + "command/server/shutdown/conninfo";
+	
+	
+	
 //	public static final String CONFIG = "command/config";
 //	public static final String EXIT = "command/exit";
 	

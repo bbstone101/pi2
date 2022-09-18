@@ -21,17 +21,21 @@ public class Pi2ListenerRegister implements IListenerRegister {
 
 	@Override
 	public void register() {
-		
+
 		onServerStartup();
-		
+
 		onServerShutdown();
-		
+
 		onClientStartup();
-		
+
 		onClientShutdown();
-		
+
 		onClientBizMetaCreated();
+
+		onClientConnected();
 		
+		onClientDisconnected();
+
 		// others operation listeners
 		for (OpEnum opEnum : OpEnum.values()) {
 			if (filter.contains(opEnum))
@@ -47,8 +51,7 @@ public class Pi2ListenerRegister implements IListenerRegister {
 	public void setEventBroker(IEventBroker eventBroker) {
 		this.eventBroker = eventBroker;
 	}
-	
-	
+
 	private void onServerStartup() {
 		OpUtil.addListener(OpEnum.s4_done_startup_server, opEvent -> {
 			// --------------------------------------- notify status bar update after
@@ -72,9 +75,9 @@ public class Pi2ListenerRegister implements IListenerRegister {
 
 		});
 		filter.add(OpEnum.s4_done_startup_server);
-		
+
 	}
-	
+
 	private void onServerShutdown() {
 		OpUtil.addListener(OpEnum.s99_server_shutdown, opEvent -> {
 			// --------------------------------------- notify status bar update after
@@ -99,7 +102,7 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		});
 		filter.add(OpEnum.s99_server_shutdown);
 	}
-	
+
 	private void onClientStartup() {
 		OpUtil.addListener(OpEnum.s4_done_startup_client, opEvent -> {
 			// --------------------------------------- notify status bar update after
@@ -128,7 +131,7 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		});
 		filter.add(OpEnum.s4_done_startup_client);
 	}
-	
+
 	private void onClientShutdown() {
 		OpUtil.addListener(OpEnum.s99_client_shutdown, opEvent -> {
 			// --------- notify status bar update
@@ -138,15 +141,14 @@ public class Pi2ListenerRegister implements IListenerRegister {
 			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
 			// connection section
 			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.disconnected);
-			
+
 			// --------- notify UI update after startup
-			
 
 		});
 		filter.add(OpEnum.s99_client_shutdown);
 	}
-	
-	
+
+
 	private void onClientBizMetaCreated() {
 		OpUtil.addListener(OpEnum.client_biz_meta_created, opEvent -> {
 			// update operation displayText
@@ -154,7 +156,7 @@ public class Pi2ListenerRegister implements IListenerRegister {
 
 			// notify save-point part
 			eventBroker.post(Pi2Events.CLIENT_BIZ_META_CREATED_SAVEPOINT, CmdEnum.NA);
-			
+
 			// notify file list part
 			eventBroker.post(Pi2Events.CLIENT_BIZ_META_CREATED_FILELIST, CmdEnum.NA);
 
@@ -162,6 +164,41 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		filter.add(OpEnum.client_biz_meta_created);
 	}
 	
+
+	private void onClientConnected() {
+		OpUtil.addListener(OpEnum.s5_client_connected, opEvent -> {
+			// --------- notify status bar update
+			// operation display text section
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s5_client_connected.getDisplayText());
+			// presence section
+//			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
+			// connection section
+			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.connected);
+
+			// --------- notify UI update after startup
+			// notify connectionInfo part
+			eventBroker.post(Pi2Events.CLIENT_CONNECTED_CONNINFO, CmdEnum.NA);
+
+		});
+		filter.add(OpEnum.s5_client_connected);
+	}
 	
+	private void onClientDisconnected() {
+		OpUtil.addListener(OpEnum.s6_client_disconnected, opEvent -> {
+			// --------- notify status bar update
+			// operation display text section
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s6_client_disconnected.getDisplayText());
+			// presence section
+//			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
+			// connection section
+			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.disconnected);
+
+			// --------- notify UI update after startup
+			// notify connectionInfo part
+			eventBroker.post(Pi2Events.CLIENT_CONNECTED_CONNINFO, CmdEnum.NA);
+
+		});
+		filter.add(OpEnum.s6_client_disconnected);
+	}
 
 }
