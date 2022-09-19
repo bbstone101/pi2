@@ -106,6 +106,12 @@ public class ConnectionInfoPart {
 	
 	@Inject
 	@Optional
+	void onClientDisConnected(final @UIEventTopic(Pi2Events.CLIENT_DISCONNECTED_CONNINFO) CmdEnum cmdEnum) {
+		clearFormData();
+	}
+	
+	@Inject
+	@Optional
 	void onServerShutdown(final @UIEventTopic(Pi2Events.SERVER_SHUTDOWN_CONNINFO) String message) {
 		clearFormData();
 	}

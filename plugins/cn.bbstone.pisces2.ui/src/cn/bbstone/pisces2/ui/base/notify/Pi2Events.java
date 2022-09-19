@@ -40,6 +40,7 @@ public class Pi2Events {
 	public static final String CLIENT_SHUTDOWN_CONNINFO = BASE_PKG + "command/client/shutdown/conninfo";
 	
 	public static final String CLIENT_CONNECTED_CONNINFO = BASE_PKG + "command/client/connected/conninfo";
+	public static final String CLIENT_DISCONNECTED_CONNINFO = BASE_PKG + "command/client/disconnected/conninfo";
 	
 	
 	public static final String SERVER_SHUTDOWN_SAVEPOINT = BASE_PKG + "command/server/shutdown/savepoint";
