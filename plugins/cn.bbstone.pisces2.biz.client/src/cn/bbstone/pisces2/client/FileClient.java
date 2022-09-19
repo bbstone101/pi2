@@ -51,7 +51,7 @@ public final class FileClient {
     // Configure the client.
     private EventLoopGroup group = new NioEventLoopGroup();
 
-    public void startup(ConfigModel configModel) {
+    public void startup() {
         try {
             // support multi-client
             ClientCmdRegister.init();
