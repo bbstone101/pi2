@@ -35,6 +35,8 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		onClientConnected();
 		
 		onClientDisconnected();
+		
+		onServerDisconnected();
 
 		// others operation listeners
 		for (OpEnum opEnum : OpEnum.values()) {
@@ -52,6 +54,9 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		this.eventBroker = eventBroker;
 	}
 
+	/**
+	 * when click startup button on Server UI
+	 */
 	private void onServerStartup() {
 		OpUtil.addListener(OpEnum.s4_done_startup_server, opEvent -> {
 			// --------------------------------------- notify status bar update after
@@ -78,6 +83,9 @@ public class Pi2ListenerRegister implements IListenerRegister {
 
 	}
 
+	/**
+	 * when click shutdown button on Server UI
+	 */
 	private void onServerShutdown() {
 		OpUtil.addListener(OpEnum.s99_server_shutdown, opEvent -> {
 			// --------------------------------------- notify status bar update after
@@ -103,6 +111,9 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		filter.add(OpEnum.s99_server_shutdown);
 	}
 
+	/**
+	 *  client UI, click startup button
+	 */
 	private void onClientStartup() {
 		OpUtil.addListener(OpEnum.s4_done_startup_client, opEvent -> {
 			// --------------------------------------- notify status bar update after
@@ -131,7 +142,32 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		});
 		filter.add(OpEnum.s4_done_startup_client);
 	}
+	
+	/**
+	 * When client shutdown, will trigger server disconnected
+	 * 
+	 */
+	private void onServerDisconnected() {
+		OpUtil.addListener(OpEnum.s8_server_disconnected, opEvent -> {
+			// --------- notify status bar update
+			// operation display text section
+			eventBroker.post(Pi2Events.OPERATION, OpEnum.s8_server_disconnected.getDisplayText());
+			// presence section
+//			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
+			// connection section
+			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.disconnected);
 
+			// --------- notify UI update after startup
+			// notify connectionInfo part
+			eventBroker.post(Pi2Events.SERVER_DISCONNECTED_CONNINFO, CmdEnum.NA);
+
+		});
+		filter.add(OpEnum.s8_server_disconnected);
+	}
+
+	/**
+	 * client UI, click shutdown button
+	 */
 	private void onClientShutdown() {
 		OpUtil.addListener(OpEnum.s99_client_shutdown, opEvent -> {
 			// --------- notify status bar update
@@ -139,8 +175,11 @@ public class Pi2ListenerRegister implements IListenerRegister {
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s99_client_shutdown.getDisplayText());
 			// presence section
 			eventBroker.post(Pi2Events.PRESENCE, PresenceEnum.offline);
-			// connection section
+			// connection info Part
 			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.disconnected);
+			
+			// preference page
+			eventBroker.post(Pi2Events.CLIENT_SHUTDOWN_CONNINFO, ConnectionEnum.disconnected);
 
 			// --------- notify UI update after startup
 
@@ -165,6 +204,10 @@ public class Pi2ListenerRegister implements IListenerRegister {
 	}
 	
 
+	/**
+	 * Client startup and connected to server
+	 * 
+	 */
 	private void onClientConnected() {
 		OpUtil.addListener(OpEnum.s5_client_connected, opEvent -> {
 			// --------- notify status bar update
@@ -183,6 +226,9 @@ public class Pi2ListenerRegister implements IListenerRegister {
 		filter.add(OpEnum.s5_client_connected);
 	}
 	
+	/**
+	 * When Server shutdown, will client disconnected
+	 */
 	private void onClientDisconnected() {
 		OpUtil.addListener(OpEnum.s6_client_disconnected, opEvent -> {
 			// --------- notify status bar update
@@ -195,7 +241,7 @@ public class Pi2ListenerRegister implements IListenerRegister {
 
 			// --------- notify UI update after startup
 			// notify connectionInfo part
-			eventBroker.post(Pi2Events.CLIENT_CONNECTED_CONNINFO, CmdEnum.NA);
+			eventBroker.post(Pi2Events.CLIENT_DISCONNECTED_CONNINFO, CmdEnum.NA);
 
 		});
 		filter.add(OpEnum.s6_client_disconnected);

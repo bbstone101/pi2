@@ -134,7 +134,7 @@ public class MsgUtil {
             log.info("<*>end of fli.idx file, all file process.<*>");
             // TODO close FileClient
 //            ctx.channel().close();
-            ClientStarter.shutdown();
+//            ClientStarter.shutdown(); // do not shutdown client auto, but by manual
             return;
         }
         // directly create fli.idx directory for client, will not update fli.sp file

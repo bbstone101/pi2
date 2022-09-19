@@ -24,6 +24,8 @@ public enum OpEnum {
     s6_client_disconnected(Messages.OpEnum_s6_client_disconnected),
     s7_config_updated(Messages.OpEnum_s7_config_updated),
     
+    s8_server_disconnected("server disconnected."),
+    
     s99_server_shutdown(Messages.OpEnum_s99_server_shutdown),
     s99_client_shutdown(Messages.OpEnum_s99_client_shutdown),
 

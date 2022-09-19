@@ -22,6 +22,7 @@ public class Messages extends NLS {
 	public static String OpEnum_s5_client_connected;
 	public static String OpEnum_s6_client_disconnected;
 	public static String OpEnum_s7_config_updated;
+	public static String OpEnum_s8_server_disconnected;
 	public static String OpEnum_s99_client_shutdown;
 	public static String OpEnum_s99_server_shutdown;
 	public static String OpEnum_scaning_file_list;

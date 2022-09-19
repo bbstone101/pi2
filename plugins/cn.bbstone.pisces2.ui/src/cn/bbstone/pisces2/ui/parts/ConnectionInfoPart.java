@@ -122,6 +122,12 @@ public class ConnectionInfoPart {
 		clearFormData();
 	}
 	
+	@Inject
+	@Optional
+	void onServerDisconnected(final @UIEventTopic(Pi2Events.SERVER_DISCONNECTED_CONNINFO) String message) {
+		clearFormData();
+	}
+	
 	private void updateFormData(ConnInfo connInfo) {
 		txtServerPort.setText(String.valueOf(connInfo.getServerPort()));
 		txtServerHost.setText(connInfo.getServerHost());
