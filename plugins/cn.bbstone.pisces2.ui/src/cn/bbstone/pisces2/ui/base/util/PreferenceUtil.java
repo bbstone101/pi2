@@ -29,6 +29,7 @@ public class PreferenceUtil {
 
 	public static ConfigModel getConfigModel() {
 		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
+		ConfigModel clientConfigModel = ConfigFactory.loadConfigs(Const.CLIENT);
 		
 		IEclipsePreferences preferences = getPreference();
 		ConfigModel configModel = new ConfigModel();
@@ -40,8 +41,8 @@ public class PreferenceUtil {
 		configModel.setServerRootWin(serverConfigModel.getServerRootWin());
 		// client only
 		configModel.setClientRoot(preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null));
-		configModel.setClientRootNix(serverConfigModel.getClientRootNix());
-		configModel.setClientRootWin(serverConfigModel.getClientRootWin());
+		configModel.setClientRootNix(clientConfigModel.getClientRootNix());
+		configModel.setClientRootWin(clientConfigModel.getClientRootWin());
 		
 		configModel.setPostfix(preferences.get(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(), null));
 		configModel.setConnNum(preferences.getInt(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(), 0));
