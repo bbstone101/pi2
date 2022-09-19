@@ -27,7 +27,7 @@
         <children xsi:type="menu:HandledMenuItem" xmi:id="_rPiiwAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.exit" label="%command.menu.ops.exit" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/exit16.png" tooltip="%command.menu.ops.exit" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
       </children>
       <children xsi:type="menu:Menu" xmi:id="_uTwhsAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.help" label="%command.menu.help">
-        <children xsi:type="menu:HandledMenuItem" xmi:id="_wt0JUAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.guideline" label="%Guide Line" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/help16.png" tooltip="Guideline" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_wt0JUAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.guideline" label="%command.menu.help.guideline" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/help16.png" tooltip="%command.menu.help.guideline" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:HandledMenuItem" xmi:id="_y9iwQAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.checkupdate" label="%command.menu.help.check-for-update" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/update16.png" tooltip="Check for Update" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
       </children>
     </mainMenu>
