@@ -16,6 +16,8 @@ public class FileClientHandler extends SimpleChannelInboundHandler<ByteBuf> {
 
 	public FileClientHandler() {
 	}
+	
+	
 
 	@Override
 	public void channelActive(ChannelHandlerContext ctx) throws Exception {

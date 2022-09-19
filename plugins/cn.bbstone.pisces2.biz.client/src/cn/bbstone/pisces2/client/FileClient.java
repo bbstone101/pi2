@@ -19,6 +19,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.client.base.ClientCmdRegister;
+import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.config.ConfigFactory;
+import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.util.CtxUtil;
@@ -48,7 +51,7 @@ public final class FileClient {
     // Configure the client.
     private EventLoopGroup group = new NioEventLoopGroup();
 
-    public void startup() {
+    public void startup(ConfigModel configModel) {
         try {
             // support multi-client
             ClientCmdRegister.init();

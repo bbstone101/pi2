@@ -127,6 +127,7 @@ public class ConnectionInfoPart {
 		txtServerHost.setText(connInfo.getServerHost());
 		listConnClients.removeAll();
 		for (String clientAddr : connInfo.getClientAddrList()) {
+			if (clientAddr == null) continue;
 			listConnClients.add(clientAddr);
 		}
 	}
