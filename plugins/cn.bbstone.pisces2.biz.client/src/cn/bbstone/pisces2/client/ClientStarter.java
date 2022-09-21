@@ -3,6 +3,9 @@ package cn.bbstone.pisces2.client;
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import cn.bbstone.pisces2.client.executor.ClientExecutor;
 import cn.bbstone.pisces2.client.executor.ClientExecutorPool;
 import cn.bbstone.pisces2.comm.Const;
@@ -10,6 +13,8 @@ import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.BaseListenerRegister;
 import cn.bbstone.pisces2.listener.IListenerRegister;
+import cn.bbstone.pisces2.listener.OpEnum;
+import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.util.CtxUtil;
 
 /**
@@ -18,7 +23,8 @@ import cn.bbstone.pisces2.util.CtxUtil;
  *
  */
 public class ClientStarter {
-
+	private static Logger log = LoggerFactory.getLogger(ClientStarter.class);
+	
 	private static ConcurrentHashMap<String, FileClient> clientMaps = new ConcurrentHashMap<>();
 
 	public static void main(String[] args) {
@@ -42,6 +48,9 @@ public class ClientStarter {
 			ClientExecutor clientExecutor = new ClientExecutor();
 			ClientExecutorPool.submit(clientExecutor);
 		}
+		
+		OpUtil.execListener(OpEnum.s4_done_startup_client);
+		log.info("client is running...");
 //        FileClient client = new FileClient();
 //        client.startup();
 	}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ASCII"?>
 <application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_3kZOUAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.application">
-  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pi2" label="Pi2" tooltip="Pi2" x="0" y="0" width="1000" height="600">
+  <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pi2" label="%app.name" tooltip="%app.name" x="0" y="0" width="1000" height="600">
     <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
       <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
         <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="40">
@@ -32,13 +32,13 @@
       </children>
     </mainMenu>
     <trimBars xmi:id="_kbiH0AISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.trimbar.top">
-      <children xsi:type="menu:ToolBar" xmi:id="_psx_AAISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbar.main">
-        <children xsi:type="menu:HandledToolItem" xmi:id="_YNBRoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.startup" label="%command.menu.ops.startup" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/start16.png" tooltip="%command.menu.ops.startup" command="_osdM4AGCEe2tQYkSOXpwpw"/>
-        <children xsi:type="menu:ToolBarSeparator" xmi:id="_aMyJ8AIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbarseparator.0" visible="false"/>
-        <children xsi:type="menu:HandledToolItem" xmi:id="_fv1_UAITEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.shutdown" label="%command.menu.ops.shutdown" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/stop16.png" tooltip="%command.menu.ops.shutdown" command="_DpieYAGDEe2tQYkSOXpwpw"/>
-      </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_ElOUoDdnEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.toolbar.0">
+      <children xsi:type="menu:ToolBar" xmi:id="_A-TMUDlLEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.toolbar.m0">
+        <children xsi:type="menu:HandledToolItem" xmi:id="_EQ9P4DlLEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.about" label="%command.menu.about" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/pi/pi24.png" tooltip="%command.menu.about" command="_19qyAAGHEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:HandledToolItem" xmi:id="_KDvLwDdnEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem." label="%command.menu.ops.config" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/Settings24.png" tooltip="%command.menu.ops.config" command="_qBG7cAgAEe2MtKfb1uWSJQ"/>
+      </children>
+      <children xsi:type="menu:ToolBar" xmi:id="_psx_AAISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbar.m1">
+        <children xsi:type="menu:HandledToolItem" xmi:id="_YNBRoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.startup" label="%command.menu.ops.startup" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/start24.png" tooltip="%command.menu.ops.startup" command="_osdM4AGCEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_fv1_UAITEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.shutdown" label="%command.menu.ops.shutdown" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/stop24.png" tooltip="%command.menu.ops.shutdown" command="_DpieYAGDEe2tQYkSOXpwpw"/>
         <children xsi:type="menu:HandledToolItem" xmi:id="_ahfQQDdqEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.commandmenuopsexit" label="%command.menu.ops.exit" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/exit24.png" tooltip="%command.menu.ops.exit" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
       </children>
     </trimBars>

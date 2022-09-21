@@ -80,7 +80,7 @@ public class Activator implements BundleActivator {
 		bundle = value;
 	}
 
-	static public Bundle getBundle() {
+	public static Bundle getBundle() {
 		return bundle;
 	}
 
@@ -137,5 +137,6 @@ public class Activator implements BundleActivator {
 	public static BundleContext getBundleContext() {
 		return context;
 	}
-
+	
+	
 }
