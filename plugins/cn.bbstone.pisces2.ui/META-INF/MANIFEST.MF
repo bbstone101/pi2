@@ -37,8 +37,6 @@ Import-Package: cn.bbstone.e4.ui.log.appender,
  org.osgi.service.component.annotations;version="1.3.0",
  org.slf4j;version="1.7.30"
 Automatic-Module-Name: cn.bbstone.pisces2.ui
-Service-Component: 
- OSGI-INF/cn.bbstone.pisces2.ui.base.notify.Pi2ListenerRegister.xml,
- OSGI-INF/cn.bbstone.pisces2.ui.job.JobServiceImpl.xml
+Service-Component: OSGI-INF/cn.bbstone.pisces2.ui.base.notify.Pi2ListenerRegister.xml,OSGI-INF/cn.bbstone.pisces2.ui.job.JobServiceImpl.xml
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-11

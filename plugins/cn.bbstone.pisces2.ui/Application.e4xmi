@@ -28,6 +28,7 @@
       </children>
       <children xsi:type="menu:Menu" xmi:id="_uTwhsAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.help" label="%command.menu.help">
         <children xsi:type="menu:HandledMenuItem" xmi:id="_wt0JUAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.guideline" label="%command.menu.help.guideline" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/help16.png" tooltip="%command.menu.help.guideline" command="_Kfsd4AGDEe2tQYkSOXpwpw"/>
+        <children xsi:type="menu:HandledMenuItem" xmi:id="_afbhwDmOEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledmenuitem.devguide" label="%command.menu.help.devguide" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/devhelp16.png" tooltip="%command.menu.help.devguide" command="_svNPcDmPEe2QLpH1SET5PQ"/>
         <children xsi:type="menu:HandledMenuItem" xmi:id="_y9iwQAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handledmenuitem.checkupdate" label="%command.menu.help.check-for-update" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/update16.png" tooltip="Check for Update" command="_Sxn30AGDEe2tQYkSOXpwpw"/>
       </children>
     </mainMenu>
@@ -57,6 +58,7 @@
   <handlers xmi:id="_R7npUAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.wordwrap" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.logpart.LogWordWrapHandler" command="_9muMwAy5Ee2He5_7awse7A"/>
   <handlers xmi:id="_Ve_pcAy6Ee2He5_7awse7A" elementId="cn.bbstone.pisces2.ui.handler.log.lock" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.logpart.LogLockHandler" command="_A98AMAy6Ee2He5_7awse7A"/>
   <handlers xmi:id="_LRMPwBYdEe24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.handler.fragment.pause" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.PauseHandler" command="_jTGpQBYgEe24xql302z1Ug"/>
+  <handlers xmi:id="_4BhRMDmPEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handler.help.dev" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.HelpDevHandler" command="_svNPcDmPEe2QLpH1SET5PQ"/>
   <bindingTables xmi:id="_4Yzj0CQaEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.bindingtable.0" bindingContext="_VfYVkCQUEe2cmIsaSQZI1Q">
     <bindings xmi:id="_FkXmMCQbEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.keybinding.m1a" keySequence="CTRL+A" command="_19qyAAGHEe2tQYkSOXpwpw"/>
     <bindings xmi:id="_Nys5kCQbEe2cmIsaSQZI1Q" elementId="cn.bbstone.pisces2.ui.keybinding.m1q" keySequence="M1+Q" command="_FVXuEAGDEe2tQYkSOXpwpw"/>
@@ -70,8 +72,8 @@
   <commands xmi:id="_osdM4AGCEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.startup" commandName="Startup"/>
   <commands xmi:id="_DpieYAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.shutdown" commandName="Shutdown"/>
   <commands xmi:id="_FVXuEAGDEe2tQYkSOXpwpw" elementId="org.eclipse.ui.file.exit" commandName="Exit"/>
-  <commands xmi:id="_Kfsd4AGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.guideline" commandName="GuideLine"/>
-  <commands xmi:id="_Sxn30AGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.checkupdate" commandName="Check for Update"/>
+  <commands xmi:id="_Kfsd4AGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.help.guideline" commandName="GuideLine"/>
+  <commands xmi:id="_Sxn30AGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.command.help.checkupdate" commandName="Check for Update"/>
   <commands xmi:id="_19qyAAGHEe2tQYkSOXpwpw" elementId="org.eclipse.ui.help.aboutAction" commandName="About"/>
   <commands xmi:id="_DAG6wAOPEe2swMXiEQBBLQ" elementId="cn.bbstone.e4.ui.command.testlog" commandName="TestLog"/>
   <commands xmi:id="_V-kToAfTEe2MtKfb1uWSJQ" elementId="cn.bbstone.pisces2.ui.command.config" commandName="Configuration"/>
@@ -81,6 +83,7 @@
   <commands xmi:id="_A98AMAy6Ee2He5_7awse7A" elementId="cn.bbstone.e4.ui.command.log.lock_co" commandName="Lock"/>
   <commands xmi:id="_WFSSABX9Ee24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.command.extra.cmd01" commandName="extraCmd01"/>
   <commands xmi:id="_jTGpQBYgEe24xql302z1Ug" elementId="cn.bbstone.pisces2.ui.command.fragment.pause" commandName="Pause"/>
+  <commands xmi:id="_svNPcDmPEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.command.help.dev" commandName="Dev Help"/>
   <addons xmi:id="_3kZOUQF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.core.commands.service" contributionURI="bundleclass://org.eclipse.e4.core.commands/org.eclipse.e4.core.commands.CommandServiceAddon"/>
   <addons xmi:id="_3kZOUgF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.contexts.service" contributionURI="bundleclass://org.eclipse.e4.ui.services/org.eclipse.e4.ui.services.ContextServiceAddon"/>
   <addons xmi:id="_3kZOUwF-Ee2tQYkSOXpwpw" elementId="org.eclipse.e4.ui.bindings.service" contributionURI="bundleclass://org.eclipse.e4.ui.bindings/org.eclipse.e4.ui.bindings.BindingServiceAddon"/>

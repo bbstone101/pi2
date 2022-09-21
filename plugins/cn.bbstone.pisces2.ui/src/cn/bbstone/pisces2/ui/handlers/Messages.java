@@ -18,6 +18,11 @@ public class Messages extends NLS {
 	public static String dialog_content_startup_server_stated_conflict;
 	public static String dialog_title_about;
 	public static String dialog_title_confirm;
+	
+	public static String help_dev_link;
+	public static String help_guide_link;
+	
+	
 	static {
 		// initialize resource bundle
 		NLS.initializeMessages(BUNDLE_NAME, Messages.class);
