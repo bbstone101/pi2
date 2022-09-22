@@ -7,14 +7,14 @@
       <product
             application="org.eclipse.e4.ui.workbench.swt.E4Application"
             description="%product.description"
-            name="%product.name">
+            name="%app.name">
          <property
                name="applicationCSS"
                value="platform:/plugin/cn.bbstone.pisces2.ui/css/server.css">
          </property>
          <property
                name="appName"
-               value="Pi2">
+               value="%app.name">
          </property>
          <property
                name="lifeCycleURI"
