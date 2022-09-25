@@ -15,7 +15,8 @@
 		<repository>
 			<id>SimRel202-06</id>
 			<layout>p2</layout>
-			<url>http://download.eclipse.org/releases/2022-06</url>
+			<!--<url>http://download.eclipse.org/releases/2022-06</url>-->
+			<url>http://mirrors.ustc.edu.cn/eclipse/releases/2022-06</url>
 		</repository>
 	</repositories>
 
@@ -106,8 +107,10 @@
 	<modules>
 		<module>com.opcoach.e4.preferences</module>
 		<module>com.opcoach.e4.preferences.mainmenu</module>
+		<!--
 		<module>build/com.opcoach.e4.preferences.feature</module>
 		<module>build/com.opcoach.e4.preferences.repository</module>
+		-->
 	</modules>
 
 </project>

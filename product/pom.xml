@@ -7,14 +7,17 @@
 	<parent>
 		<groupId>cn.bbstone</groupId>
 		<artifactId>cn.bbstone.parent</artifactId>
-		<version>1.0.0</version>
+		<version>1.0.0-SNAPSHOT</version>
 	</parent>
 	<artifactId>product</artifactId>
-	<packaging>pom</packaging>
 	<name>product-parent</name>
+	<packaging>pom</packaging>
 
 	<modules>
-		<module>cn.bbstone.pisces2.product</module>
+		<module>standalone</module>
+		<!-- 
+		<module>desktop</module>
+		-->
 	</modules>
 
 </project>

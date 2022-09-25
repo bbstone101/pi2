@@ -7,14 +7,10 @@
       <product
             application="org.eclipse.e4.ui.workbench.swt.E4Application"
             description="%product.description"
-            name="%app.name">
-         <property
-               name="applicationCSS"
-               value="platform:/plugin/cn.bbstone.pisces2.ui/css/server.css">
-         </property>
+            name="Pi2">
          <property
                name="appName"
-               value="%app.name">
+               value="Pi2">
          </property>
          <property
                name="lifeCycleURI"
@@ -29,18 +25,6 @@
                value="cn.bbstone.pisces2.ui.property1">
          </property>
          <property
-               name="startupForegroundColor"
-               value="000000">
-         </property>
-         <property
-               name="startupMessageRect"
-               value="7,252,445,20">
-         </property>
-         <property
-               name="startupProgressRect"
-               value="5,275,445,15">
-         </property>
-         <property
                name="subTitle"
                value="%productSubTitle">
          </property>
@@ -53,8 +37,8 @@
                value="%productEmail">
          </property>
          <property
-               name="preferenceCustomization"
-               value="plugin_customization.ini">
+               name="applicationCSS"
+               value="platform:/plugin/cn.bbstone.pisces2.ui/css/server.css">
          </property>
       </product>
    </extension>

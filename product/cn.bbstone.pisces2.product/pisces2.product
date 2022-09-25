@@ -3,7 +3,6 @@
 
 <product name="Pi2" uid="cn.bbstone.pisces2.product" id="cn.bbstone.pisces2.ui.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="1.0.0" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
-
    <configIni use="default">
    </configIni>
 
@@ -24,17 +23,13 @@
    <windowImages/>
 
    <splash
-      location="cn.bbstone.pisces2.ui"
-      startupProgressRect="5,275,445,15"
-      startupMessageRect="7,252,445,20"
-      startupForegroundColor="000000" />
+      location="cn.bbstone.pisces2.ui" />
    <launcher name="Pi2">
-      <macosx icon="/cn.bbstone.pisces2.ui/icons/pi16.icns"/>
+      <macosx icon="/icons/pi16.icns"/>
       <win useIco="false">
          <bmp/>
       </win>
    </launcher>
-
 
    <vm>
       <macos include="true">org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11</macos>
@@ -45,7 +40,7 @@
         <url>https://bbstone.cn/about/</url>
         <text>
    Pi2 - File Transfer Tool
-            Copyright (C) 2022-2025 BBSTONE and others
+            Copyright (C) 2022 BBSTONE and others
 
             Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
             you may not use this file except in compliance with the License.

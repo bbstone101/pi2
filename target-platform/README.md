@@ -58,4 +58,10 @@ pi2-lib-bundle
     └── slf4j-api-1.7.30.jar
 ```
 
+pi2-lib install via local update site
+product/local-repo/
+
+
+
+
 ## 其他说明

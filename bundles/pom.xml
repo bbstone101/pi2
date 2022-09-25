@@ -7,7 +7,7 @@
 	<parent>
 		<groupId>cn.bbstone</groupId>
 		<artifactId>cn.bbstone.parent</artifactId>
-		<version>1.0.0</version>
+		<version>1.0.0-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>bundles</artifactId>
@@ -17,7 +17,9 @@
 		<module>cn.bbstone.e4.ui.context</module>
 		<module>cn.bbstone.e4.ui.log</module>
 		<module>cn.bbstone.e4.ui.logpart</module>
-		
+		<!--
+		<module>cn.bbstone.e4.ui.logpart</module>
+		-->
 	</modules>
 
 

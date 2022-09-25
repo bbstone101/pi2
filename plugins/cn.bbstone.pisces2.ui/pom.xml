@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>cn.bbstone</groupId>
 		<artifactId>plugins</artifactId>
-		<version>1.0.0</version>
+		<version>1.0.0-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>cn.bbstone.pisces2.ui</artifactId>

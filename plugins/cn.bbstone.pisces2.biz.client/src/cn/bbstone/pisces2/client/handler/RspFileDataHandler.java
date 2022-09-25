@@ -55,6 +55,7 @@ public class RspFileDataHandler implements ClientHandler {
             log.info("receive total progress: {}/{}, file progress: {}/{}, fileSize: {} B, cost: {} ms. path: {}",
                     rspFile.getFileNo(), ClientCache.getSpCount(), rspFile.getChunkNo(), fileTask.chunks(), fileTask.fileSize(), fileTask.costTimeMs(), fileTask.fileFullPath());
             // next file req
+            log.info("Status: {}", status.name());
             if (status == StatusEnum.COMPLETED) {
                 log.debug("+++++ ====== all file data (fileNo: {}, rpath: {}) receive complete. ======", fileNo, ClientFliIndexCache.getClientIndexNotUpdatePos(fileNo).getRpath());
                 handleNext(ctx, rspFile, fileTask);

@@ -51,14 +51,12 @@ import org.eclipse.jface.text.MultiStringMatcher.Match;
 import org.eclipse.jface.text.Region;
 import org.eclipse.jface.text.TypedRegion;
 import org.eclipse.swt.custom.StyleRange;
-import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.ui.console.ConsolePlugin;
 import org.eclipse.ui.console.IConsoleDocumentPartitioner;
 import org.eclipse.ui.console.IConsoleDocumentPartitionerExtension;
 import org.eclipse.ui.console.IOConsole;
 import org.eclipse.ui.internal.console.IOConsolePartitioner;
-import org.eclipse.ui.progress.WorkbenchJob;
 
 import cn.bbstone.e4.ui.log.job.E4UIJob;
 import cn.bbstone.e4.ui.log.job.E4WorkbenchJob;

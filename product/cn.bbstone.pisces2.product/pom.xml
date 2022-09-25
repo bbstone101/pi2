@@ -5,9 +5,9 @@
 	<parent>
 		<groupId>cn.bbstone</groupId>
 		<artifactId>product</artifactId>
-		<version>1.0.0</version>
+		<version>1.0.0-SNAPSHOT</version>
 	</parent>
-	<artifactId>cn.bbstone.pisces2.product</artifactId>
+	<artifactId>standalone</artifactId>
 	<packaging>eclipse-repository</packaging>
 	<name>Pi2 Standalone</name>
 

@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Status Bar Example
 Bundle-SymbolicName: au.com.cybersearch2.statusbar.example;singleton:=true
-Bundle-Version: 1.0.1.qualifier
+Bundle-Version: 1.0.1
 Bundle-Activator: au.com.cybersearch2.statusbar.example.Activator
 Bundle-Vendor: Cybersearch2 Pty Ltd
 Require-Bundle: javax.inject;bundle-version="0.0.0",

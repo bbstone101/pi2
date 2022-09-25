@@ -8,9 +8,9 @@ Automatic-Module-Name: cn.bbstone.pisces2.core.client
 Bundle-RequiredExecutionEnvironment: JavaSE-11
 Require-Bundle: ch.qos.logback.classic;bundle-version="1.2.3",
  ch.qos.logback.core;bundle-version="1.2.3",
- hutool-all;bundle-version="5.8.1",
- netty-all;bundle-version="4.1.42",
- cn.bbstone.pisces2.biz.cmm;bundle-version="1.0.0"
+ cn.bbstone.pisces2.biz.cmm;bundle-version="1.0.0",
+ cn.hutool.all;bundle-version="5.8.1",
+ io.netty.all;bundle-version="4.1.42"
 Export-Package: cn.bbstone.pisces2.client,
  cn.bbstone.pisces2.client.base,
  cn.bbstone.pisces2.client.executor,
