@@ -215,8 +215,12 @@ public class FileTask implements ITask {
         log.debug("tempFile.fileSize: {}, checksum: {}, path: {}", tempFile.length(), clientFileCheckSum, tempFile.getAbsolutePath());
         // saved temp file content is same as server, rename it
         if (serverFileCheckSum.equals(clientFileCheckSum)) {
-            BFileUtil.renameCliTempFile(new File(this.tempFullPath), clientFullPath);
-            log.info("**********>>>temp file rename OK.<<<**********");
+        	closeFos(); // make sure there are no body used the temp file
+            if (BFileUtil.renameCliTempFile(new File(this.tempFullPath), clientFullPath)) {
+            	log.info("**********>>>temp file rename OK.<<<**********");
+            } else {
+            	log.error("**********>>>temp file rename FAIL.<<<**********");
+            }
         } else {
             log.error("recv file checksum error.");
             log.error("fileNo: {}, server checksum: {}", rspInfo.getFileNo(), serverFileCheckSum);
@@ -343,6 +347,7 @@ public class FileTask implements ITask {
 
     private void closeFos() {
         try {
+        	if (fos == null) return;
             fos.close();
             log.debug(">>>>>>>>>>>> successfully close fos for fileNo: {} <<<<<<<<<", rspInfo.getFileNo());
         } catch (IOException e) {
