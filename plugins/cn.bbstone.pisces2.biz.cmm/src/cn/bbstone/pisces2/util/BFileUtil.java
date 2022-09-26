@@ -21,7 +21,6 @@ import cn.bbstone.pisces2.comm.BFileInfo;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.comm.cache.ServerFliIndexCache;
 import cn.bbstone.pisces2.comm.fli.FliIndex;
-import cn.bbstone.pisces2.config.Config;
 import cn.hutool.core.util.StrUtil;
 import io.netty.buffer.ByteBuf;
 
@@ -385,8 +384,29 @@ public class BFileUtil {
      * @param tmpFile
      * @param clipath
      */
-    public static void renameCliTempFile(File tmpFile, String clipath) {
-        tmpFile.renameTo(new File(clipath));
+    public static boolean renameCliTempFile(File tmpFile, String clipath) {
+    	/**
+         * Renames the file denoted by this abstract pathname.
+         *
+         * <p> Many aspects of the behavior of this method are inherently
+         * platform-dependent: The rename operation might not be able to move a
+         * file from one filesystem to another, it might not be atomic, and it
+         * might not succeed if a file with the destination abstract pathname
+         * already exists.  The return value should always be checked to make sure
+         * that the rename operation was successful.
+         *
+         * <p> Note that the {@link java.nio.file.Files} class defines the {@link
+         * java.nio.file.Files#move move} method to move or rename a file in a
+         * platform independent manner.
+         */
+//    	tmpFile.renameTo(new File(clipath));
+    	try {
+			Files.move(tmpFile.toPath(), new File(clipath).toPath());
+			return true;
+		} catch (IOException e) {
+			log.error("rename file error.", e);
+		}
+    	return false;
     }
 
     /**
@@ -588,12 +608,19 @@ public class BFileUtil {
 //        String urlPath = escapePath(path);
 //        log.info("urlPath: {}", urlPath);
 //        String rpath = "J:\\assets\\assets_pro\\xxx\\wos-workdocs \\000.项目管理\\X重构一期里程碑.xlsx";
-        String rpath = "J:/assets/assets_pro/xxx/wos-workdocs /000.项目管理/|X重构一期里程碑.xlsx";
-        String trimRPath = escapePath(rpath);
-        log.info("trimRPath: {}", trimRPath);
+//        String rpath = "J:/assets/assets_pro/xxx/wos-workdocs /000.项目管理/|X重构一期里程碑.xlsx";
+//        String trimRPath = escapePath(rpath);
+//        log.info("trimRPath: {}", trimRPath);
 
 //        setBufferSize("8m");
 //        log.info("SBUF_SIZE: {}", SBUF_SIZE);
+        
+//        String rpath = "/Users/bbstone/test_client/Pi2-1.0.0-20220927-win32.win32.x86_64.zip";
+//        BFileUtil.renameCliTempFile(new File("/Users/bbstone/test_client/Pi2-1.0.0-20220927-win32.win32.x86_64.zip.temp"), rpath);
+        
+        
+        String rpath = "/Users/bbstone/test_client/readme.txt";
+        BFileUtil.renameCliTempFile(new File("/Users/bbstone/test_client/readme.txt.temp"), rpath);
     }
 
 
