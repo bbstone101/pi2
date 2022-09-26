@@ -25,6 +25,8 @@ import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.RunModeEnum;
 import cn.bbstone.pisces2.cmm.UIConst;
+import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
+import cn.bbstone.pisces2.comm.fli.FliSavePoint;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
@@ -101,6 +103,7 @@ public class StartupHandler {
 
 			switch (startMode()) {
 			case NEW:
+				resetPosCounter();
 				// TODO startup server in another thread, or will be block
 				jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
 					log.info("client startup with NEW mode..."); //$NON-NLS-1$
@@ -118,6 +121,7 @@ public class StartupHandler {
 //				eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
 				break;
 			case RERUN:
+				resetPosCounter();
 				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_return_with_notempty_client_root)) {
 					jobService.newJob(sync, "client-startup-rerun", () -> { //$NON-NLS-1$
 						log.info("client startup with RERUN mode..."); //$NON-NLS-1$
@@ -207,6 +211,25 @@ public class StartupHandler {
 		}
 		Pi2ContextUtil.setRunMode(runModeEnum);
 		return runModeEnum;
+	}
+	
+	/**
+	 * if currentPos.get() >= fliSavePoint.getCount() true,
+	 * mean all file received,
+	 * so, need to reset currentPos and sp.count
+	 * @return
+	 */
+	private boolean resetPosCounter() {
+		boolean bool = false;
+		// reset cache current pos
+		ClientFliIndexCache.resetCurrentPos();
+		// reset save point count
+		FliSavePoint fliSavePointDisk = FLIUtil.readClientSavePoint();
+        fliSavePointDisk.setFileNo(0L);
+        fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
+        FLIUtil.writeClientSavePoint(fliSavePointDisk);
+		
+		return bool;
 	}
 
 	/**

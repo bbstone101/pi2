@@ -57,6 +57,10 @@ public class ClientFliIndexCache {
         // first time load cache
         updateCache(cacheFlag, 0L, cacheSize);
     }
+    
+    public static void resetCurrentPos() {
+    	currentPos.set(0L);
+    }
 
     /**
      *  CASE 1: fileNo from 1 to end
