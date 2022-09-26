@@ -7,7 +7,7 @@
    </configIni>
 
    <launcherArgs>
-      <programArgs>-consoleLog -clearPersistedState
+      <programArgs>-clearPersistedState
       </programArgs>
       <programArgsMac>-os macosx -ws cocoa -arch aarch64 -nl zh_CN
       </programArgsMac>

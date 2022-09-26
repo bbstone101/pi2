@@ -180,7 +180,7 @@ public class FileTask implements ITask {
 //        log.info("now recv sbuf.len: {}", spos);
         // recv the last chunk
         if (rspData.getChunkNo() == rspInfo.getChunks()) {
-            log.debug("chunkNo == chunks, all chunks({}) received.", rspInfo.getChunks());
+            log.info("chunkNo == chunks, all chunks({}) received.", rspInfo.getChunks());
 //        if (counter == rspInfo.getChunks()) {
             return doAfterDataRecvComplete(rspData);
         }
@@ -216,7 +216,7 @@ public class FileTask implements ITask {
         // saved temp file content is same as server, rename it
         if (serverFileCheckSum.equals(clientFileCheckSum)) {
             BFileUtil.renameCliTempFile(new File(this.tempFullPath), clientFullPath);
-            log.debug("**********>>>temp file rename OK.<<<**********");
+            log.info("**********>>>temp file rename OK.<<<**********");
         } else {
             log.error("recv file checksum error.");
             log.error("fileNo: {}, server checksum: {}", rspInfo.getFileNo(), serverFileCheckSum);
@@ -232,7 +232,7 @@ public class FileTask implements ITask {
         }
 //        long costTime = (System.currentTimeMillis() - rspInfo.getReqTs()) / 1000;
         long costTime = (System.currentTimeMillis() - rspInfo.getReqTs());
-        log.debug(">>client request file(fileNo: {}) transfer total cost time: {} ms.", rspInfo.getFileNo(), costTime);
+        log.info(">>client request file(fileNo: {}) transfer total cost time: {} ms.", rspInfo.getFileNo(), costTime);
         // clean up cache
         fireCompleteEvent();
         //

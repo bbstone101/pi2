@@ -11,6 +11,7 @@
 	<artifactId>cn.bbstone.pisces2.ui</artifactId>
 	<packaging>eclipse-plugin</packaging>
 
+	<!--
 	<dependencies>
 		<dependency>
 			<groupId>com.opcoach.e4.preferences</groupId>
@@ -18,4 +19,5 @@
 			<version>1.3.1</version>
 		</dependency>
 	</dependencies>
+	-->
 </project>

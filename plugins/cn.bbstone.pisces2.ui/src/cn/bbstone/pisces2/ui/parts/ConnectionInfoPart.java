@@ -128,7 +128,7 @@ public class ConnectionInfoPart {
 		clearFormData();
 	}
 	
-	private void updateFormData(ConnInfo connInfo) {
+	private synchronized void updateFormData(ConnInfo connInfo) {
 		txtServerPort.setText(String.valueOf(connInfo.getServerPort()));
 		txtServerHost.setText(connInfo.getServerHost());
 		listConnClients.removeAll();

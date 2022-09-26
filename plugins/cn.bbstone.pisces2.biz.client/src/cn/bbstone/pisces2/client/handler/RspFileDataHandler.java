@@ -57,7 +57,7 @@ public class RspFileDataHandler implements ClientHandler {
             // next file req
             log.info("Status: {}", status.name());
             if (status == StatusEnum.COMPLETED) {
-                log.debug("+++++ ====== all file data (fileNo: {}, rpath: {}) receive complete. ======", fileNo, ClientFliIndexCache.getClientIndexNotUpdatePos(fileNo).getRpath());
+                log.info("+++++ ====== all file data (fileNo: {}, rpath: {}) receive complete. ======", fileNo, ClientFliIndexCache.getClientIndexNotUpdatePos(fileNo).getRpath());
                 handleNext(ctx, rspFile, fileTask);
             }
         } else {
@@ -85,7 +85,7 @@ public class RspFileDataHandler implements ClientHandler {
             MsgUtil.reqNextFileInfo(ctx);
         } else {
             long totalCostTimeMs = ClientCache.getTotalCostTimeMs();
-            log.debug("all file transfer total cost: {} ms.", totalCostTimeMs);
+            log.info("all file transfer total cost: {} ms.", totalCostTimeMs);
         }
     }
 

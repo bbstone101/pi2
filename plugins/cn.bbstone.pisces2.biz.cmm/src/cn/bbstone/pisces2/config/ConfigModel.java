@@ -5,9 +5,9 @@ import org.eclipse.core.runtime.Platform;
 public class ConfigModel {
 
 	private static final boolean IS_WINDOWS = Platform.getOS().equals(Platform.OS_WIN32);
-    private static final boolean IS_MACOS = Platform.getOS().equals(Platform.OS_MACOSX);
-    private static final boolean IS_LINUX = Platform.getOS().equals(Platform.OS_LINUX);
-    
+	private static final boolean IS_MACOS = Platform.getOS().equals(Platform.OS_MACOSX);
+	private static final boolean IS_LINUX = Platform.getOS().equals(Platform.OS_LINUX);
+
 	public static final String SERVER_FLI_DIR_KEY = "fli.server.dir";
 	public static final String CLIENT_FLI_DIR_KEY = "fli.client.dir";
 	public static final String FLI_FILTER_KEY = "fli.filter";
@@ -34,7 +34,6 @@ public class ConfigModel {
 	protected String serverHost;
 	protected int serverPort;
 
-	
 	protected String serverRoot;
 	protected String serverRootNix; // macos/linux
 	protected String serverRootWin; // window
@@ -136,15 +135,28 @@ public class ConfigModel {
 	public void setRecvBuffer(String recvBuffer) {
 		this.recvBuffer = recvBuffer;
 	}
-	
+
 	public String getServerRoot() {
+		/**
+		 * once preference set serverRoot, preference serverRoot value will store on this.serverRoot
+		 */
+		if (this.serverRoot != null && this.serverRoot.trim().length() != 0) {
+			return this.serverRoot;
+		}
 		if (IS_WINDOWS) {
 			return getServerRootWin();
 		} else {
 			return getServerRootNix();
 		}
 	}
+
 	public String getClientRoot() {
+		/**
+		 * once preference set clientRoot, preference clientRoot value will store on this.clientRoot
+		 */
+		if (this.clientRoot != null && this.clientRoot.trim().length() != 0) {
+			return this.clientRoot;
+		}
 		if (IS_WINDOWS) {
 			return getClientRootWin();
 		} else {
@@ -159,7 +171,5 @@ public class ConfigModel {
 	public void setClientRoot(String clientRoot) {
 		this.clientRoot = clientRoot;
 	}
-	
-	
-	
+
 }
