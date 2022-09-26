@@ -225,7 +225,7 @@ public class StartupHandler {
 		ClientFliIndexCache.resetCurrentPos();
 		// reset save point count
 		FliSavePoint fliSavePointDisk = FLIUtil.readClientSavePoint();
-        fliSavePointDisk.setFileNo(0L);
+        fliSavePointDisk.setFileNo(-1L);
         fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
         FLIUtil.writeClientSavePoint(fliSavePointDisk);
 		
