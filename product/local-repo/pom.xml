@@ -50,6 +50,8 @@
 								<artifact><id>au.com.cybersearch2:au.com.cybersearch2.control_factory:1.2.0</id></artifact>
 								<artifact><id>au.com.cybersearch2:au.com.cybersearch2.statusbar:1.2.0</id></artifact>
                             </artifacts>
+                            
+                            <additionalArgs>-metadataRepositoryName "${repo-name}" -artifactRepositoryName "${repo-name}"</additionalArgs>
                         </configuration>
                     </execution>
                 </executions>

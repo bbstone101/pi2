@@ -1,9 +1,7 @@
 # local repository
 
 ### 介绍
-build a local repository: https://bbstone.cn/eclipse-repo/
-
-
+build a local repository: https://bbstone.cn/eclipse-repo/ 
 
 
 https://github.com/reficio/p2-maven-plugin

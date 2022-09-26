@@ -10,7 +10,7 @@ target-platform.target
 
 ```
 		<location path="/Applications/Eclipse.app/Contents/Eclipse" type="Directory"/>
-		<location path="/Users/bbstone/workdir/workspaces/workspaceOpenPro/pi2-lib-bundle" type="Directory"/>
+		<location path="http://localhost:8080/eclipse-repo" type="UpdateSite"/>
 ```
 
 
@@ -26,42 +26,45 @@ Version: 2022-06 (4.24.0)
 Build id: 20220609-1112
 ```
 
-### pi2-lib-bundle
+### 依赖的第三方的bundle
 
-	（TODO： 由于当前处于开发阶段，版本尚未稳定，等版本稳定后，再将实际依赖的第三方bundle上传到项目源码目录或上传到另外新创建的一个库）
-	依赖的第三方的bundle如下：
+	在pi2/product/local-repo，如以下树结构所示：
+
+	
+```
+local-repo
+├── README.md
+├── check.sh
+├── contrib
+│   ├── au.com.cybersearch2.control_factory-1.2.0.jar
+│   ├── au.com.cybersearch2.statusbar-1.2.0.jar
+│   ├── com.opcoach.e4.preferences-1.3.1.jar
+│   └── com.opcoach.e4.preferences.mainmenu-1.3.1.jar
+├── install-3rd-party-deps.sh
+├── pom.xml
+├── start.sh
+├── stop.sh
+└── target
+    ├── repository
+    └── tmp
+    
+```
+
+
+首先执行 start.sh(需要Linux或Mac环境），配置和启动本地插件仓库，
+	用来提供第三依赖，运行 check.sh	确认是否已经成功启动，访问 http://localhost:8080/eclipse-repo/，看到如下所示的
+	p2 update site的内容
+	
 	
 	
 ```
-pi2-lib-bundle
-└── plugins
-    ├── commons-beanutils-1.9.3.jar
-    ├── commons-codec-1.15.jar
-    ├── commons-collections-3.2.2.jar
-    ├── commons-configuration2-2.2.jar
-    ├── commons-lang3-3.9.jar
-    ├── commons-logging-1.2.jar
-    ├── fast-md5_2.7.1.jar
-    ├── gson-2.8.6.jar
-    ├── hutool-all_5.8.1.jar
-    ├── jackson-annotations-2.10.2.jar
-    ├── jackson-core-2.10.2.jar
-    ├── jackson-databind-2.10.2.jar
-    ├── jackson-datatype-jdk8-2.10.2.jar
-    ├── jackson-datatype-jsr310-2.10.2.jar
-    ├── jackson-module-parameter-names-2.10.2.jar
-    ├── logback-classic-1.2.3.jar
-    ├── logback-core-1.2.3.jar
-    ├── netty-all_4.1.42.jar
-    ├── org.jkiss.dbeaver.model-1.0.173-SNAPSHOT.jar
-    ├── org.jkiss.utils-2.1.167-SNAPSHOT.jar
-    └── slf4j-api-1.7.30.jar
+Directory: /eclipse-repo/
+artifacts.jar 	2974 bytes 	Sep 25, 2022, 12:52:52 PM
+category.xml 	1217 bytes 	Sep 25, 2022, 12:52:52 PM
+content.jar 	12195 bytes 	Sep 25, 2022, 12:52:53 PM
+plugins/ 	832 bytes 	Sep 25, 2022, 12:52:52 PM	
+	
 ```
-
-pi2-lib install via local update site
-product/local-repo/
-
-
 
 
 ## 其他说明
