@@ -31,12 +31,14 @@ public class MsgUtil {
      * and build .fli_client/fli.idx file
      *
      */
-    private static boolean reqListInfoStarted = false;
-    private static boolean rspListDataCompleted = false;
+    private static volatile boolean reqListInfoStarted = false;
+    private static volatile boolean rspListDataCompleted = false;
 
 
-    public static void resetInitialRead() {
+    public static void resetInitialStatus() {
     	initialedRead = false;
+    	reqListInfoStarted = false;
+    	rspListDataCompleted = false;
     }
 
     /**
