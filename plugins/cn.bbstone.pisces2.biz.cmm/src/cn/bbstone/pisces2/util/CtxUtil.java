@@ -32,20 +32,20 @@ public class CtxUtil {
 //        return null;
 //    }
 
-    public static void addConnInfo(String clientAddress) {
-    	connInfo.setServerPort(configModel.getServerPort());
-    	connInfo.setServerHost(configModel.getServerHost());
-    	
-    	connInfo.addClientAddr(clientAddress);
-//    	connInfo.getClientAddrList().add(clientAddress);
-//    	clientCounter.incrementAndGet();
-    }
-    
-    public static void removeConnInfo(String clientAddress) {
-    	connInfo.removeClientAddr(clientAddress);
-//    	connInfo.getClientAddrList().remove(clientAddress);
-//    	clientCounter.decrementAndGet();
-    }
+//    public static void addConnInfo(String clientAddress) {
+//    	connInfo.setServerPort(configModel.getServerPort());
+//    	connInfo.setServerHost(configModel.getServerHost());
+//    	
+//    	connInfo.addClientAddr(clientAddress);
+////    	connInfo.getClientAddrList().add(clientAddress);
+////    	clientCounter.incrementAndGet();
+//    }
+//    
+//    public static void removeConnInfo(String clientAddress) {
+//    	connInfo.removeClientAddr(clientAddress);
+////    	connInfo.getClientAddrList().remove(clientAddress);
+////    	clientCounter.decrementAndGet();
+//    }
     
     public static ConnInfo getConnInfo() {
     	 return connInfo;

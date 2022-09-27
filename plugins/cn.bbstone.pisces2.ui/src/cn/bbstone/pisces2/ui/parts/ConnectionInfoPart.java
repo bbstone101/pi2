@@ -17,7 +17,7 @@ import org.eclipse.swt.widgets.List;
 import org.eclipse.swt.widgets.Text;
 
 import cn.bbstone.pisces2.cmm.UIConst;
-import cn.bbstone.pisces2.conn.ConnInfo;
+import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.ui.base.enums.CmdEnum;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
@@ -97,17 +97,16 @@ public class ConnectionInfoPart {
 	 */
 	@Inject
 	@Optional
-	void onClientConnected(final @UIEventTopic(Pi2Events.CLIENT_CONNECTED_CONNINFO) CmdEnum cmdEnum) {
-		// TODO load connection info to UI
-		ConnInfo connInfo = CtxUtil.getConnInfo();
-		
-		updateFormData(connInfo);
+	void onClientConnected(final @UIEventTopic(Pi2Events.CLIENT_CONNECTED_CONNINFO) String clientAddr) {
+//		ConnInfo connInfo = CtxUtil.getConnInfo();
+		ConfigModel configModel =  CtxUtil.getConfigModel();
+		updateFormData(configModel, clientAddr);
 	}
 	
 	@Inject
 	@Optional
-	void onClientDisConnected(final @UIEventTopic(Pi2Events.CLIENT_DISCONNECTED_CONNINFO) CmdEnum cmdEnum) {
-		clearFormData();
+	void onClientDisConnected(final @UIEventTopic(Pi2Events.CLIENT_DISCONNECTED_CONNINFO) String clientAddr) {
+		removeClientAddr(clientAddr);
 	}
 	
 	@Inject
@@ -124,26 +123,33 @@ public class ConnectionInfoPart {
 	
 	@Inject
 	@Optional
-	void onServerDisconnected(final @UIEventTopic(Pi2Events.SERVER_DISCONNECTED_CONNINFO) String message) {
+	void onServerDisconnected(final @UIEventTopic(Pi2Events.SERVER_DISCONNECTED_CONNINFO) CmdEnum cmdEnum) {
 		clearFormData();
 	}
 	
-	private synchronized void updateFormData(ConnInfo connInfo) {
-		txtServerPort.setText(String.valueOf(connInfo.getServerPort()));
-		txtServerHost.setText(connInfo.getServerHost());
-		listConnClients.removeAll();
-		while (connInfo.getClientAddrIterator().hasNext()) {
-			String clientAddr = connInfo.getClientAddrIterator().next();
-			listConnClients.add(clientAddr);
-		}
+	private synchronized void updateFormData(ConfigModel configModel, String clientAddr) {
+		txtServerPort.setText(String.valueOf(configModel.getServerPort()));
+		txtServerHost.setText(configModel.getServerHost());
+		listConnClients.add(clientAddr);
+//		listConnClients.removeAll();
+//		while (connInfo.getClientAddrIterator().hasNext()) {
+//			String clientAddr = connInfo.getClientAddrIterator().next();
+//			listConnClients.add(clientAddr);
+//		}
+	}
+	
+	private void removeClientAddr(String clientAddr) {
+//		txtServerPort.setText(UIConst.EMPTY_STR);
+//		txtServerHost.setText(UIConst.EMPTY_STR);
+		listConnClients.remove(clientAddr);
+//		listConnClients.removeAll();
 	}
 	
 	private void clearFormData() {
 		txtServerPort.setText(UIConst.EMPTY_STR);
 		txtServerHost.setText(UIConst.EMPTY_STR);
-		listConnClients.removeAll();
+//		listConnClients.removeAll();
 	}
-	
 	
 	
 }

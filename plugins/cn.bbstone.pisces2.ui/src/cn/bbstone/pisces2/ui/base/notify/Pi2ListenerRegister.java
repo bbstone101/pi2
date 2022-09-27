@@ -219,8 +219,8 @@ public class Pi2ListenerRegister implements IListenerRegister {
 			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.connected);
 
 			// --------- notify UI update after startup
-			// notify connectionInfo part
-			eventBroker.post(Pi2Events.CLIENT_CONNECTED_CONNINFO, CmdEnum.NA);
+			// notify connectionInfo part // only string(clientAddr), not json format
+			eventBroker.post(Pi2Events.CLIENT_CONNECTED_CONNINFO, opEvent.getJsonMsg());
 
 		});
 		filter.add(OpEnum.s5_client_connected);
@@ -240,8 +240,8 @@ public class Pi2ListenerRegister implements IListenerRegister {
 			eventBroker.post(Pi2Events.CONNECTION, ConnectionEnum.disconnected);
 
 			// --------- notify UI update after startup
-			// notify connectionInfo part
-			eventBroker.post(Pi2Events.CLIENT_DISCONNECTED_CONNINFO, CmdEnum.NA);
+			// notify connectionInfo part // only string, not json format
+			eventBroker.post(Pi2Events.CLIENT_DISCONNECTED_CONNINFO, opEvent.getJsonMsg()); 
 
 		});
 		filter.add(OpEnum.s6_client_disconnected);

@@ -1,8 +1,5 @@
 package cn.bbstone.pisces2.conn;
 
-import java.util.Iterator;
-import java.util.concurrent.ConcurrentHashMap;
-
 /**
  * Connection Information
  * 
@@ -14,7 +11,7 @@ public class ConnInfo {
 	private int serverPort;
 	private String serverHost;
 //	private List<String> clientAddrList = new ArrayList<>();
-	private ConcurrentHashMap<String, String> concurrentHashMap = new ConcurrentHashMap<>();
+//	private ConcurrentHashMap<String, String> concurrentHashMap = new ConcurrentHashMap<>();
 
 	public int getServerPort() {
 		return serverPort;
@@ -40,16 +37,16 @@ public class ConnInfo {
 //		this.clientAddrList = clientAddrList;
 //	}
 	
-	public void addClientAddr(String clientAddr) {
-		concurrentHashMap.put(clientAddr, clientAddr);
-	}
-	
-	public String removeClientAddr(String clientAddr) {
-		return concurrentHashMap.remove(clientAddr);
-	}
-	
-	public Iterator<String> getClientAddrIterator() {
-		return concurrentHashMap.keySet().iterator();
-	}
+//	public void addClientAddr(String clientAddr) {
+//		concurrentHashMap.put(clientAddr, clientAddr);
+//	}
+//	
+//	public String removeClientAddr(String clientAddr) {
+//		return concurrentHashMap.remove(clientAddr);
+//	}
+//	
+//	public Iterator<String> getClientAddrIterator() {
+//		return concurrentHashMap.keySet().iterator();
+//	}
 
 }
