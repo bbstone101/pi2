@@ -103,7 +103,7 @@ public class StartupHandler {
 
 			switch (startMode()) {
 			case NEW:
-				resetPosCounter();
+//				resetPosCounter();
 				// TODO startup server in another thread, or will be block
 				jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
 					log.info("client startup with NEW mode..."); //$NON-NLS-1$
@@ -121,7 +121,7 @@ public class StartupHandler {
 //				eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
 				break;
 			case RERUN:
-				resetPosCounter();
+//				resetPosCounter();
 				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_return_with_notempty_client_root)) {
 					jobService.newJob(sync, "client-startup-rerun", () -> { //$NON-NLS-1$
 						log.info("client startup with RERUN mode..."); //$NON-NLS-1$

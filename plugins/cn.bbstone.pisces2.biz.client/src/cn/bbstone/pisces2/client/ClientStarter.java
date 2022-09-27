@@ -8,7 +8,10 @@ import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.client.executor.ClientExecutor;
 import cn.bbstone.pisces2.client.executor.ClientExecutorPool;
+import cn.bbstone.pisces2.client.util.MsgUtil;
 import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
+import cn.bbstone.pisces2.comm.fli.FliSavePoint;
 import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.BaseListenerRegister;
@@ -16,6 +19,7 @@ import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.listener.OpUtil;
 import cn.bbstone.pisces2.util.CtxUtil;
+import cn.bbstone.pisces2.util.FLIUtil;
 
 /**
  * FileTask default SBUF_SIZE min 4M, if there are 10 client, min require memory
@@ -43,7 +47,9 @@ public class ClientStarter {
 		CtxUtil.setConfigModel(configModel);
 		// register OpListners
 		BaseListenerRegister.init(listenerRegister);
-
+		// reset key status
+		resetStatus();
+		// start clients
 		for (int i = 0; i < CtxUtil.getConfigModel().getConnNum(); i++) {
 			ClientExecutor clientExecutor = new ClientExecutor();
 			ClientExecutorPool.submit(clientExecutor);
@@ -67,5 +73,20 @@ public class ClientStarter {
 	public static void addClient(String uuid, FileClient fileClient) {
 		clientMaps.put(uuid, fileClient);
 	}
+	
+	private static boolean resetStatus() {
+		boolean bool = false;
+		// reset cache current pos
+		ClientFliIndexCache.resetCurrentPos();
+		// reset save point count
+		FliSavePoint fliSavePointDisk = FLIUtil.readClientSavePoint();
+        fliSavePointDisk.setFileNo(-1L);
+        fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
+        FLIUtil.writeClientSavePoint(fliSavePointDisk);
+		// reset initial read
+        MsgUtil.resetInitialRead();
+		return bool;
+	}
+	
 
 }

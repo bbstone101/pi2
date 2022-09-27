@@ -1,24 +1,22 @@
 package cn.bbstone.pisces2.client.util;
 
-import cn.bbstone.pisces2.client.ClientStarter;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import cn.bbstone.pisces2.comm.BFileCmd;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
 import cn.bbstone.pisces2.comm.fli.FliIndex;
-import cn.bbstone.pisces2.comm.fli.FliSavePoint;
 import cn.bbstone.pisces2.proto.rsp.RspFile;
 import cn.bbstone.pisces2.util.BByteUtil;
 import cn.bbstone.pisces2.util.BFileUtil;
-import cn.bbstone.pisces2.util.FLIUtil;
 import cn.hutool.core.util.IdUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelHandlerContext;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * build client request msg & server response ByteBuf msg
@@ -37,6 +35,9 @@ public class MsgUtil {
     private static boolean rspListDataCompleted = false;
 
 
+    public static void resetInitialRead() {
+    	initialedRead = false;
+    }
 
     /**
      * the very first request after client started for the fli.idx file info
