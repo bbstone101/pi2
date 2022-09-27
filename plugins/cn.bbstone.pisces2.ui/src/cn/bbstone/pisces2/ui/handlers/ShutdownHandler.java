@@ -104,7 +104,8 @@ public class ShutdownHandler {
 		Pi2ContextUtil.reset();
 		
 		jobService.cancelJobs();
-		logsService.dispose();
+		// do not dispose logpart, do it when exit
+//		logsService.dispose();
 	}
 	
 	private void notifyClearServerUIData() {
