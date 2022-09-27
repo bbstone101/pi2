@@ -36,6 +36,7 @@ public class ClientFliIndexCache {
 
     // initial cache
     public static void init(String serverOrClient) {
+    	resetCurrentPos();
         // read batch line to cache
         if (Const.SERVER.equals(serverOrClient)) {
             fliSavePoint = FLIUtil.readServerSavePoint();

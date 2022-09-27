@@ -1,14 +1,5 @@
 package cn.bbstone.pisces2.util;
 
-import cn.bbstone.pisces2.comm.Const;
-import cn.bbstone.pisces2.comm.fli.FliIndex;
-import cn.bbstone.pisces2.comm.fli.FliSavePoint;
-import cn.hutool.core.util.StrUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -18,10 +9,20 @@ import java.nio.file.LinkOption;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.comm.fli.FliIndex;
+import cn.bbstone.pisces2.comm.fli.FliSavePoint;
+import cn.hutool.core.util.StrUtil;
 
 public class FLIUtil {
     private static Logger log = LoggerFactory.getLogger(FLIUtil.class);
