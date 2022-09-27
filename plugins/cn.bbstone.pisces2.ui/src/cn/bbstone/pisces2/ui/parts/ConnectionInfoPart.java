@@ -132,8 +132,8 @@ public class ConnectionInfoPart {
 		txtServerPort.setText(String.valueOf(connInfo.getServerPort()));
 		txtServerHost.setText(connInfo.getServerHost());
 		listConnClients.removeAll();
-		for (String clientAddr : connInfo.getClientAddrList()) {
-			if (clientAddr == null) continue;
+		while (connInfo.getClientAddrIterator().hasNext()) {
+			String clientAddr = connInfo.getClientAddrIterator().next();
 			listConnClients.add(clientAddr);
 		}
 	}

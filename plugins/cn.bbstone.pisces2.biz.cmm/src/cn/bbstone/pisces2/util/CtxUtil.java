@@ -7,7 +7,9 @@ public class CtxUtil {
 	
     private static ConfigModel configModel = null;
     private static ConnInfo connInfo = new ConnInfo();
-
+    
+//    private static AtomicInteger clientCounter = new AtomicInteger();
+    
     public static ConfigModel getConfigModel() {
         return configModel;
     }
@@ -34,16 +36,20 @@ public class CtxUtil {
     	connInfo.setServerPort(configModel.getServerPort());
     	connInfo.setServerHost(configModel.getServerHost());
     	
-    	connInfo.getClientAddrList().add(clientAddress);
+    	connInfo.addClientAddr(clientAddress);
+//    	connInfo.getClientAddrList().add(clientAddress);
+//    	clientCounter.incrementAndGet();
     }
     
     public static void removeConnInfo(String clientAddress) {
-    	connInfo.getClientAddrList().remove(clientAddress);
+    	connInfo.removeClientAddr(clientAddress);
+//    	connInfo.getClientAddrList().remove(clientAddress);
+//    	clientCounter.decrementAndGet();
     }
     
     public static ConnInfo getConnInfo() {
     	 return connInfo;
     }
-    
+
 
 }
