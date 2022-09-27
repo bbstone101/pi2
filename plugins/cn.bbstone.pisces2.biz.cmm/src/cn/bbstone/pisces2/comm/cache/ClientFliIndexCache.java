@@ -60,7 +60,10 @@ public class ClientFliIndexCache {
     }
     
     public static void resetCurrentPos() {
+    	// from 0 to max(fileNo)
     	currentPos.set(0L);
+    	// cycle-loop cache pos
+    	nextCachePos.set(0);
     }
 
     /**
