@@ -32,6 +32,7 @@ public class ServerFliIndexCache {
 
     // initial cache
     public static void init(String serverOrClient) {
+    	resetCurrentPos();
         // read batch line to cache
         if (Const.SERVER.equals(serverOrClient)) {
             fliSavePoint = FLIUtil.readServerSavePoint();
@@ -54,6 +55,12 @@ public class ServerFliIndexCache {
         updateCache(cacheFlag, 0L, cacheSize);
     }
 
+    public static void resetCurrentPos() {
+    	// from 1 to max(fileNo)
+    	currentPos = 1L;
+    	// cycle-loop cache pos
+    	nextCachePos = 0;
+    }
 
     /**
      *
