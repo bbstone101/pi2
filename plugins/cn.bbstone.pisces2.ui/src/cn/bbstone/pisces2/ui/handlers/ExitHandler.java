@@ -89,8 +89,8 @@ public class ExitHandler {
 		Pi2ContextUtil.setRunning(false);
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
 		Pi2ContextUtil.reset();
+		
 		jobService.cancelJobs();
-
 		logsService.dispose();
 
 		shell.close();
@@ -102,9 +102,10 @@ public class ExitHandler {
 		Pi2ContextUtil.setRunning(false);
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
 		Pi2ContextUtil.reset();
+		
 		jobService.cancelJobs();
-
 		logsService.dispose();
+		
 //		EventManager.clos
 		shell.close();
 		workbench.close();

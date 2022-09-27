@@ -13,14 +13,12 @@ import org.eclipse.swt.widgets.Shell;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import cn.bbstone.e4.ui.log.service.LogsService;
 import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
-import cn.bbstone.pisces2.ui.job.JobService;
 
 public class ShutdownHandler {
 	private static Logger log = LoggerFactory.getLogger(ShutdownHandler.class);
@@ -28,11 +26,10 @@ public class ShutdownHandler {
 	@Inject
 	IEventBroker eventBroker;
 
-	@Inject
-	private JobService jobService;
-	
-	@Inject
-	private LogsService logsService;
+//	@Inject
+//	private JobService jobService;
+//	@Inject
+//	private LogsService logsService;
 
 	@CanExecute
 	public boolean canExecute() {
@@ -90,8 +87,9 @@ public class ShutdownHandler {
 		
 		Pi2ContextUtil.reset();
 		
-		jobService.cancelJobs();
-		logsService.dispose();
+		// do cancel jobs/dispose when exit
+//		jobService.cancelJobs();
+//		logsService.dispose();
 	}
 	
 	public void doShutdownClient() {
@@ -102,9 +100,8 @@ public class ShutdownHandler {
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
 		
 		Pi2ContextUtil.reset();
-		
-		jobService.cancelJobs();
-		// do not dispose logpart, do it when exit
+		// do cancel jobs/dispose when exit
+//		jobService.cancelJobs();
 //		logsService.dispose();
 	}
 	
