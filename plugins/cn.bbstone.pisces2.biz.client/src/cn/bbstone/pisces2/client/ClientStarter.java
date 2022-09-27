@@ -83,8 +83,8 @@ public class ClientStarter {
         fliSavePointDisk.setFileNo(-1L);
         fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
         FLIUtil.writeClientSavePoint(fliSavePointDisk);
-		// reset initial read
-        MsgUtil.resetInitialRead();
+		// reset initial status
+        MsgUtil.resetInitialStatus();
 		return bool;
 	}
 	
