@@ -36,11 +36,22 @@ public class Activator implements BundleActivator {
 		setContext(bundleContext);
 		setBundle(bundleContext.getBundle());
 
+		// set logger for Eclipse RCP IDE
 		LoggerContext loggerContext = configureLogbackInBundle(bundleContext.getBundle());
 		
+
+		// ***** NOTICE: ******
+		// class loader(which load logback.xml) of bundle(Bundle-SymbolicName:
+		// ch.qos.logback.core) cannot load class in
+		// bundle(Bundle-SymbolicName: cn.bbstone.e4.ui.log) class
+		// cn.bbstone.e4.ui.log.appender.E4LogbackAppender,
+		// because the two bundle has different class loader, refer:
+		// https://www.vogella.com/tutorials/OSGi/article.html#specifying-the-api-of-a-plug-in-and-its-dependencies
+		
+		
+		// set logger for Pi2 
 		E4LogbackAppender<ILoggingEvent> e4Appender = new E4LogbackAppender<ILoggingEvent>();
 		bundleContext.registerService(E4LogbackAppender.class, e4Appender, null);
-		
 		addCustomizeAppender(loggerContext, e4Appender);
 	}
 
@@ -86,20 +97,11 @@ public class Activator implements BundleActivator {
 		// so class not define in this bundle will not found
 		jc.doConfigure(logbackConfigFileUrl.openStream());
 
-		// ***** NOTICE: ******
-		// class loader(which load logback.xml) of bundle(Bundle-SymbolicName:
-		// ch.qos.logback.core) cannot load class in
-		// bundle(Bundle-SymbolicName: cn.bbstone.e4.ui.log) class
-		// cn.bbstone.e4.ui.log.appender.E4LogbackAppender,
-		// because the two bundle has different class loader, refer:
-		// https://www.vogella.com/tutorials/OSGi/article.html#specifying-the-api-of-a-plug-in-and-its-dependencies
-
-		// TODO load E4LogbackAppender
-//		addCustomizeAppender(context);
 		
 		return loggerContext;
 	}
 
+	/** TODO: read logback configs(pattern) from custom properties file  */
 	public static void addCustomizeAppender(LoggerContext context, E4LogbackAppender<ILoggingEvent> e4Appender) {
 //		E4LogbackAppender<ILoggingEvent> e4Appender = new E4LogbackAppender<ILoggingEvent>();
 		e4Appender.setContext(context);
@@ -108,7 +110,9 @@ public class Activator implements BundleActivator {
 		encoder.setContext(context);
 
 		PatternLayout layout = new PatternLayout();
-		layout.setPattern("%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%line - %msg%n");
+		layout.setPattern("%d{HH:mm:ss.SSS} %msg%n");
+//		layout.setPattern("%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%line - %msg%n");
+		
 //      layout.setPattern("%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n");
 //      TTLLLayout layout = new TTLLLayout();
 

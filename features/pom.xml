@@ -14,8 +14,6 @@
 	<packaging>pom</packaging>
 
 	<modules>
-		<!--
-		-->
 		<module>cn.bbstone.pisces2.feature</module>
 		<module>cn.bbstone.pisces2.ui.3rdlib.feature</module>
 		<module>cn.bbstone.pisces2.biz.feature</module>

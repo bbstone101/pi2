@@ -7,7 +7,7 @@ import cn.bbstone.e4.ui.log.service.LogsService;
 
 //@Component
 public class E4LogbackAppender<E> extends OutputStreamAppender<E> {
-	private String testString;
+//	private String testString;
 	
 //	@Inject
 	private LogsService logsService;
@@ -27,9 +27,9 @@ public class E4LogbackAppender<E> extends OutputStreamAppender<E> {
 		if (!isStarted()) {
             return;
         }
-		this.testString = "****<><><>world****<><><>";
-		logsService.printLog(testString);
-		System.out.println("method, E4LogbackAppender,appdend");
+//		this.testString = "****<><><>world****<><><>";
+//		logsService.printLog(testString);
+//		System.out.println("method, E4LogbackAppender,appdend");
 	}
 
 	@Override
@@ -39,7 +39,7 @@ public class E4LogbackAppender<E> extends OutputStreamAppender<E> {
 		this.setOutputStream(outputStream);
 		
 		super.start();
-		System.out.println("method, E4LogbackAppender,startx");
+//		System.out.println("method, E4LogbackAppender,startx");
 
 	}
 
