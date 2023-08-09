@@ -160,15 +160,16 @@ public class FileTask implements ITask {
 			if ((spos + recvDataLen) >= SBUF_SIZE) {
 				byte[] sbuf2 = new byte[spos + recvDataLen];
 				// copy cache data to sbuf2
-				System.arraycopy(sbuf, 0, sbuf2, 0, spos); // spos ? spos + 1
+				System.arraycopy(sbuf, 0, sbuf2, 0, spos);
 				// copy new recv data to sbuf2
 				System.arraycopy(fileData, 0, sbuf2, spos, recvDataLen);
 				doAfterBufferFull(sbuf2);
+			} else {
+				// cache not full/exceed, append data
+				System.arraycopy(fileData, 0, sbuf, spos, recvDataLen);
+				// increase sbuf next write pos
+				spos += recvDataLen;
 			}
-			// cache not full/exceed, append data
-			System.arraycopy(fileData, 0, sbuf, spos, recvDataLen);
-			// increase sbuf next write pos
-			spos += recvDataLen;
 			
 			// the last chunk(chunkNo: 1~chunks) received
 			if (rspData.getChunkNo() == rspInfo.getChunks()) {
@@ -295,7 +296,7 @@ public class FileTask implements ITask {
 		try {
 			fos.write(data);
 //			fos.flush();
-			log.debug("wrote {}B data to disk OK.", data.length);
+			log.info("wrote {}B data to disk OK.", data.length);
 			
 			resetSbuf();
 			return true;
