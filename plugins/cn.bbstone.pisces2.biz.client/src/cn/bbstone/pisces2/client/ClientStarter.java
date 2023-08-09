@@ -78,11 +78,13 @@ public class ClientStarter {
 		boolean bool = false;
 		// reset cache current pos
 		ClientFliIndexCache.resetCurrentPos();
-		// reset save point count
+		// reset save point count, run with NEW mode fliSavePointDisk will be null
 		FliSavePoint fliSavePointDisk = FLIUtil.readClientSavePoint();
-        fliSavePointDisk.setFileNo(-1L);
-        fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
-        FLIUtil.writeClientSavePoint(fliSavePointDisk);
+		if (fliSavePointDisk != null) {
+			fliSavePointDisk.setFileNo(-1L);
+			fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
+			FLIUtil.writeClientSavePoint(fliSavePointDisk);
+		}
 		// reset initial status
         MsgUtil.resetInitialStatus();
 		return bool;
