@@ -10,6 +10,7 @@ import java.nio.file.Paths;
 import javax.inject.Inject;
 import javax.inject.Named;
 
+import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
 import org.eclipse.e4.core.di.annotations.Optional;
@@ -57,34 +58,31 @@ public class StartupHandler {
 
 	@Inject
 	private JobService jobService;
-	
-	private Shell shell;
-	
-	private boolean canExecuted = true;
 
+	private Shell shell;
+
+	private boolean canExecuted = true;
 
 	private void disabledButton() {
 		this.canExecuted = false;
 	}
-	
+
 	private void enabledButton() {
 		this.canExecuted = true;
 	}
-	
-	
+
 	@CanExecute
 	public boolean canExecute() {
 //		log.info("start-canExecuted: {}", this.canExecuted);
 		return canExecuted;
 	}
-	
 
 	@Execute
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
 		this.disabledButton();
 		eventBroker.post(Pi2Events.STARTUP, CmdEnum.startup);
 		this.shell = shell;
-		
+
 //		System.out.println((this.getClass().getSimpleName() + " called"));
 		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
 
@@ -96,7 +94,8 @@ public class StartupHandler {
 		// runAs client
 		if (UIConst.RUN_AS_SERVER.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_startup_server_stated_conflict);
+				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+						Messages.dialog_content_startup_server_stated_conflict);
 				return;
 
 			}
@@ -111,14 +110,15 @@ public class StartupHandler {
 
 				log.info("enable/disable UI menu/buttons, update status, etc.");
 				// enable/disable UI menu/buttons, update status, etc.
-				
+
 			});
 
 		}
 		// runAs client
 		if (UIConst.RUN_AS_CLIENT.equals(Pi2ContextUtil.getRunAs())) {
 			if (Pi2ContextUtil.isRunning()) {
-				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_startup_client_stated_conflict);
+				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+						Messages.dialog_content_startup_client_stated_conflict);
 				return;
 			}
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_client.getDisplayText());
@@ -126,37 +126,41 @@ public class StartupHandler {
 			switch (startMode()) {
 			case NEW:
 //				resetPosCounter();
-				// TODO startup server in another thread, or will be block
-				jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
-					log.info("client startup with NEW mode..."); //$NON-NLS-1$
-					Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
-					if (pingServerReachable()) {
+				if (pingServerReachable()) {
+					// TODO startup server in another thread, or will be block
+					jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
+						log.info("client startup with NEW mode..."); //$NON-NLS-1$
+						Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
 						ClientStarter.startup(configModel, listenerRegister); // will block thread
-					}
-				}, () -> { // will never run this because thread blocked by FileServer.startup() method
-					// TODO job will not run here... why?
+					}, () -> { // will never run this because thread blocked by FileServer.startup() method
+						// TODO job will not run here... why?
 
-					log.info("enable/disable UI menu/buttons, update status, etc."); //$NON-NLS-1$
-					// enable/disable UI menu/buttons, update status, etc.
-					
-				});
+						log.info("enable/disable UI menu/buttons, update status, etc."); //$NON-NLS-1$
+						// enable/disable UI menu/buttons, update status, etc.
+
+					});
+
+				}
 				// if server startup successfully, update statusbar operation msg
 //				eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
 				break;
 			case RERUN:
 //				resetPosCounter();
-				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_return_with_notempty_client_root)) {
-					jobService.newJob(sync, "client-startup-rerun", () -> { //$NON-NLS-1$
-						log.info("client startup with RERUN mode..."); //$NON-NLS-1$
-						Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
-						// clean ~/.fli_client directory first
-						if (clearClientBizMetaInfo() && pingServerReachable()) {
-							ClientStarter.startup(configModel, listenerRegister);
-						}
-					}, () -> {
-						// enable/disable UI menu/buttons, update status, etc.
-						
-					});
+				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
+						Messages.dialog_content_return_with_notempty_client_root)) {
+					if (pingServerReachable()) {
+						jobService.newJob(sync, "client-startup-rerun", () -> { //$NON-NLS-1$
+							log.info("client startup with RERUN mode..."); //$NON-NLS-1$
+							Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
+							// clean ~/.fli_client directory first
+							if (clearClientBizMetaInfo()) {
+								ClientStarter.startup(configModel, listenerRegister);
+							}
+						}, () -> {
+							// enable/disable UI menu/buttons, update status, etc.
+
+						});
+					}
 				}
 				break;
 			default:
@@ -182,20 +186,24 @@ public class StartupHandler {
 		// start server to run, and update status bar
 
 	}
-	
-	// TODO: implement it 
+
+	// TODO: implement it
 	private boolean pingServerReachable() {
-		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
-		String host = serverConfigModel.getServerHost();
+		IEclipsePreferences preferences = PreferenceUtil.getPreference();
+		String host = preferences.get(FieldInfoEnum.SERVER_HOST.getPreferenceName(), "server_host");
+
+//		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
+//		String host = serverConfigModel.getServerHost();
 		try {
 			InetAddress inetAddress = InetAddress.getByName(host);
 			boolean isReachable = inetAddress.isReachable(5000); // 5sec.
-			log.warn("host({}) is reachable? {}", host, isReachable);
+			if (!isReachable) {
+				log.error("server({}) is NOT reachable?", host);
+			}
 			return isReachable;
-		} catch (UnknownHostException e) {
-			e.printStackTrace();
 		} catch (IOException e) {
-			e.printStackTrace();
+			String msg =  e.getMessage();
+			log.error("ping server({}) error: {}", host, msg);
 		}
 		return false;
 	}
@@ -254,11 +262,11 @@ public class StartupHandler {
 		Pi2ContextUtil.setRunMode(runModeEnum);
 		return runModeEnum;
 	}
-	
+
 	/**
-	 * if currentPos.get() >= fliSavePoint.getCount() true,
-	 * mean all file received,
+	 * if currentPos.get() >= fliSavePoint.getCount() true, mean all file received,
 	 * so, need to reset currentPos and sp.count
+	 * 
 	 * @return
 	 */
 //	private boolean resetPosCounter() {
@@ -274,7 +282,6 @@ public class StartupHandler {
 //		return bool;
 //	}
 
-	
 	// -------------------------------- listening events --------------
 	/**
 	 * FileServer started successfully
@@ -304,15 +311,17 @@ public class StartupHandler {
 	void onClientConnected(final @UIEventTopic(Pi2Events.CLIENT_CONNECTED_HANDLER) CmdEnum cmdEnum) {
 		Pi2ContextUtil.setClientConnected(true);
 	}
-	
+
 	private void showServerStartedInfoDialog() {
-		MessageDialog.openInformation(shell, Messages.dialog_title_server_started, Messages.dialog_content_server_started);
+		MessageDialog.openInformation(shell, Messages.dialog_title_server_started,
+				Messages.dialog_content_server_started);
 	}
+
 	private void showClientStartedInfoDialog() {
-		MessageDialog.openInformation(shell, Messages.dialog_title_client_started, Messages.dialog_content_client_started);
+		MessageDialog.openInformation(shell, Messages.dialog_title_client_started,
+				Messages.dialog_content_client_started);
 	}
-	
-	
+
 	@Inject
 	@Optional
 	void onStop(final @UIEventTopic(Pi2Events.SHUTDOWN) CmdEnum cmdEnum) {
@@ -322,6 +331,5 @@ public class StartupHandler {
 		}
 
 	}
-	
 
 }
