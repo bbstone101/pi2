@@ -78,8 +78,10 @@ public class ShutdownHandler {
 					}
 				}
 			} else {
-				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_shutdown_server_notstart); //$NON-NLS-1$
-
+				boolean ok = MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_shutdown_server_notstart); //$NON-NLS-1$
+				if (ok) {
+					eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_server_shutdown.getDisplayText());
+				}
 			}
 		}
 		// runAs client
@@ -90,7 +92,10 @@ public class ShutdownHandler {
 					doShutdownClient();
 				}
 			} else {
-				MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_shutdown_client_notstart); //$NON-NLS-1$
+				boolean ok = MessageDialog.openConfirm(shell, Messages.dialog_title_confirm, Messages.dialog_content_shutdown_client_notstart); //$NON-NLS-1$
+				if (ok) {
+					eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());
+				}
 			}
 		}
 	}

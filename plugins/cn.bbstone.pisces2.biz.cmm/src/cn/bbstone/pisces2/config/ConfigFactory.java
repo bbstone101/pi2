@@ -1,16 +1,14 @@
 package cn.bbstone.pisces2.config;
 
-import cn.bbstone.pisces2.comm.Const;
-import cn.hutool.core.io.resource.UrlResource;
-
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.InvocationTargetException;
 import java.net.URL;
 import java.util.Enumeration;
-import java.util.Map;
 import java.util.Properties;
+
+import cn.bbstone.pisces2.comm.Const;
+import cn.hutool.core.io.resource.UrlResource;
 
 public class ConfigFactory {
     private static final String FACTORIES_RESOURCE_LOCATION = "META-INF/bbstone.factories";
@@ -74,10 +72,10 @@ public class ConfigFactory {
         return configModel;
     }
 
-    private static Config loadClass(String implClassName) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
-        Class<?> clazz = Class.forName(implClassName.trim());
-        Config config = (Config) clazz.getDeclaredConstructor().newInstance();
-        return config;
-    }
+//    private static Config loadClass(String implClassName) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+//        Class<?> clazz = Class.forName(implClassName.trim());
+//        Config config = (Config) clazz.getDeclaredConstructor().newInstance();
+//        return config;
+//    }
 
 }

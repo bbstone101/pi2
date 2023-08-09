@@ -25,6 +25,7 @@
    <splash
       location="cn.bbstone.pisces2.ui" />
    <launcher name="Pi2">
+      <linux icon="/icons/pi16.icns"/>
       <macosx icon="/icons/pi16.icns"/>
       <win useIco="false">
          <bmp/>

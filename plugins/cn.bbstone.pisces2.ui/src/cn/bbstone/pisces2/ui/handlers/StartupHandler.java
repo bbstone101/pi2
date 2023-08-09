@@ -1,6 +1,9 @@
 package cn.bbstone.pisces2.ui.handlers;
 
 import java.io.File;
+import java.io.IOException;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -25,6 +28,8 @@ import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.RunModeEnum;
 import cn.bbstone.pisces2.cmm.UIConst;
+import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
@@ -125,8 +130,9 @@ public class StartupHandler {
 				jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
 					log.info("client startup with NEW mode..."); //$NON-NLS-1$
 					Pi2ContextUtil.setRunMode(RunModeEnum.NEW);
-
-					ClientStarter.startup(configModel, listenerRegister); // will block thread
+					if (pingServerReachable()) {
+						ClientStarter.startup(configModel, listenerRegister); // will block thread
+					}
 				}, () -> { // will never run this because thread blocked by FileServer.startup() method
 					// TODO job will not run here... why?
 
@@ -144,8 +150,9 @@ public class StartupHandler {
 						log.info("client startup with RERUN mode..."); //$NON-NLS-1$
 						Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
 						// clean ~/.fli_client directory first
-						if (clearClientBizMetaInfo())
+						if (clearClientBizMetaInfo() && pingServerReachable()) {
 							ClientStarter.startup(configModel, listenerRegister);
+						}
 					}, () -> {
 						// enable/disable UI menu/buttons, update status, etc.
 						
@@ -176,6 +183,21 @@ public class StartupHandler {
 
 	}
 	
+	// TODO: implement it 
+	private boolean pingServerReachable() {
+		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
+		String host = serverConfigModel.getServerHost();
+		try {
+			InetAddress inetAddress = InetAddress.getByName(host);
+			boolean isReachable = inetAddress.isReachable(5000); // 5sec.
+			return isReachable;
+		} catch (UnknownHostException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		return false;
+	}
 
 	private boolean clearClientBizMetaInfo() {
 //		Preferences preferences = PreferenceUtil.getPreference();
