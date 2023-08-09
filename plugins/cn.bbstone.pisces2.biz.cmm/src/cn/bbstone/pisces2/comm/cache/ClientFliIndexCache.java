@@ -18,7 +18,7 @@ import cn.bbstone.pisces2.util.FLIUtil;
  * send file_req to sever from cache items, if cache empty, read next lines to cache
 
  * there should only 2 case to use this client cache:
- * 1) the fist time run client, no fli.idx, no fli.sp file, fileNo from 1( of fli.idx lines)
+ * 1) the fist time run client, no fli.idx, no fli.sp file, fileNo start from 1( of fli.idx lines)
  * 2) run client from save-point fli.sp, req file from fileNo in sp.fileNo, then will sequence read next start from this fileNo
  *
  *

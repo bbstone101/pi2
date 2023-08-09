@@ -18,10 +18,13 @@ import org.slf4j.LoggerFactory;
 import com.twmacinta.util.MD5;
 
 import cn.bbstone.pisces2.comm.BFileInfo;
+import cn.bbstone.pisces2.comm.CS;
 import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
 import cn.bbstone.pisces2.comm.cache.ServerFliIndexCache;
 import cn.bbstone.pisces2.comm.fli.FliIndex;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.json.JSONUtil;
 import io.netty.buffer.ByteBuf;
 
 public class BFileUtil {
@@ -108,6 +111,7 @@ public class BFileUtil {
      * return all sub-files relative to server.dir
      *
      * @param filepath
+     * @param basePath
      * @return
      */
     private static List<BFileInfo> findFiles(String filepath, String basePath) {
@@ -120,7 +124,7 @@ public class BFileUtil {
             findFile(fileList, file, basePath);
         } else {
             String relativePath = getRelativePath(file.getAbsolutePath(), basePath);
-            BFileInfo fileInfo = new BFileInfo(relativePath, Const.BFILE_CAT_FILE, checksum(file), file.length());
+            BFileInfo fileInfo = new BFileInfo(relativePath, Const.BFILE_CAT_FILE, checksumFile(file), file.length());
             fileList.add(fileInfo);
         }
         return fileList;
@@ -134,7 +138,7 @@ public class BFileUtil {
             BFileInfo fileInfo = new BFileInfo(relativePath,
                     subfile.isDirectory() ? Const.BFILE_CAT_DIR : Const.BFILE_CAT_FILE,
                     // dir- md5(relativePath), file - md5(file:file_content)
-                    subfile.isDirectory() ? checksum(relativePath) : checksum(subfile),
+                    subfile.isDirectory() ? checksumDir(relativePath) : checksumFile(subfile),
                     subfile.length());
             fileList.add(fileInfo);
             if (subfile.isDirectory()) {
@@ -156,6 +160,53 @@ public class BFileUtil {
 //        long startTime = System.nanoTime();
         return file.isDirectory() ? CipherUtil.md5(file.getAbsolutePath()) : CipherUtil.md5(file);
 //            return DigestUtils.md5DigestAsHex(new FileInputStream(filepath));
+    }
+    
+    public static String checksumDir(String dir) {
+    	if (StrUtil.isNotBlank(dir))
+    		return CipherUtil.md5(dir);
+    	return null;
+    }
+    public static String checksumFile(File file) {
+    	if(file != null && file.isFile()) {
+    		return CipherUtil.md5(file);
+    	}
+    	log.error("is not file, cannot calculate file checksum.");
+    	return null;
+    }
+    
+    /**
+     * return the fileNo corresponding DIR/FILE checksum
+     * 
+     * @param fileNo - corresponding file can be DIR/FILE
+     * @param cs - CS.SERVER/CS.CLIENT
+     * @return
+     */
+    public static String checksum(long fileNo, CS cs) {
+    	// server dir/file checksum
+    	if (CS.SERVER == cs) {
+    		FliIndex fliIndex = getServerIndex(fileNo);
+    		if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
+    			return CipherUtil.md5(fliIndex.getRpath());
+    		} else if (Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) {
+    	        String fullPath = getServerFullPath(fliIndex.getRpath());
+    	        return CipherUtil.md5(new File(fullPath));
+    		} else {
+    			log.error("[server] not support file type(D/F) checksum. fliIndex: {}", JSONUtil.toJsonStr(fliIndex));
+    		}
+    	} else if(CS.CLIENT == cs) {
+    		FliIndex fliIndex = getClientIndex(fileNo);
+    		if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
+    			return CipherUtil.md5(fliIndex.getRpath());
+    		} else if (Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) {
+    			String clientFullPath = BFileUtil.getClientFullPathLocal(fliIndex.getRpath());
+    			String tempFullPath = BFileUtil.getClientTempFileFullPath(clientFullPath);
+    			return CipherUtil.md5(new File(tempFullPath));
+    		} else {
+    			log.error("[client] not support file type(D/F) checksum. fliIndex: {}", JSONUtil.toJsonStr(fliIndex));
+    		}
+    	}
+    	return null;
     }
 
     /**
@@ -493,9 +544,14 @@ public class BFileUtil {
 //        return getIndex(fileNo, Const.SERVER);
     }
 
-//    public static FliIndex getClientIndex(long fileNo) {
-//        return getIndex(fileNo, Const.CLIENT);
-//    }
+    /**
+     * get client index and not update client fli index cache pos
+     * @param fileNo
+     * @return
+     */
+    public static FliIndex getClientIndex(long fileNo) {
+        return ClientFliIndexCache.getClientIndexNotUpdatePos(fileNo);
+    }
 
 //    public static String getRpath(long fileNo) {
 //        FliIndex fliIndex = getClientIndex(fileNo);

@@ -1,5 +1,6 @@
 package cn.bbstone.pisces2.server.util;
 
+import cn.bbstone.pisces2.comm.CS;
 import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.proto.rsp.RspFile;
 import cn.bbstone.pisces2.proto.rsp.RspFileData;
@@ -87,14 +88,15 @@ public class MsgUtil {
     }
 
     public static void sendFileInfo(ChannelHandlerContext channelHandlerContext, Byte rspMsgType, long fileNo, long reqTs) throws Exception {
+    	// fileNo = 0, means fli.idx file, send LIST_INFO, fileNo > 0, send FILE_INFO
         File serverFile = fileNo == 0 ? new File(FLIUtil.getServerIndexPath()) : BFileUtil.newFile(fileNo);
         if (serverFile == null) {
             throw new RuntimeException(String.format("not found server file for fileNo: %d", fileNo));
         }
-        log.debug("going to send fileInfo for -> fileNo: {}, serverFile: {}", fileNo, serverFile.getAbsolutePath());
-        String fileChecksum = BFileUtil.checksum(serverFile);
+        log.info("going to send fileInfo for -> fileNo: {}, serverFile: {}", fileNo, serverFile.getAbsolutePath());
+        String fileChecksum = BFileUtil.checksum(fileNo, CS.SERVER);
         long fileSize = serverFile.length();
-        log.debug("fileSize: {}B, file checksum: {}, file: {}", fileSize, fileChecksum, serverFile.getAbsolutePath());
+        log.info("fileSize: {}B, file checksum: {}, file: {}", fileSize, fileChecksum, serverFile.getAbsolutePath());
 //        if (fileNo > 0) {
             // BUGFIX: will cause OOM
 //            String fileBytesHex = BFileUtil.file2BytesHex(serverFile);
@@ -125,8 +127,8 @@ public class MsgUtil {
         rspFileInfo.setChunkNo(chunkNo);
         rspFileInfo.setChunks((int)chunks);
         rspFileInfo.setBodyLen(32); // md5("fli.idx") has 32 Hex char, used 32B represent
-        rspFileInfo.setBodyData(BByteUtil.toBytes(fileChecksum));
-        rspFileInfo.setChecksum(CipherUtil.md5(fileChecksum));
+        rspFileInfo.setBodyData(BByteUtil.toBytes(fileChecksum)); // file checksum as body data
+        rspFileInfo.setChecksum(CipherUtil.md5(fileChecksum)); // body checksum
 
         ByteBuf rsp = MsgUtil.buildRsp(rspFileInfo);
         // save info to cache
@@ -175,7 +177,7 @@ public class MsgUtil {
             // , HexUtil.encodeHexStr(chunkData, true)
             log.debug("nextReadPos: {}, chunks: {}, chunkNo: {}, chunkSize: {}",
                     nextReadPos, chunks, fileDataCacheItem.getChunkNo(), chunkSize);
-            log.info("send total progress: {}/{}, file progress: {}/{}, fileSize: {} B, path: {}.",
+            log.info("send total progress: {}/{}, file progress: {}/{}, fileSize: {} B, path: {} ",
                     fileNo, ServerCache.getSpCount(), chunkNo, chunks, fileDataCacheItem.getFileSize(), fileDataCacheItem.getFileAbsPath());
             // ----------------------------------------- send file data
             // build List chunk Rsp

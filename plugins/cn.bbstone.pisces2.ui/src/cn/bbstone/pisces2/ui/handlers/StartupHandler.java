@@ -3,14 +3,12 @@ package cn.bbstone.pisces2.ui.handlers;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import org.eclipse.core.runtime.preferences.IEclipsePreferences;
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
 import org.eclipse.e4.core.di.annotations.Optional;
@@ -29,8 +27,6 @@ import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.RunModeEnum;
 import cn.bbstone.pisces2.cmm.UIConst;
-import cn.bbstone.pisces2.comm.Const;
-import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
@@ -102,7 +98,7 @@ public class StartupHandler {
 			eventBroker.post(Pi2Events.OPERATION, OpEnum.s2_loading_server.getDisplayText());
 			// server always rebuild/overwrite fli.idx, directly startup
 			jobService.newJob(sync, "server-startup", () -> { //$NON-NLS-1$
-				log.info("server starting..."); //$NON-NLS-1$
+				log.info("server starting@{}:{}...", configModel.getServerHost(), configModel.getServerPort()); //$NON-NLS-1$
 				ServerStarter.startup(configModel, listenerRegister); // will block thread
 			}, () -> { // will never run this because thread blocked by FileServer.startup() method
 				// job will not run here... why?(because callback defined run after task, and
@@ -126,7 +122,7 @@ public class StartupHandler {
 			switch (startMode()) {
 			case NEW:
 //				resetPosCounter();
-				if (pingServerReachable()) {
+				if (pingServerReachable(configModel)) {
 					// TODO startup server in another thread, or will be block
 					jobService.newJob(sync, "client-startup-new", () -> { //$NON-NLS-1$
 						log.info("client startup with NEW mode..."); //$NON-NLS-1$
@@ -148,7 +144,7 @@ public class StartupHandler {
 //				resetPosCounter();
 				if (MessageDialog.openConfirm(shell, Messages.dialog_title_confirm,
 						Messages.dialog_content_return_with_notempty_client_root)) {
-					if (pingServerReachable()) {
+					if (pingServerReachable(configModel)) {
 						jobService.newJob(sync, "client-startup-rerun", () -> { //$NON-NLS-1$
 							log.info("client startup with RERUN mode..."); //$NON-NLS-1$
 							Pi2ContextUtil.setRunMode(RunModeEnum.RERUN);
@@ -188,12 +184,14 @@ public class StartupHandler {
 	}
 
 	// TODO: implement it
-	private boolean pingServerReachable() {
-		IEclipsePreferences preferences = PreferenceUtil.getPreference();
-		String host = preferences.get(FieldInfoEnum.SERVER_HOST.getPreferenceName(), "server_host");
+	private boolean pingServerReachable(ConfigModel configModel) {
+//		IEclipsePreferences preferences = PreferenceUtil.getPreference();
+//		String host = preferences.get(FieldInfoEnum.SERVER_HOST.getPreferenceName(), "server_host");
 
 //		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
 //		String host = serverConfigModel.getServerHost();
+		
+		String host = configModel.getServerHost();
 		try {
 			InetAddress inetAddress = InetAddress.getByName(host);
 			boolean isReachable = inetAddress.isReachable(5000); // 5sec.

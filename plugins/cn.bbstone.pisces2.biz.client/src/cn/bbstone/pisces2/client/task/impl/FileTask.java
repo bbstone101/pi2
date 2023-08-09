@@ -204,7 +204,7 @@ public class FileTask implements ITask {
 //            String fileBytesHex = BFileUtil.file2BytesHex(tempFile);
 //                log.info("==== tempFile.bytes.length: {}, tempFile.bytes: {} ====", fileBytesHex.length(), fileBytesHex);
 //        }
-		String clientFileCheckSum = BFileUtil.checksum(tempFile);
+		String clientFileCheckSum = BFileUtil.checksumFile(tempFile);
 		log.debug("tempFile.fileSize: {}, checksum: {}, path: {}", tempFile.length(), clientFileCheckSum,
 				tempFile.getAbsolutePath());
 		// saved temp file content is same as server, rename it

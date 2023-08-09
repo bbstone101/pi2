@@ -48,6 +48,10 @@ public class RspListDataHandler implements ClientHandler {
                 // do request first line(file-rpath) in fli.idx if fileCat = F
                 handleNext(ctx, rspFile, fileTask);
             }
+        } else { // .fli.idx
+            log.error("recv indexdata chunk error, status.code: {}, status.msg: {}", status.code(), status.descp());
+            // TODO handle client recv index data error...
+            // already handle in TaskListener.onFail(FailEvent) method
         }
     }
 

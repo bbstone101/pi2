@@ -99,6 +99,7 @@ public class FLIUtil {
             log.error("write fli.sp fail. ", e);
         }
     }
+   
 
     public static String getServerIndexPath() {
         return getPathDoCreateIfAbsent(SERVER_FLI_DIR, FLI_IDX);
@@ -117,6 +118,22 @@ public class FLIUtil {
     }
 
     // ------------ build path string and return
+    /**
+     *  e.g. build and return ".fli_server/fli.idx", the separator will be "/" or "\" according to the OS
+     * @return 
+     */
+    public static String getServerIndexRPathStr() {
+    	return String.format("%s%s%s", SERVER_FLI_DIR, System.getProperty("file.separator"), FLI_IDX);
+    }
+    
+    /**
+     *  e.g. build and return ".fli_client/fli.idx", the separator will be "/" or "\" according to the OS
+     * @return 
+     */
+    public static String getClientIndexRPathStr() {
+    	return String.format("%s%s%s", CLIENT_FLI_DIR, System.getProperty("file.separator"), FLI_IDX);
+    }
+    
     public static String getClientSpPathStr() {
         return getPath(CLIENT_FLI_DIR, FLI_SAVEPOINT);
     }
@@ -130,6 +147,7 @@ public class FLIUtil {
     public static String getServerIdxPathStr() {
         return getPath(SERVER_FLI_DIR, FLI_IDX);
     }
+    
     // -----------------------------------------------
 
 
