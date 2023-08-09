@@ -24,6 +24,7 @@ import cn.bbstone.pisces2.comm.fli.FliSavePoint;
 import cn.bbstone.pisces2.comm.recv.RspFileInfo;
 import cn.bbstone.pisces2.proto.rsp.RspFile;
 import cn.bbstone.pisces2.util.BFileUtil;
+import cn.bbstone.pisces2.util.CipherUtil;
 import cn.bbstone.pisces2.util.ConfigUtil;
 import cn.bbstone.pisces2.util.CtxUtil;
 import cn.hutool.core.util.ObjectUtil;
@@ -147,6 +148,12 @@ public class FileTask implements ITask {
 			if (recvDataLen <= 0) { // recv empty file, create a file with no data
 				log.warn("recv file data is 0.");
 				return doAfterAllDataReceived(rspData);
+			}
+			
+			// check body checksum
+			String bodyChecksum = CipherUtil.md5(fileData);
+			if (!rspData.getChecksum().equals(bodyChecksum)) {
+				log.error("received data checksum fail.");
 			}
 			
 			// if cache full/exceed
