@@ -183,28 +183,37 @@ public class BFileUtil {
      * @return
      */
     public static String checksum(long fileNo, CS cs) {
+    	
     	// server dir/file checksum
     	if (CS.SERVER == cs) {
-    		FliIndex fliIndex = getServerIndex(fileNo);
-    		if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
-    			return CipherUtil.md5(fliIndex.getRpath());
-    		} else if (Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) {
-    	        String fullPath = getServerFullPath(fliIndex.getRpath());
-    	        return CipherUtil.md5(new File(fullPath));
-    		} else {
-    			log.error("[server] not support file type(D/F) checksum. fliIndex: {}", JSONUtil.toJsonStr(fliIndex));
-    		}
+    		if (fileNo == 0) { // server fli.idx file
+        		return CipherUtil.md5(new File(FLIUtil.getServerIndexPath()));
+        	} else {
+        		FliIndex fliIndex = getServerIndex(fileNo);
+        		if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
+        			return CipherUtil.md5(fliIndex.getRpath());
+        		} else if (Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) {
+        			String fullPath = getServerFullPath(fliIndex.getRpath());
+        			return CipherUtil.md5(new File(fullPath));
+        		} else {
+        			log.error("[server] not support file type(D/F) checksum. fliIndex: {}", JSONUtil.toJsonStr(fliIndex));
+        		}
+        	}
     	} else if(CS.CLIENT == cs) {
-    		FliIndex fliIndex = getClientIndex(fileNo);
-    		if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
-    			return CipherUtil.md5(fliIndex.getRpath());
-    		} else if (Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) {
-    			String clientFullPath = BFileUtil.getClientFullPathLocal(fliIndex.getRpath());
-    			String tempFullPath = BFileUtil.getClientTempFileFullPath(clientFullPath);
-    			return CipherUtil.md5(new File(tempFullPath));
-    		} else {
-    			log.error("[client] not support file type(D/F) checksum. fliIndex: {}", JSONUtil.toJsonStr(fliIndex));
-    		}
+    		if (fileNo == 0) { // client fli.idx file
+        		return CipherUtil.md5(new File(FLIUtil.getClientIndexPath()));
+        	} else {
+        		FliIndex fliIndex = getClientIndex(fileNo);
+        		if (Const.BFILE_CAT_DIR.equals(fliIndex.getFileCat())) {
+        			return CipherUtil.md5(fliIndex.getRpath());
+        		} else if (Const.BFILE_CAT_FILE.equals(fliIndex.getFileCat())) {
+        			String clientFullPath = BFileUtil.getClientFullPathLocal(fliIndex.getRpath());
+        			String tempFullPath = BFileUtil.getClientTempFileFullPath(clientFullPath);
+        			return CipherUtil.md5(new File(tempFullPath));
+        		} else {
+        			log.error("[client] not support file type(D/F) checksum. fliIndex: {}", JSONUtil.toJsonStr(fliIndex));
+        		}
+        	}
     	}
     	return null;
     }
