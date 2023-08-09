@@ -190,6 +190,7 @@ public class StartupHandler {
 		try {
 			InetAddress inetAddress = InetAddress.getByName(host);
 			boolean isReachable = inetAddress.isReachable(5000); // 5sec.
+			log.warn("host({}) is reachable? {}", host, isReachable);
 			return isReachable;
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
