@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.bbstone.pisces2.client.ClientStarter;
+import cn.bbstone.pisces2.client.base.ClientCache;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
@@ -117,6 +118,7 @@ public class ShutdownHandler {
 	public void doShutdownClient() {
 		ClientStarter.shutdown();
 		Pi2ContextUtil.setRunning(false);
+		ClientCache.cleanAll();
 		
 		notifyClearClientUIData();
 		eventBroker.post(Pi2Events.OPERATION, OpEnum.s101_client_shutdown.getDisplayText());

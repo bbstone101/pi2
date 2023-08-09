@@ -25,6 +25,7 @@ public class RspFileInfoHandler implements ClientHandler {
     	RspFileInfo rspFileInfo = new RspFileInfo();
     	rspFileInfo.setMsgId(rspFile.getMsgId());
     	rspFileInfo.setMsgType(rspFile.getMsgType());
+    	rspFileInfo.setReqTs(rspFile.getReqTs());
     	rspFileInfo.setFileNo(rspFile.getFileNo());
     	rspFileInfo.setChunks(rspFile.getChunks());
     	rspFileInfo.setFileSize(rspFile.getFileSize());
