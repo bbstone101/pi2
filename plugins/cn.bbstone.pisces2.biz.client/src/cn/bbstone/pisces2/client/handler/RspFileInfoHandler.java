@@ -27,6 +27,7 @@ public class RspFileInfoHandler implements ClientHandler {
     	rspFileInfo.setMsgType(rspFile.getMsgType());
     	rspFileInfo.setFileNo(rspFile.getFileNo());
     	rspFileInfo.setChunks(rspFile.getChunks());
+    	rspFileInfo.setFileSize(rspFile.getFileSize());
     	// file checksum, not body checksum
     	rspFileInfo.setChecksum(BByteUtil.toStr(rspFile.getBodyData())); 
     	

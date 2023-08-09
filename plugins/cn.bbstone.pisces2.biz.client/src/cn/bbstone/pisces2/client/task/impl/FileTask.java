@@ -141,7 +141,7 @@ public class FileTask implements ITask {
 			recvTimes++;
 			
 			int recvDataLen = fileData.length;
-			log.debug("appending fileNo.chunkNo/chunks: {}.{}/{}, chunk size: {}", rspData.getFileNo(),
+			log.info("appending fileNo:{}, chunkNo/chunks: {}/{}, chunk size: {}", rspData.getFileNo(),
 					rspData.getChunkNo(), rspInfo.getChunks(), recvDataLen);
 			
 			if (recvDataLen <= 0) { // recv empty file, create a file with no data
@@ -287,7 +287,7 @@ public class FileTask implements ITask {
 	private boolean saveToDisk(byte[] data) {
 		try {
 			fos.write(data);
-			fos.flush();
+//			fos.flush();
 			log.debug("wrote {}B data to disk OK.", data.length);
 			
 			resetSbuf();
@@ -307,7 +307,7 @@ public class FileTask implements ITask {
 		try {
 			if (fos == null)
 				return;
-			fos.flush(); // Flushes this output stream and forces any buffered output bytes to be written
+//			fos.flush(); // Flushes this output stream and forces any buffered output bytes to be written
 							// out BEFORE close
 			fos.close();
 			log.debug(">>>>>>>>>>>> successfully close fos for fileNo: {} <<<<<<<<<", rspInfo.getFileNo());
