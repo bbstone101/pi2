@@ -5,7 +5,10 @@ import cn.bbstone.pisces2.client.task.impl.FileTask;
 import cn.bbstone.pisces2.client.task.impl.FileTaskListener;
 import cn.bbstone.pisces2.client.util.MsgUtil;
 import cn.bbstone.pisces2.comm.BFileCmd;
+import cn.bbstone.pisces2.comm.recv.RspFileInfo;
 import cn.bbstone.pisces2.proto.rsp.RspFile;
+import cn.bbstone.pisces2.util.BByteUtil;
+import cn.hutool.json.JSONUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import org.slf4j.Logger;
@@ -19,21 +22,35 @@ public class RspFileInfoHandler implements ClientHandler {
 
     @Override
     public void handle(ChannelHandlerContext ctx, RspFile rspFile) {
-        String msgId = rspFile.getMsgId();
-        Byte msgType = rspFile.getMsgType();
+    	RspFileInfo rspFileInfo = new RspFileInfo();
+    	rspFileInfo.setMsgId(rspFile.getMsgId());
+    	rspFileInfo.setMsgType(rspFile.getMsgType());
+    	rspFileInfo.setFileNo(rspFile.getFileNo());
+    	rspFileInfo.setChunks(rspFile.getChunks());
+    	// file checksum, not body checksum
+    	rspFileInfo.setChecksum(BByteUtil.toStr(rspFile.getBodyData())); 
+    	
+    	log.info("rsp file info: {}", JSONUtil.toJsonStr(rspFileInfo));
+    	
+//        String msgId = rspFile.getMsgId();
+//        Byte msgType = rspFile.getMsgType();
         long fileNo = rspFile.getFileNo();
-        log.debug("msg id: {}, msgType: {}, fileNo: {}", msgId, msgType, fileNo);
+//        log.debug("msg id: {}, msgType: {}, fileNo: {}", msgId, msgType, fileNo);
         //
         FileTask fileTask = ClientCache.getTask(fileNo);
         if (fileTask == null) {
             // save fli.idx file info
-            fileTask = new FileTask(rspFile);
+            fileTask = new FileTask(rspFileInfo);
             ClientCache.addTask(fileNo, fileTask);
             fileTask.addListner(new FileTaskListener());
 
 //            // send REQ_LIST_INFO_ACK & REQ_FILE_DATA request
             handleNext(ctx, rspFile, fileTask);
 
+        } else {
+        	log.info("================================================");
+        	log.error("[FILE INFO] already exists task for fileNo: {}", fileNo);
+        	log.info("================================================");
         }
 
     }

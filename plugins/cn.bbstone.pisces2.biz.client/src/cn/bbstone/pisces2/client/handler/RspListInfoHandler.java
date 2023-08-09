@@ -5,8 +5,10 @@ import cn.bbstone.pisces2.client.task.impl.FileTask;
 import cn.bbstone.pisces2.client.task.impl.ListTaskListener;
 import cn.bbstone.pisces2.client.util.MsgUtil;
 import cn.bbstone.pisces2.comm.BFileCmd;
+import cn.bbstone.pisces2.comm.recv.RspFileInfo;
 import cn.bbstone.pisces2.proto.rsp.RspFile;
 import cn.bbstone.pisces2.util.BByteUtil;
+import cn.hutool.json.JSONUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import org.slf4j.Logger;
@@ -20,24 +22,36 @@ public class RspListInfoHandler implements ClientHandler {
 
     @Override
     public void handle(ChannelHandlerContext channelHandlerContext, RspFile rspFile) {
-        String msgId = rspFile.getMsgId();
-        Byte msgType = rspFile.getMsgType();
+    	RspFileInfo rspFileInfo = new RspFileInfo();
+    	rspFileInfo.setMsgId(rspFile.getMsgId());
+    	rspFileInfo.setMsgType(rspFile.getMsgType());
+    	rspFileInfo.setFileNo(rspFile.getFileNo());
+    	rspFileInfo.setChunks(rspFile.getChunks());
+    	rspFileInfo.setChecksum(BByteUtil.toStr(rspFile.getBodyData())); // file checksum, not body checksum
+    	log.info("rsp file info: {}", JSONUtil.toJsonStr(rspFileInfo));
+    	
+//        String msgId = rspFile.getMsgId();
+//        Byte msgType = rspFile.getMsgType();
         long fileNo = rspFile.getFileNo();
-        long chunkNo = rspFile.getChunkNo();
-        String fileChecksum = BByteUtil.toStr(rspFile.getBodyData());
-        log.debug("msg id: {}, msgType: {}, fileNo: {}, chunkNo: {}, file checksum: {}",
-                msgId, msgType, fileNo, chunkNo, fileChecksum);
+//        long chunkNo = rspFile.getChunkNo();
+//        String fileChecksum = BByteUtil.toStr(rspFile.getBodyData());
+//        log.debug("msg id: {}, msgType: {}, fileNo: {}, chunkNo: {}, file checksum: {}",
+//                msgId, msgType, fileNo, chunkNo, fileChecksum);
         //
         FileTask fileTask = ClientCache.getTask(fileNo);
         if (fileTask == null) {
             // save fli.idx file info
 //            RspFile rspFile = (RspFile)rspListInfo;
-            fileTask = new FileTask(rspFile);
+            fileTask = new FileTask(rspFileInfo);
             ClientCache.addTask(fileNo, fileTask);
             fileTask.addListner(new ListTaskListener());
             log.debug("create fileTask for fileNo: {}, chunks: {}", fileNo, rspFile.getChunks());
             // send REQ_LIST_DATA request
             handleNext(channelHandlerContext, rspFile, fileTask);
+        } else {
+        	log.info("===============================================");
+        	log.error("[LIST INFO] already exists task for fileNo: {}", fileNo);
+        	log.info("===============================================");
         }
 
     }

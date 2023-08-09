@@ -25,8 +25,6 @@ import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.RunModeEnum;
 import cn.bbstone.pisces2.cmm.UIConst;
-import cn.bbstone.pisces2.comm.cache.ClientFliIndexCache;
-import cn.bbstone.pisces2.comm.fli.FliSavePoint;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.listener.IListenerRegister;
 import cn.bbstone.pisces2.listener.OpEnum;
@@ -54,15 +52,34 @@ public class StartupHandler {
 
 	@Inject
 	private JobService jobService;
+	
+	private Shell shell;
+	
+	private boolean canExecuted = true;
 
+
+	private void disabledButton() {
+		this.canExecuted = false;
+	}
+	
+	private void enabledButton() {
+		this.canExecuted = true;
+	}
+	
+	
 	@CanExecute
 	public boolean canExecute() {
-		return true;
+//		log.info("start-canExecuted: {}", this.canExecuted);
+		return canExecuted;
 	}
+	
 
 	@Execute
 	public void execute(IWorkbench workbench, @Named(IServiceConstants.ACTIVE_SHELL) Shell shell) {
-
+		this.disabledButton();
+		eventBroker.post(Pi2Events.STARTUP, CmdEnum.startup);
+		this.shell = shell;
+		
 //		System.out.println((this.getClass().getSimpleName() + " called"));
 		log.info((this.getClass().getSimpleName() + " called")); //$NON-NLS-1$
 
@@ -89,7 +106,7 @@ public class StartupHandler {
 
 				log.info("enable/disable UI menu/buttons, update status, etc.");
 				// enable/disable UI menu/buttons, update status, etc.
-
+				
 			});
 
 		}
@@ -115,7 +132,7 @@ public class StartupHandler {
 
 					log.info("enable/disable UI menu/buttons, update status, etc."); //$NON-NLS-1$
 					// enable/disable UI menu/buttons, update status, etc.
-
+					
 				});
 				// if server startup successfully, update statusbar operation msg
 //				eventBroker.post(Events.OPERATION, OperationEnum.s4_done_startup_server.getDisplayText());
@@ -131,6 +148,7 @@ public class StartupHandler {
 							ClientStarter.startup(configModel, listenerRegister);
 					}, () -> {
 						// enable/disable UI menu/buttons, update status, etc.
+						
 					});
 				}
 				break;
@@ -157,6 +175,7 @@ public class StartupHandler {
 		// start server to run, and update status bar
 
 	}
+	
 
 	private boolean clearClientBizMetaInfo() {
 //		Preferences preferences = PreferenceUtil.getPreference();
@@ -219,19 +238,21 @@ public class StartupHandler {
 	 * so, need to reset currentPos and sp.count
 	 * @return
 	 */
-	private boolean resetPosCounter() {
-		boolean bool = false;
-		// reset cache current pos
-		ClientFliIndexCache.resetCurrentPos();
-		// reset save point count
-		FliSavePoint fliSavePointDisk = FLIUtil.readClientSavePoint();
-        fliSavePointDisk.setFileNo(-1L);
-        fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
-        FLIUtil.writeClientSavePoint(fliSavePointDisk);
-		
-		return bool;
-	}
+//	private boolean resetPosCounter() {
+//		boolean bool = false;
+//		// reset cache current pos
+//		ClientFliIndexCache.resetCurrentPos();
+//		// reset save point count
+//		FliSavePoint fliSavePointDisk = FLIUtil.readClientSavePoint();
+//        fliSavePointDisk.setFileNo(-1L);
+//        fliSavePointDisk.setUpdateTime(System.currentTimeMillis());
+//        FLIUtil.writeClientSavePoint(fliSavePointDisk);
+//		
+//		return bool;
+//	}
 
+	
+	// -------------------------------- listening events --------------
 	/**
 	 * FileServer started successfully
 	 * 
@@ -242,6 +263,7 @@ public class StartupHandler {
 	void onServerStarted(final @UIEventTopic(Pi2Events.SERVER_STARTUP_HANDLER) CmdEnum cmdEnum) {
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			Pi2ContextUtil.setRunning(true);
+			showServerStartedInfoDialog();
 		}
 	}
 
@@ -250,6 +272,7 @@ public class StartupHandler {
 	void onClientStarted(final @UIEventTopic(Pi2Events.CLIENT_STARTUP_HANDLER) CmdEnum cmdEnum) {
 		if (CmdEnum.startup.equals(cmdEnum)) {
 			Pi2ContextUtil.setRunning(true);
+			showClientStartedInfoDialog();
 		}
 	}
 
@@ -258,5 +281,24 @@ public class StartupHandler {
 	void onClientConnected(final @UIEventTopic(Pi2Events.CLIENT_CONNECTED_HANDLER) CmdEnum cmdEnum) {
 		Pi2ContextUtil.setClientConnected(true);
 	}
+	
+	private void showServerStartedInfoDialog() {
+		MessageDialog.openInformation(shell, Messages.dialog_title_server_started, Messages.dialog_content_server_started);
+	}
+	private void showClientStartedInfoDialog() {
+		MessageDialog.openInformation(shell, Messages.dialog_title_client_started, Messages.dialog_content_client_started);
+	}
+	
+	
+	@Inject
+	@Optional
+	void onStop(final @UIEventTopic(Pi2Events.SHUTDOWN) CmdEnum cmdEnum) {
+		// when stop pi2(server/client), start button enabled
+		if (CmdEnum.stop.equals(cmdEnum)) {
+			this.enabledButton();
+		}
+
+	}
+	
 
 }

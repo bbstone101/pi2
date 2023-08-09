@@ -5,7 +5,9 @@ import javax.inject.Named;
 
 import org.eclipse.e4.core.di.annotations.CanExecute;
 import org.eclipse.e4.core.di.annotations.Execute;
+import org.eclipse.e4.core.di.annotations.Optional;
 import org.eclipse.e4.core.services.events.IEventBroker;
+import org.eclipse.e4.ui.di.UIEventTopic;
 import org.eclipse.e4.ui.services.IServiceConstants;
 import org.eclipse.e4.ui.workbench.IWorkbench;
 import org.eclipse.jface.dialogs.MessageDialog;
@@ -19,6 +21,7 @@ import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
 import cn.bbstone.pisces2.listener.OpEnum;
 import cn.bbstone.pisces2.server.ServerStarter;
+import cn.bbstone.pisces2.ui.base.enums.CmdEnum;
 import cn.bbstone.pisces2.ui.base.notify.Pi2Events;
 import cn.bbstone.pisces2.ui.job.JobService;
 
@@ -34,9 +37,22 @@ public class ExitHandler {
 	@Inject
 	private LogsService logsService;
 
+	private boolean canExecuted = true;
+
+
+	private void disabledButton() {
+		this.canExecuted = false;
+	}
+	
+	private void enabledButton() {
+		this.canExecuted = true;
+	}
+	
+	
 	@CanExecute
 	public boolean canExecute() {
-		return true;
+//		log.info("exit-canExecuted: {}", this.canExecuted);
+		return this.canExecuted;
 	}
 
 	@Execute
@@ -109,6 +125,23 @@ public class ExitHandler {
 //		EventManager.clos
 		shell.close();
 		workbench.close();
+	}
+	
+	@Inject
+	@Optional
+	void onStart(final @UIEventTopic(Pi2Events.STARTUP) CmdEnum cmdEnum) {
+//		log.info("@ExitHandler handling onStart");
+		if (CmdEnum.startup.equals(cmdEnum)) {
+			this.disabledButton();
+		}
+	}
+	
+	@Inject
+	@Optional
+	void onStop(final @UIEventTopic(Pi2Events.SHUTDOWN) CmdEnum cmdEnum) {
+		if (CmdEnum.stop.equals(cmdEnum)) {
+			this.enabledButton();
+		}
 	}
 
 }

@@ -19,6 +19,12 @@ public class Messages extends NLS {
 	public static String dialog_title_about;
 	public static String dialog_title_confirm;
 	
+	public static String dialog_title_server_started;
+	public static String dialog_content_server_started;
+	public static String dialog_title_client_started;
+	public static String dialog_content_client_started;
+	
+	
 	public static String help_dev_link;
 	public static String help_guide_link;
 	

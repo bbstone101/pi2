@@ -6,6 +6,25 @@ public class RspFileInfo {
 	private long fileNo; // item line no. in fli.idx
 	private long fileSize; // fileNo file's fileSize(unit: Byte)
 	private String checksum; // file checksum
+	protected int chunks; // 文件总 chunk 数
+
+	protected long reqTs;
+	
+	public long getReqTs() {
+		return reqTs;
+	}
+
+	public void setReqTs(long reqTs) {
+		this.reqTs = reqTs;
+	}
+
+	public int getChunks() {
+		return chunks;
+	}
+
+	public void setChunks(int chunks) {
+		this.chunks = chunks;
+	}
 
 	public Byte getMsgType() {
 		return msgType;

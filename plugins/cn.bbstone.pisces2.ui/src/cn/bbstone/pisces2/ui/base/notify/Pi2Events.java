@@ -18,6 +18,8 @@ public class Pi2Events {
 	
 	// ==================================== command ============
 	/** startup, stop, config, exit */
+	public static final String STARTUP = BASE_PKG + "command/startup";
+	public static final String SHUTDOWN = BASE_PKG + "command/shutdown";
 	
 	public static final String SERVER_STARTUP_SAVEPOINT = BASE_PKG + "command/server/startup/savepoint";
 	public static final String SERVER_STARTUP_FILELIST = BASE_PKG + "command/server/startup/filelist";
