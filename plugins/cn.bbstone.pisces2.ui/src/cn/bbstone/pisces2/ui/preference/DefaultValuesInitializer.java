@@ -13,21 +13,20 @@ import cn.bbstone.pisces2.comm.Const;
 import cn.bbstone.pisces2.config.ConfigFactory;
 import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
+import cn.bbstone.pisces2.util.NetUtil;
 
 public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
-	
+
 //	private static final boolean IS_WINDOWS = Platform.getOS().equals(Platform.OS_WIN32);
 //    private static final boolean IS_MACOS = Platform.getOS().equals(Platform.OS_MACOSX);
 //    private static final boolean IS_LINUX = Platform.getOS().equals(Platform.OS_LINUX);
-    
-    
+
 	private static Logger log = LoggerFactory.getLogger(DefaultValuesInitializer.class);
 
 //	public static final String NODE_PATH = FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName(); // "cn.bbstone.pisces2.ui"; // 
 
 	public DefaultValuesInitializer() {
 		log.info("DefaultValuesInitializer constructed.");
-
 	}
 
 	@Override
@@ -38,15 +37,14 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 //		log.info("symbolicName: {}", NODE_PATH);
 
 		loadDefaultValues();
-
 	}
 
 	public static void loadDefaultValues() {
 //		IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(DefaultValuesInitializer.NODE_PATH);
 //		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(NODE_PATH);
-		
+
 		// InstanceScope click "Restore Defaults" button not worked
-		IEclipsePreferences preferences = PreferenceUtil.getPreference(); //.INSTANCE.getNode(PreferenceUtil.NODE_ID);
+		IEclipsePreferences preferences = PreferenceUtil.getPreference(); // .INSTANCE.getNode(PreferenceUtil.NODE_ID);
 		// DefaultScope "Restore Defaults" button work fine.
 //		IEclipsePreferences preferences = DefaultScope.INSTANCE.getNode(FrameworkUtil.getBundle(DefaultValuesInitializer.class).getSymbolicName());
 		if (preferences != null) {
@@ -60,29 +58,16 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 					}
 				}
 			});
-			
 
 			String runAs = preferences.get(FieldInfoEnum.RUN_AS.getPreferenceName(), UIConst.RUN_AS_SERVER);
-//			String serverOrClient = UIConst.RUN_AS_SERVER.equals(runAs) ? Const.SERVER : Const.CLIENT;
 			Pi2ContextUtil.setRunAs(runAs); // NOTICE, after preferences update, need check for update again
 
-			// initial the default value of
-			// TODO load default values from config.properties.default template
-//			if (CtxUtil.getConfigModel() == null) {
-				ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
-				ConfigModel clientConfigModel = ConfigFactory.loadConfigs(Const.CLIENT);
-				Pi2ContextUtil.setServerConfigModel(serverConfigModel);
-				Pi2ContextUtil.setClientConfigModel(clientConfigModel);
-				
-				// following maybe not used
-//				if (Const.SERVER.equals(serverOrClient)) {
-//					CtxUtil.setConfigModel(serverConfigModel);
-//				} else {
-//					CtxUtil.setConfigModel(clientConfigModel);
-//				}
-//			}
-			
-			// common field value init
+			ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
+			ConfigModel clientConfigModel = ConfigFactory.loadConfigs(Const.CLIENT);
+			Pi2ContextUtil.setServerConfigModel(serverConfigModel);
+			Pi2ContextUtil.setClientConfigModel(clientConfigModel);
+
+			// common field value initial
 			preferences.put(FieldInfoEnum.RUN_AS.getPreferenceName(), runAs); // default Pi2 run as server
 
 			String filter = serverConfigModel.getFilter();
@@ -91,46 +76,36 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 			int port = serverConfigModel.getServerPort();
 			preferences.putInt(FieldInfoEnum.SERVER_PORT.getPreferenceName(), port); // "8899");
 
-			String host = serverConfigModel.getServerHost();
+//			String host = serverConfigModel.getServerHost();
+			String host = NetUtil.getLocalHostAddress();
 			preferences.put(FieldInfoEnum.SERVER_HOST.getPreferenceName(), host); // "localhost");
 
 			if (UIConst.RUN_AS_SERVER.equals(runAs)) {
 				String rootPath = serverConfigModel.getServerRoot();
 				preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), rootPath); // "/Users/bbstone/workdir/assets");
-
 			}
 
-//			if (UIConst.RUN_AS_CLIENT.equals(runAs)) {
-				String postfix = clientConfigModel.getPostfix();
-				preferences.put(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(), postfix);
+			String postfix = clientConfigModel.getPostfix();
+			preferences.put(FieldInfoEnum.CLIENT_FILE_TEMP_POSTFIX.getPreferenceName(), postfix);
 
-				boolean isOverwrite = clientConfigModel.isOverwrite();
-				preferences.putBoolean(FieldInfoEnum.CLIENT_FILE_OVERWRITE.getPreferenceName(), isOverwrite);
+			boolean isOverwrite = clientConfigModel.isOverwrite();
+			preferences.putBoolean(FieldInfoEnum.CLIENT_FILE_OVERWRITE.getPreferenceName(), isOverwrite);
 
-				int connNum = clientConfigModel.getConnNum();
-				preferences.putInt(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(), connNum);
+			int connNum = clientConfigModel.getConnNum();
+			preferences.putInt(FieldInfoEnum.CLIENT_CONN_NUM.getPreferenceName(), connNum);
 
-				String recvBuff = clientConfigModel.getRecvBuffer();
-				preferences.put(FieldInfoEnum.CLIENT_RECV_BUFF.getPreferenceName(), recvBuff);
+			String recvBuff = clientConfigModel.getRecvBuffer();
+			preferences.put(FieldInfoEnum.CLIENT_RECV_BUFF.getPreferenceName(), recvBuff);
 
-				String clientRoot = clientConfigModel.getClientRoot();
-				preferences.put(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), clientRoot);
-
-//			}
-
-//			preferences.put("prefCombo", "value2");
-//			preferences.put("prefColor", StringConverter.asString(new RGB(0, 255, 0)));
-//			preferences.putBoolean("prefBoolean", true);
-//			preferences.put("prefString", "Default string value");
-
-//			ConfigurationPreferencePage configurationPreferencePage = (ConfigurationPreferencePage) preferencePage;
-//			configurationPreferencePage.getServerHost().setEnabled(false, configurationPreferencePage.getFeParent());
+			String clientRoot = clientConfigModel.getClientRoot();
+			preferences.put(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), clientRoot);
 
 			try {
 				preferences.flush();
 			} catch (BackingStoreException e) {
+				log.error("flush preference error.", e);
 			}
-			
+
 		}
 	}
 

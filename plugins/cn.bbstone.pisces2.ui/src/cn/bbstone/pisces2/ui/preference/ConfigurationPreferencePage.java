@@ -13,7 +13,11 @@ import org.eclipse.swt.widgets.Composite;
 
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.UIConst;
+import cn.bbstone.pisces2.comm.Const;
+import cn.bbstone.pisces2.config.ConfigFactory;
+import cn.bbstone.pisces2.config.ConfigModel;
 import cn.bbstone.pisces2.ui.base.util.PreferenceUtil;
+import cn.bbstone.pisces2.util.NetUtil;
 
 public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 
@@ -100,13 +104,6 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 				Messages.basic_preference_clientRoot, fieldEditorParent);
 		addField(clientRoot);
 
-//		addField(new ComboFieldEditor("prefCombo", "A combo field",
-//				new String[][] { { "display1", "value1" }, { "display2", "value2" } }, getFieldEditorParent()));
-//		addField(new ColorFieldEditor("prefColor", "Color for table items : ", getFieldEditorParent()));
-//		addField(new BooleanFieldEditor("prefBoolean", "A boolean : ", getFieldEditorParent()));
-//		addField(new StringFieldEditor("prefString", "A string : ", getFieldEditorParent()));
-
-		
 		initState();
 	}
 
@@ -191,6 +188,17 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 		serverRoot.setEnabled(false, fieldEditorParent);
 //		preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), UIConst.EMPTY_STR);
 	}
+	
+	private void setServerHostToLocal() {
+		String host = NetUtil.getLocalHostAddress();
+		preferences.put(FieldInfoEnum.SERVER_HOST.getPreferenceName(), host);
+	}
+	
+	private void setServerHostToDefault() {
+		ConfigModel serverConfigModel = ConfigFactory.loadConfigs(Const.SERVER);
+		String host = serverConfigModel.getServerHost();
+		preferences.put(FieldInfoEnum.SERVER_HOST.getPreferenceName(), host);
+	}
 
 	@Override
 	public void propertyChange(PropertyChangeEvent event) {
@@ -207,9 +215,11 @@ public class ConfigurationPreferencePage extends FieldEditorPreferencePage {
 					if (UIConst.RUN_AS_SERVER.equals(newValue)) {
 						disableClientFieldEditors();
 						enableServerFiledEditors();
+//						setServerHostToLocal();
 					} else {
 						disableServerFieldEditors();
 						enableClientFiledEditors();
+//						setServerHostToDefault();
 					}
 					Pi2ContextUtil.setRunAs(newValue);
 				}
