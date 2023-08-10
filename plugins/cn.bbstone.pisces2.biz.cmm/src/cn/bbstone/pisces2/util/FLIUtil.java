@@ -232,7 +232,9 @@ public class FLIUtil {
 //        log.info("fullPath: {}, basePath: {}", fullPath, basePath);
         // Do not follow symbolic links.
         if (Files.notExists(Paths.get(fullPath), LinkOption.NOFOLLOW_LINKS) || !fullPath.startsWith(basePath)) {
-            throw new RuntimeException(String.format("@param(filepath: %s) should be an exists client path and started with(%s).", fullPath, basePath));
+        	log.warn("@param(filepath: {}) should be an exists client path and started with({}).", fullPath, basePath);
+        	return null;
+//            throw new RuntimeException(String.format("@param(filepath: %s) should be an exists client path and started with(%s).", fullPath, basePath));
         }
         return getCanonicalRelativePath(fullPath.substring(basePath.length()));
     }
