@@ -32,7 +32,7 @@ public class RspFileInfoHandler implements ClientHandler {
     	// file checksum, not body checksum
     	rspFileInfo.setChecksum(BByteUtil.toStr(rspFile.getBodyData())); 
     	
-    	log.info("rsp file info: {}", JSONUtil.toJsonStr(rspFileInfo));
+    	log.debug("rsp file info: {}", JSONUtil.toJsonStr(rspFileInfo));
     	
 //        String msgId = rspFile.getMsgId();
 //        Byte msgType = rspFile.getMsgType();

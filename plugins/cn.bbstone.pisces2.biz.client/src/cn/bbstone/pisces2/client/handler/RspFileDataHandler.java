@@ -17,11 +17,6 @@ import org.slf4j.LoggerFactory;
 public class RspFileDataHandler implements ClientHandler {
     private static Logger log = LoggerFactory.getLogger(RspFileDataHandler.class);
 
-    /**
-     * fli.idx max fileNo
-     */
-    private long count = 0;
-
     @Override
     public void handle(ChannelHandlerContext ctx, RspFile rspFile) {
         long fileNo = rspFile.getFileNo();
@@ -52,10 +47,11 @@ public class RspFileDataHandler implements ClientHandler {
             log.debug("+++++ file(fileNo: {}, chunkNo: {}, rpath: {}) transfer complete. ", fileNo, rspFile.getChunkNo(), ClientFliIndexCache.getClientIndexNotUpdatePos(fileNo).getRpath());
             // when one chunk recv completed, send FILE_DATA_ACK REQ to server, if server rec this ack, will continue chunk data dilivery
             sendReqFileDataAck(ctx, rspFile.getFileNo());
-            log.info("receive total progress: {}/{}, file progress: {}/{}, fileSize: {} B, cost: {} ms. path: {}",
-                    rspFile.getFileNo(), ClientCache.getSpCount(), rspFile.getChunkNo(), fileTask.chunks(), fileTask.fileSize(), fileTask.costTimeMs(), fileTask.fileFullPath());
+            // path: {} , fileTask.fileFullPath()
+            log.info("received file: {}/{}, chunk: {}/{}, fileSize: {} B, cost: {} ms. ",
+                    rspFile.getFileNo(), ClientCache.getSpCount(), rspFile.getChunkNo(), fileTask.chunks(), fileTask.fileSize(), fileTask.costTimeMs());
             // next file req
-            log.info("Status: {}", status.name());
+//            log.info("Status: {}", status.name());
             if (status == StatusEnum.COMPLETED) {
                 log.info("+++++ ====== all file data (fileNo: {}, rpath: {}) receive complete. ======", fileNo, ClientFliIndexCache.getClientIndexNotUpdatePos(fileNo).getRpath());
                 handleNext(ctx, rspFile, fileTask);

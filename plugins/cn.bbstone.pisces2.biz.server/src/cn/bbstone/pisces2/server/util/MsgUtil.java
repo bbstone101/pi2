@@ -96,7 +96,7 @@ public class MsgUtil {
         log.info("going to send fileInfo for -> fileNo: {}, serverFile: {}", fileNo, serverFile.getAbsolutePath());
         String fileChecksum = BFileUtil.checksum(fileNo, CS.SERVER);
         long fileSize = serverFile.length();
-        log.info("fileSize: {}B, file checksum: {}, file: {}", fileSize, fileChecksum, serverFile.getAbsolutePath());
+//        log.info("fileSize: {} B, file checksum: {}, file: {}", fileSize, fileChecksum, serverFile.getAbsolutePath());
 //        if (fileNo > 0) {
             // BUGFIX: will cause OOM
 //            String fileBytesHex = BFileUtil.file2BytesHex(serverFile);
@@ -177,8 +177,10 @@ public class MsgUtil {
             // , HexUtil.encodeHexStr(chunkData, true)
             log.debug("nextReadPos: {}, chunks: {}, chunkNo: {}, chunkSize: {}",
                     nextReadPos, chunks, fileDataCacheItem.getChunkNo(), chunkSize);
-            log.info("send total progress: {}/{}, file progress: {}/{}, fileSize: {} B, path: {} ",
-                    fileNo, ServerCache.getSpCount(), chunkNo, chunks, fileDataCacheItem.getFileSize(), fileDataCacheItem.getFileAbsPath());
+            
+            // , path: {} , fileDataCacheItem.getFileAbsPath()
+            log.info("send file: {}/{}, chunk: {}/{}, fileSize: {} B",
+                    fileNo, ServerCache.getSpCount(), chunkNo, chunks, fileDataCacheItem.getFileSize());
             // ----------------------------------------- send file data
             // build List chunk Rsp
             RspFileData rspFileData = new RspFileData();

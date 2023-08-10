@@ -173,7 +173,7 @@ public class FileTask implements ITask {
 			
 			// the last chunk(chunkNo: 1~chunks) received
 			if (rspData.getChunkNo() == rspInfo.getChunks()) {
-				log.info("chunkNo == chunks, all chunks({}) received.", rspInfo.getChunks());
+//				log.info("chunkNo == chunks, all chunks({}) received.", rspInfo.getChunks());
 				return doAfterAllDataReceived(rspData);
 			}
 			// continue receiving next chunk
@@ -201,8 +201,7 @@ public class FileTask implements ITask {
 		}
 
 		// print log
-		log.debug("COMPLETED->recv chunks: {}, server chunks: {}, chunkNo: {}, fileNo: {}", recvTimes,
-				rspInfo.getChunks(), recvTimes, rspInfo.getFileNo());
+		log.info("COMPLETED->fileNo: {}, recv chunks: {}, server chunks: {}", rspInfo.getFileNo(), recvTimes, rspInfo.getChunks());
 		// check file integrity
 		String serverFileCheckSum = rspInfo.getChecksum();// BByteUtil.toStr(rspInfo.getBodyData()); // bodyData(byte[])
 															// is checksum string bytes
@@ -237,7 +236,7 @@ public class FileTask implements ITask {
 			return StatusEnum.ERR_SAVE_DATA;
 		}
 		long costTime = (System.currentTimeMillis() - rspInfo.getReqTs());
-		log.info(">>client request file(fileNo: {}) transfer total cost time: {} ms.", rspInfo.getFileNo(), costTime);
+		log.info(">>client request file(fileNo: {}) transfer total cost time: {} ms.<<", rspInfo.getFileNo(), costTime);
 		// clean up cache
 		fireCompleteEvent();
 		//
