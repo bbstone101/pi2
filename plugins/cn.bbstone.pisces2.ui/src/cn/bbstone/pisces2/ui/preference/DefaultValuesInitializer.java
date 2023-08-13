@@ -17,9 +17,9 @@ import cn.bbstone.pisces2.util.NetUtil;
 
 public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 
-//	private static final boolean IS_WINDOWS = Platform.getOS().equals(Platform.OS_WIN32);
-//    private static final boolean IS_MACOS = Platform.getOS().equals(Platform.OS_MACOSX);
-//    private static final boolean IS_LINUX = Platform.getOS().equals(Platform.OS_LINUX);
+//	private static final boolean win = Platform.getOS().equals(Platform.OS_WIN32);
+//    private static final boolean mac = Platform.getOS().equals(Platform.OS_MACOSX);
+//    private static final boolean lin = Platform.getOS().equals(Platform.OS_LINUX);
 
 	private static Logger log = LoggerFactory.getLogger(DefaultValuesInitializer.class);
 
@@ -81,8 +81,8 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 			preferences.put(FieldInfoEnum.SERVER_HOST.getPreferenceName(), host); // "localhost");
 
 			if (UIConst.RUN_AS_SERVER.equals(runAs)) {
-				String rootPath = serverConfigModel.getServerRoot();
-				preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), rootPath); // "/Users/bbstone/workdir/assets");
+				String serverRoot = serverConfigModel.getServerRoot();
+				preferences.put(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), serverRoot); // "/Users/bbstone/workdir/assets");
 			}
 
 			String postfix = clientConfigModel.getPostfix();
@@ -108,5 +108,6 @@ public class DefaultValuesInitializer extends AbstractPreferenceInitializer {
 
 		}
 	}
+	
 
 }

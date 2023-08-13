@@ -37,10 +37,12 @@ public class PreferenceUtil {
 		configModel.setServerPort(preferences.getInt(FieldInfoEnum.SERVER_PORT.getPreferenceName(), 0));
 		configModel.setServerHost(preferences.get(FieldInfoEnum.SERVER_HOST.getPreferenceName(), null));
 		configModel.setServerRoot(preferences.get(FieldInfoEnum.SERVER_ROOT.getPreferenceName(), null));
+		configModel.setServerRootMac(serverConfigModel.getServerRootMac());
 		configModel.setServerRootNix(serverConfigModel.getServerRootNix());
 		configModel.setServerRootWin(serverConfigModel.getServerRootWin());
 		// client only
 		configModel.setClientRoot(preferences.get(FieldInfoEnum.CLIENT_ROOT.getPreferenceName(), null));
+		configModel.setClientRootMac(clientConfigModel.getClientRootMac());
 		configModel.setClientRootNix(clientConfigModel.getClientRootNix());
 		configModel.setClientRootWin(clientConfigModel.getClientRootWin());
 		

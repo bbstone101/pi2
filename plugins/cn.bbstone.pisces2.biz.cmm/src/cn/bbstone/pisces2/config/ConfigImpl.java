@@ -1,21 +1,19 @@
 package cn.bbstone.pisces2.config;
 
-import cn.bbstone.pisces2.comm.Const;
-import cn.bbstone.pisces2.util.BFileUtil;
-import org.apache.commons.configuration2.PropertiesConfiguration;
-import org.apache.commons.configuration2.sync.ReadWriteSynchronizer;
-import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Enumeration;
 import java.util.Properties;
+
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.sync.ReadWriteSynchronizer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import cn.bbstone.pisces2.comm.Const;
 
 public class ConfigImpl implements Config {
     private Logger log = LoggerFactory.getLogger(ConfigImpl.class);
@@ -63,11 +61,13 @@ public class ConfigImpl implements Config {
                 configModel.setServerHost(String.valueOf(props.getProperty(ConfigModel.SERVER_HOST_KEY)));
                 configModel.setServerPort(Integer.valueOf(props.getProperty(ConfigModel.SERVER_PORT_KEY)));
                 if (Const.SERVER.equals(serverOrClient)) {
+                    configModel.setServerRootMac(String.valueOf(props.getProperty(ConfigModel.SERVER_DIR_MAC_KEY)));
                     configModel.setServerRootNix(String.valueOf(props.getProperty(ConfigModel.SERVER_DIR_NIX_KEY)));
                     configModel.setServerRootWin(String.valueOf(props.getProperty(ConfigModel.SERVER_DIR_WIN_KEY)));
                 }
                 // client
                 if (Const.CLIENT.equals(serverOrClient)) {
+                    configModel.setClientRootMac(String.valueOf(props.getProperty(ConfigModel.CLIENT_DIR_MAC_KEY)));
                     configModel.setClientRootNix(String.valueOf(props.getProperty(ConfigModel.CLIENT_DIR_NIX_KEY)));
                     configModel.setClientRootWin(String.valueOf(props.getProperty(ConfigModel.CLIENT_DIR_WIN_KEY)));
                     
@@ -132,7 +132,7 @@ public class ConfigImpl implements Config {
     public final String TRUE = "true";
     public final String FALSE = "false";
 
-    private final String EMPTY_STR = "";
+//    private final String EMPTY_STR = "";
 
     public String recvBufferSize() {
         return configs.getString(ConfigModel.CLIENT_RECV_BUFFER_KEY, "32M");
@@ -166,25 +166,24 @@ public class ConfigImpl implements Config {
         return configs.getBoolean(ConfigModel.CLIENT_FILE_OVERWRITE);
     }
 
-    private final String CLASSPATH_PREFIX = "classpath:";
-
-    private File readClasspathFile(String path) {
-        File file = null;
-        if (StringUtils.isNotBlank(path) && path.startsWith(CLASSPATH_PREFIX)) {
-            String classpath = path.substring(CLASSPATH_PREFIX.length());
-            classpath = BFileUtil.convertToLocalePath(classpath);
-            log.debug("path: {}, classpath: {}", path, classpath);
-            URI uri = null;
-            try {
-                uri = Thread.currentThread().getContextClassLoader().getResource(classpath).toURI();
-                log.debug("uri: {}", uri.toString());
-            } catch (URISyntaxException e) {
-                log.error("read classpath file error.", e);
-            }
-            file = new File(uri);
-        }
-        return file;
-    }
+//    private final String CLASSPATH_PREFIX = "classpath:";
+//    private File readClasspathFile(String path) {
+//        File file = null;
+//        if (StringUtils.isNotBlank(path) && path.startsWith(CLASSPATH_PREFIX)) {
+//            String classpath = path.substring(CLASSPATH_PREFIX.length());
+//            classpath = BFileUtil.convertToLocalePath(classpath);
+//            log.debug("path: {}, classpath: {}", path, classpath);
+//            URI uri = null;
+//            try {
+//                uri = Thread.currentThread().getContextClassLoader().getResource(classpath).toURI();
+//                log.debug("uri: {}", uri.toString());
+//            } catch (URISyntaxException e) {
+//                log.error("read classpath file error.", e);
+//            }
+//            file = new File(uri);
+//        }
+//        return file;
+//    }
 
 
     /**

@@ -83,7 +83,7 @@
 							<ws>gtk</ws>
 							<arch>aarch64</arch>
 						</environment>
-						<!--
+						<!-- @20230814: seen eclipse p2 director not support loongarch64 yet?!
 						<environment>
 							<os>linux</os>
 							<ws>gtk</ws>

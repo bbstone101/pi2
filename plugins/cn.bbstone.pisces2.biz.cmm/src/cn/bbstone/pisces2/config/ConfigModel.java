@@ -4,10 +4,12 @@ import org.eclipse.core.runtime.Platform;
 
 public class ConfigModel {
 
-	private static final boolean IS_WINDOWS = Platform.getOS().equals(Platform.OS_WIN32);
-	private static final boolean IS_MACOS = Platform.getOS().equals(Platform.OS_MACOSX);
-	private static final boolean IS_LINUX = Platform.getOS().equals(Platform.OS_LINUX);
+//	private static final boolean win = Platform.getOS().equals(Platform.OS_WIN32);
+//	private static final boolean mac = Platform.getOS().equals(Platform.OS_MACOSX);
+//	private static final boolean lin = Platform.getOS().equals(Platform.OS_LINUX);
 
+	public static final String EMPTY_STR = "";
+	
 	public static final String SERVER_FLI_DIR_KEY = "fli.server.dir";
 	public static final String CLIENT_FLI_DIR_KEY = "fli.client.dir";
 	public static final String FLI_FILTER_KEY = "fli.filter";
@@ -15,9 +17,11 @@ public class ConfigModel {
 	public static final String SERVER_PORT_KEY = "server.port";
 	public static final String SERVER_HOST_KEY = "server.host";
 
+	public static final String SERVER_DIR_MAC_KEY = "server.dir.mac"; // macos
 	public static final String SERVER_DIR_NIX_KEY = "server.dir.nix";
 	public static final String SERVER_DIR_WIN_KEY = "server.dir.win";
 
+	public static final String CLIENT_DIR_MAC_KEY = "client.dir.mac"; // macos
 	public static final String CLIENT_DIR_NIX_KEY = "client.dir.nix";
 	public static final String CLIENT_DIR_WIN_KEY = "client.dir.win";
 
@@ -35,12 +39,14 @@ public class ConfigModel {
 	protected int serverPort;
 
 	protected String serverRoot;
-	protected String serverRootNix; // macos/linux
+	protected String serverRootMac; // macosx
+	protected String serverRootNix; // linux
 	protected String serverRootWin; // window
 
 	// client fields
 	protected String clientRoot;
-	protected String clientRootNix; // macos/linux
+	protected String clientRootMac; // macos
+	protected String clientRootNix; // linux
 	protected String clientRootWin; // window
 
 	protected String postfix;
@@ -70,6 +76,22 @@ public class ConfigModel {
 
 	public void setServerPort(int serverPort) {
 		this.serverPort = serverPort;
+	}
+
+	public String getServerRootMac() {
+		return serverRootMac;
+	}
+
+	public void setServerRootMac(String serverRootMac) {
+		this.serverRootMac = serverRootMac;
+	}
+
+	public String getClientRootMac() {
+		return clientRootMac;
+	}
+
+	public void setClientRootMac(String clientRootMac) {
+		this.clientRootMac = clientRootMac;
 	}
 
 	public String getServerRootNix() {
@@ -143,11 +165,19 @@ public class ConfigModel {
 		if (this.serverRoot != null && this.serverRoot.trim().length() != 0) {
 			return this.serverRoot;
 		}
-		if (IS_WINDOWS) {
-			return getServerRootWin();
-		} else {
-			return getServerRootNix();
+		// get default server root path
+		String os = Platform.getOS();
+		switch (os) {
+			case Platform.OS_MACOSX:
+				return getServerRootMac();
+			case Platform.OS_LINUX:
+				return getServerRootNix();
+			case Platform.OS_WIN32:
+				return getServerRootWin();
+			default:
+				break;
 		}
+		return EMPTY_STR;
 	}
 
 	public String getClientRoot() {
@@ -157,11 +187,19 @@ public class ConfigModel {
 		if (this.clientRoot != null && this.clientRoot.trim().length() != 0) {
 			return this.clientRoot;
 		}
-		if (IS_WINDOWS) {
-			return getClientRootWin();
-		} else {
-			return getClientRootNix();
+		// get default client root path
+		String os = Platform.getOS();
+		switch (os) {
+			case Platform.OS_MACOSX:
+				return getClientRootMac();
+			case Platform.OS_LINUX:
+				return getClientRootNix();
+			case Platform.OS_WIN32:
+				return getClientRootWin();
+			default:
+				break;
 		}
+		return EMPTY_STR;
 	}
 
 	public void setServerRoot(String serverRoot) {
