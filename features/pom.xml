@@ -20,6 +20,7 @@
 		<module>cn.bbstone.pisces2.ui.feature</module>
 		<module>cn.bbstone.pisces2.ui.macos.feature</module>
 		<module>cn.bbstone.pisces2.ui.win32.feature</module>
+		<module>cn.bbstone.pisces2.ui.linux.loongarch64.feature</module>
 
 	</modules>
 
