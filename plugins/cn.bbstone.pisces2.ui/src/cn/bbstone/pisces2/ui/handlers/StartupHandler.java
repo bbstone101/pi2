@@ -3,6 +3,8 @@ package cn.bbstone.pisces2.ui.handlers;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -23,6 +25,7 @@ import org.osgi.service.prefs.Preferences;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import ch.qos.logback.core.joran.action.ActionUtil.Scope;
 import cn.bbstone.pisces2.client.ClientStarter;
 import cn.bbstone.pisces2.cmm.Pi2ContextUtil;
 import cn.bbstone.pisces2.cmm.RunModeEnum;
@@ -192,18 +195,28 @@ public class StartupHandler {
 //		String host = serverConfigModel.getServerHost();
 		
 		String host = configModel.getServerHost();
-		try {
-			InetAddress inetAddress = InetAddress.getByName(host);
-			boolean isReachable = inetAddress.isReachable(5000); // 5sec.
-			if (!isReachable) {
-				log.error("server({}) is NOT reachable?", host);
-			}
-			return isReachable;
-		} catch (IOException e) {
-			String msg =  e.getMessage();
-			log.error("ping server({}) error: {}", host, msg);
-		}
-		return false;
+		int port = configModel.getServerPort();
+		
+		int timeOutMillis = 5000;
+		try (Socket socket = new Socket()) {
+			socket.connect(new InetSocketAddress(host, port), timeOutMillis);
+	        return true;
+	    } catch (IOException ex) {
+	        return false;
+	    }
+		
+//		try {
+//			InetAddress inetAddress = InetAddress.getByName(host);
+//			boolean isReachable = inetAddress.isReachable(5000); // 5sec.
+//			if (!isReachable) {
+//				log.error("server({}) is NOT reachable?", host);
+//			}
+//			return isReachable;
+//		} catch (IOException e) {
+//			String msg =  e.getMessage();
+//			log.error("ping server({}) error: {}", host, msg);
+//		}
+//		return false;
 	}
 
 	private boolean clearClientBizMetaInfo() {

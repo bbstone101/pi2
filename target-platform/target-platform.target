@@ -2,13 +2,13 @@
 <?pde version="3.8"?>
 <target name="target-platform">
 	<locations>
-		<location path="/home/bbstone/devenv/eclipseRCP" type="Directory"/>
+		<location path="/Applications/Eclipse.app/Contents/Eclipse" type="Directory"/>
 	</locations>
 	<environment>
-		<os>linux</os>
-		<ws>gtk</ws>
-		<arch>loongarch64</arch>
+		<os>macosx</os>
+		<ws>cocoa</ws>
+		<arch>aarch64</arch>
 		<nl>zh_CN</nl>
 	</environment>
-	<targetJRE path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/jdk-11.0.17"/>
+	<targetJRE path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.launching.macosx.MacOSXType/Zulu 11.54.23 [11.0.14]"/>
 </target>
