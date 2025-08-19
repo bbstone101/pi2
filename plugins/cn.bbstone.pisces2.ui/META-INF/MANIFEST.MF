@@ -31,7 +31,8 @@ Require-Bundle: org.eclipse.core.runtime;bundle-version="3.25.0",
  au.com.cybersearch2.control_factory;bundle-version="1.2.0",
  au.com.cybersearch2.statusbar;bundle-version="1.2.0",
  cn.bbstone.e4.ui.logpart;bundle-version="1.0.0",
- cn.bbstone.e4.ui.log;bundle-version="1.0.0"
+ cn.bbstone.e4.ui.log;bundle-version="1.0.0",
+ org.eclipse.ui
 Import-Package: cn.bbstone.e4.ui.log.appender,
  cn.bbstone.e4.ui.log.service,
  javax.annotation;version="1.0.0";resolution:=optional,

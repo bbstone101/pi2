@@ -1,20 +1,39 @@
 <?xml version="1.0" encoding="ASCII"?>
-<application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_3kZOUAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.application">
+<application:Application xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:advanced="http://www.eclipse.org/ui/2010/UIModel/application/ui/advanced" xmlns:application="http://www.eclipse.org/ui/2010/UIModel/application" xmlns:basic="http://www.eclipse.org/ui/2010/UIModel/application/ui/basic" xmlns:menu="http://www.eclipse.org/ui/2010/UIModel/application/ui/menu" xmi:id="_3kZOUAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.application">
   <children xsi:type="basic:TrimmedWindow" xmi:id="_6MiVQAF-Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.trimmedwindow.pi2" label="%app.name" tooltip="%app.name" x="0" y="0" width="1000" height="600">
-    <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
-      <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
-        <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="40">
-          <children xsi:type="basic:Part" xmi:id="_mBoQQAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.savepoint" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.SavePointPart" label="%part.savepoint.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/savepoint24.png" tooltip="%part.savepoint.title"/>
-        </children>
-        <children xsi:type="basic:PartStack" xmi:id="_57U_AAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partstack.progress" containerData="60">
-          <children xsi:type="basic:Part" xmi:id="_-Z-UkAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.part.progress" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.ConnectionInfoPart" label="%part.conn-info.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/link24.png" tooltip="%part.conn-info.title"/>
+    <children xsi:type="advanced:PerspectiveStack" xmi:id="_vxKkcKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.perspectivestack.0" selectedElement="_-N9lMKlNEe66B93QdcE6eA">
+      <children xsi:type="advanced:Perspective" xmi:id="_-N9lMKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.perspective.FileTransferPerspective" label="&#x6587;&#x4ef6;&#x4f20;&#x8f93;&#x89c6;&#x56fe;" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/stop32.png">
+        <children xsi:type="basic:PartSashContainer" xmi:id="_kv_esAF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.main" horizontal="true">
+          <children xsi:type="basic:PartSashContainer" xmi:id="_b_atsKlMEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.partsashcontainer.1" horizontal="true">
+            <children xsi:type="basic:PartSashContainer" xmi:id="_zkL2wAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partsashcontainer.0" containerData="30">
+              <children xsi:type="basic:PartStack" xmi:id="_oh304AF_Ee2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.left" containerData="40">
+                <children xsi:type="basic:Part" xmi:id="_mBoQQAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.savepoint" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.SavePointPart" label="%part.savepoint.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/savepoint24.png" tooltip="%part.savepoint.title"/>
+              </children>
+              <children xsi:type="basic:PartStack" xmi:id="_57U_AAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.partstack.progress" containerData="60">
+                <children xsi:type="basic:Part" xmi:id="_-Z-UkAhZEe2Mg4HaVZcOdg" elementId="cn.bbstone.pisces2.ui.part.progress" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.ConnectionInfoPart" label="%part.conn-info.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/link24.png" tooltip="%part.conn-info.title"/>
+              </children>
+            </children>
+            <children xsi:type="basic:PartSashContainer" xmi:id="_Bby70AGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.content" containerData="70">
+              <children xsi:type="basic:PartStack" xmi:id="_O8zCsAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.list" containerData="60">
+                <children xsi:type="basic:Part" xmi:id="_R0uSEAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.list" containerData="" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.FileListPart" label="%part.filelist.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/filterlist24.png" tooltip="%part.filelist.title"/>
+              </children>
+              <children xsi:type="basic:PartStack" xmi:id="_QuEzEAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.e4.ui.partstack.logs" containerData="40"/>
+            </children>
+          </children>
         </children>
       </children>
-      <children xsi:type="basic:PartSashContainer" xmi:id="_Bby70AGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partsashcontainer.content" containerData="70">
-        <children xsi:type="basic:PartStack" xmi:id="_O8zCsAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.partstack.list" containerData="60">
-          <children xsi:type="basic:Part" xmi:id="_R0uSEAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.part.list" containerData="" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.parts.FileListPart" label="%part.filelist.title" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/part/filterlist24.png" tooltip="%part.filelist.title"/>
+      <children xsi:type="advanced:Perspective" xmi:id="_wmKSwKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.perspective.102" selectedElement="_kPuXAKlMEe66B93QdcE6eA" label="&#x6d4b;&#x8bd5;&#x89c6;&#x56fe;">
+        <children xsi:type="basic:PartSashContainer" xmi:id="_kPuXAKlMEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.partsashcontainer.2">
+          <children xsi:type="basic:PartStack" xmi:id="_dgvhEKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.partstack.0">
+            <children xsi:type="basic:Part" xmi:id="_1LGTAKlMEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.part.m1" label="">
+              <trimBars xmi:id="_lEowUKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.trimbar.0" side="Left">
+                <children xsi:type="menu:ToolBar" xmi:id="_l49JMKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.toolbar.1">
+                  <children xsi:type="menu:HandledToolItem" xmi:id="_m7oHIKlNEe66B93QdcE6eA" elementId="cn.bbstone.pisces2.ui.handledtoolitem." label="&#x6587;&#x4ef6;&#x4f20;&#x8f93;"/>
+                </children>
+              </trimBars>
+            </children>
+          </children>
         </children>
-        <children xsi:type="basic:PartStack" xmi:id="_QuEzEAGAEe2tQYkSOXpwpw" elementId="cn.bbstone.e4.ui.partstack.logs" containerData="40"/>
       </children>
     </children>
     <mainMenu xmi:id="_WuVvkAGEEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.menu.main">
@@ -33,9 +52,9 @@
       </children>
     </mainMenu>
     <trimBars xmi:id="_kbiH0AISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.trimbar.top">
-      <children xsi:type="menu:ToolBar" xmi:id="_A-TMUDlLEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.toolbar.m0">
-        <children xsi:type="menu:HandledToolItem" xmi:id="_EQ9P4DlLEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.about" label="%command.menu.about" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/pi/pi24.png" tooltip="%command.menu.about" command="_19qyAAGHEe2tQYkSOXpwpw"/>
+      <children xsi:type="menu:ToolBar" xmi:id="_6V-5oJmMEe6Od-2cAGTzwA" elementId="cn.bbstone.pisces2.ui.toolbar.0">
         <children xsi:type="menu:HandledToolItem" xmi:id="_KDvLwDdnEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.prefx" label="%command.menu.ops.config" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/Settings24.png" tooltip="%command.menu.ops.config" command="_gXdVADUZEe69f9vyYDcImw"/>
+        <children xsi:type="menu:HandledToolItem" xmi:id="_EQ9P4DlLEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.handledtoolitem.about" label="%command.menu.about" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/pi/pi32.png" tooltip="%command.menu.about" command="_19qyAAGHEe2tQYkSOXpwpw"/>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_psx_AAISEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.toolbar.m1">
         <children xsi:type="menu:HandledToolItem" xmi:id="_YNBRoAIUEe2Vvcqn0OhHdw" elementId="cn.bbstone.pisces2.ui.handledtoolitem.startup" label="%command.menu.ops.startup" iconURI="platform:/plugin/cn.bbstone.pisces2.ui/icons/cmd/start24.png" tooltip="%command.menu.ops.startup" command="_osdM4AGCEe2tQYkSOXpwpw"/>
@@ -44,6 +63,10 @@
       </children>
     </trimBars>
     <trimBars xmi:id="_Y9FdwBZ6Ee24xql302z1Ug" elementId="au.com.cybersearch2.statusline.trimbar" side="Bottom"/>
+    <trimBars xmi:id="_n7CoUJmMEe6Od-2cAGTzwA" elementId="cn.bbstone.pisces2.ui.trimbar.right" side="Right">
+      <children xsi:type="menu:ToolBar" xmi:id="_A-TMUDlLEe2QLpH1SET5PQ" elementId="cn.bbstone.pisces2.ui.toolbar.m0"/>
+    </trimBars>
+    <trimBars xmi:id="_3ApVgJmMEe6Od-2cAGTzwA" elementId="cn.bbstone.pisces2.ui.trimbar.left" side="Left"/>
   </children>
   <handlers xmi:id="_8SlCcAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.startup" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.StartupHandler" command="_osdM4AGCEe2tQYkSOXpwpw"/>
   <handlers xmi:id="__KiuEAGDEe2tQYkSOXpwpw" elementId="cn.bbstone.pisces2.ui.handler.shutdown" contributionURI="bundleclass://cn.bbstone.pisces2.ui/cn.bbstone.pisces2.ui.handlers.ShutdownHandler" command="_DpieYAGDEe2tQYkSOXpwpw"/>

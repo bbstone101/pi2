@@ -21,10 +21,6 @@ import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Link;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swt.widgets.Text;
-import org.osgi.framework.Version;
-
-import cn.bbstone.pisces2.cmm.UIConst;
-import cn.bbstone.pisces2.ui.Activator;
 
 /**
  * About box
@@ -56,8 +52,10 @@ public class AboutBoxDialog extends MessageDialog {
 		NAME_FONT = new Font(shell.getDisplay(), Messages.AboutBoxDialog_dialog_about_font, 14, SWT.BOLD);
 		TITLE_FONT = new Font(shell.getDisplay(), Messages.AboutBoxDialog_dialog_about_font, 10, SWT.NORMAL);
 
-		ABOUT_IMAGE = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/about/about.png"));
-		splashImage = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/pi/pi256.png"));
+//		ABOUT_IMAGE = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/about/about.png"));
+		ABOUT_IMAGE = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/about/pi128.png"));
+//		splashImage = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/pi/pi256.png"));
+//		splashImage = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/about/pi256.png"));
 //		splashImage = new Image(shell.getDisplay(), getClass().getResourceAsStream("/icons/about/splash.png"));
 	}
 
@@ -142,23 +140,24 @@ public class AboutBoxDialog extends MessageDialog {
 		Text versionLabel = new Text(group, SWT.NONE);
 		versionLabel.setEditable(false);
 		versionLabel.setBackground(background);
-		versionLabel.setText(Messages.AboutBoxDialog_dialog_about_label_version + getProductVersion());
+		versionLabel.setText(Messages.AboutBoxDialog_dialog_about_label_version);
+//		versionLabel.setText(Messages.AboutBoxDialog_dialog_about_label_version + getProductVersion());
 		gd = new GridData(GridData.FILL_HORIZONTAL);
-		gd.horizontalAlignment = GridData.CENTER;
+		gd.horizontalAlignment = GridData.BEGINNING;
 		versionLabel.setLayoutData(gd);
 
 		Label releaseTimeLabel = new Label(group, SWT.NONE);
 		releaseTimeLabel.setBackground(background);
 		releaseTimeLabel.setText(Messages.AboutBoxDialog_product_release_date); // $NON-NLS-1$
 		gd = new GridData(GridData.FILL_HORIZONTAL);
-		gd.horizontalAlignment = GridData.CENTER;
+		gd.horizontalAlignment = GridData.BEGINNING;
 		releaseTimeLabel.setLayoutData(gd);
 
 		Label authorLabel = new Label(group, SWT.NONE);
 		authorLabel.setBackground(background);
 		authorLabel.setText(product.getProperty(PRODUCT_PROP_COPYRIGHT));
 		gd = new GridData(GridData.FILL_HORIZONTAL);
-		gd.horizontalAlignment = GridData.CENTER;
+		gd.horizontalAlignment = GridData.BEGINNING;
 		authorLabel.setLayoutData(gd);
 
 		Link siteLink = createLink(group, makeAnchor(product.getProperty(PRODUCT_PROP_WEBSITE)),
@@ -195,15 +194,15 @@ public class AboutBoxDialog extends MessageDialog {
 		return "<a>" + text + "</a>"; //$NON-NLS-1$ //$NON-NLS-2$
 	}
 	
-	private String getProductVersion() {
-		Version version = null;
-		final IProduct product = Platform.getProduct();
-        if (product == null) {
-        	version = Activator.getBundle().getVersion();
-        } else {
-        	version =  product.getDefiningBundle().getVersion();
-        }
-        return (version != null) ? version.toString() : UIConst.EMPTY_STR;
-	}
+//	private String getProductVersion() {
+//		Version version = null;
+//		final IProduct product = Platform.getProduct();
+//        if (product == null) {
+//        	version = Activator.getBundle().getVersion();
+//        } else {
+//        	version =  product.getDefiningBundle().getVersion();
+//        }
+//        return (version != null) ? version.toString() : UIConst.EMPTY_STR;
+//	}
 
 }

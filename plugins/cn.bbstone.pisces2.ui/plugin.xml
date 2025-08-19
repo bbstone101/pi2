@@ -56,5 +56,20 @@
             name="%preference.category.basic">
       </page>
    </extension>
+   <extension
+         point="org.eclipse.ui.perspectiveExtensions">
+      <perspectiveExtension
+            targetID="*">
+      </perspectiveExtension>
+   </extension>
+   <extension
+         point="org.eclipse.ui.perspectives">
+      <perspective
+            class="cn.bbstone.pisces2.ui.perspective.FileTransferPerspective"
+            fixed="true"
+            id="cn.bbstone.pisces2.ui.perspective.FileTransferPerspective"
+            name="FileTransferPerspective">
+      </perspective>
+   </extension>
 
 </plugin>

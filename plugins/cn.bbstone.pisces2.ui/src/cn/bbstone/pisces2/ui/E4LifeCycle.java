@@ -54,7 +54,7 @@ public class E4LifeCycle {
 
 		// Window static method used to get logo in top presenceItem windows
 //        Image[] imageArray = new Image[]{imageFactory.getImage("icons/statusbar/sample.png")};
-		Image[] imageArray = new Image[] { imageFactory.getImage("icons/pi/pi32.png") };
+		Image[] imageArray = new Image[] { imageFactory.getImage("icons/dock/pi.png") }; // mac dock icon
 		Window.setDefaultImages(imageArray);
 
 	}
